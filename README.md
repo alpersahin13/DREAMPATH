@@ -12,7 +12,19 @@ Gördüğün rüyayı DreamPath'e yazıp bir sonraki kitabını, filmini, şark�
 
 Önerileri ben seçeceğim, yapay zekâ modeli kullanılmayacak. Uygulama rüyaları yorumlamayacak, sadece benzer temaları işleyen eserleri gösterecek. Temaları nasıl seçtiğim [docs/tema-arastirmasi.md](docs/tema-arastirmasi.md) dosyasında.
 
-Rüyalar sadece tarayıcında saklanacak, hiçbir sunucuya gönderilmeyecek.
+## Bölümler
+
+Uygulamanın altında beş sekme var:
+
+- **Yaz:** Rüyanı yazıyorsun ya da "Sesle yaz"a basıp anlatıyorsun. İstersen rüyada en çok ne hissettiğini seçiyorsun: öfke, kaygı, üzüntü, şaşkınlık ya da mutluluk. Bunlar Hall/Van de Castle kodlama sisteminin beş duygu kategorisi. Duyguyu uygulama tahmin etmiyor, sen seçiyorsun.
+- **Dump:** "Temaları bul"a bastığın her rüya burada birikiyor. Tarihe, temaya ve duyguya göre süzebiliyorsun.
+- **Takvim:** Hangi günlerde rüya kaydettiğini gösteriyor. Renk koyulaştıkça o gün daha çok rüya var. Altında son altı ayın rüya sayısı, en sık teması ve en sık duygusu var.
+- **Evren:** Her tema bir yıldız. Bir temada ne kadar çok rüya gördüysen yıldızı o kadar büyük. Aynı rüyada geçen temalar çizgiyle bağlanıyor. Zaman çubuğuyla evrenin ilk rüyadan bugüne nasıl oluştuğunu oynatabiliyorsun.
+- **Klasör:** Önerilerde "Klasöre ekle"ye bastığın kitaplar, filmler, şarkılar ve oyunlar.
+
+## Gizlilik
+
+Rüyaların, seçtiğin duygular ve klasörün sadece tarayıcında (localStorage) saklanıyor, sunucuya gönderilmiyor. Tek istisna sesle yazma: konuşman yazıya çevrilmesi için tarayıcının konuşma tanıma hizmetine gidiyor (Chrome'da Google'a, Safari'de Apple'a). Firefox sesle yazmayı desteklemiyor, orada düğme görünmüyor. Anonim mesaj kutusuna yazdığın mesaj Web3Forms üzerinden bana geliyor; rüyan bu mesajla gitmiyor.
 
 ## Telefona uygulama olarak ekleme
 
@@ -29,6 +41,16 @@ Derleme adımı yok. Klasörü indirip `index.html` dosyasını tarayıcıda aç
 
 ```
 npx serve .
+```
+
+## Testler
+
+Paket gerektirmiyor, Node ile çalışıyor:
+
+```
+node test/eslestir.test.mjs
+node test/oneriler.test.mjs
+node test/veri.test.mjs
 ```
 
 ## Lisans
