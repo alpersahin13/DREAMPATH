@@ -8,7 +8,7 @@ DreamPath'teki temaları uydurmamak için rüya araştırmalarında kullanılan 
 - Yu'nun (2008) 384 öğrenciyle yaptığı çalışmayı özetleyen bir kaynağa göre en sık temalar okul/öğretmen/ders (%95), kovalanmak (%92) ve düşmek (%87). Bu sayılar bir blog özetinden, makalenin aslından kontrol etmedim. https://3quarksdaily.com/?p=12549
 - Das, Šćepanović, Aiello, Mallett, Barrett ve Quercia (2023), r/Dreams'teki 44.213 rüya raporunu 22 temaya ayırdı. En sık iki tema "insanlar ve ilişkiler" ile "kapalı mekânlar". https://arxiv.org/html/2307.04167v1
 - 2024 tarihli bir çalışmanın özetine göre çok olumlu rüyalarda en sık üç tema cinsel içerik, arkadaşça sosyal etkileşimler ve doğa/bereketli manzaralar. Makalenin tamamı ücretli, okuyamadım.
-- 1966'dan beri rüya içeriğini kişiler, mekânlar, nesneler, saldırgan ve dostça etkileşimler, talihsizlikler, başarılar ve duygular gibi kategorilerle kodlayan sistem. Duygu kategorileri: öfke, kaygı, üzüntü, şaşkınlık ve mutluluk. Kuralları: https://dreams.ucsc.edu/Coding/
+- Hall/Van de Castle kodlama sistemi: 1966'dan beri rüya içeriğini kişiler, mekânlar, nesneler, saldırgan ve dostça etkileşimler, talihsizlikler, başarılar ve duygular gibi kategorilerle kodlayan sistem. Duygu kategorileri: öfke, kaygı, üzüntü, şaşkınlık ve mutluluk. Kuralları: https://dreams.ucsc.edu/Coding/
 
 ## Uyarı: kaynaklar aynı şeyi ölçmüyor
 
