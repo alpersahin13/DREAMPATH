@@ -6,8 +6,8 @@
 //   orijinal : Orijinal ad, Türkçe addan farklıysa. Yoksa alan yok.
 //   kim      : Kitapta yazar, filmde yönetmen, şarkıda sanatçı, oyunda yapımcı.
 //   yil      : İlk yayın yılı.
-//   kapak    : Kapak görselinin adresi. Kitaplarda Open Library, oyunlarda Steam. Filmlerde ve
-//              kapağı bulunamayan eserlerde yok.
+//   kapak    : Kapak görselinin adresi. Kitaplarda Open Library, oyunlarda Steam, filmlerde TMDB.
+//              Kapağı bulunamayan eserlerde yok. Şarkılarda hiç yok.
 //   not      : Eserin temayla bağlantısı. Boş olabilir. Şarkılarda yok, şarkılar sadece adıyla gösterilir.
 
 const ONERILER = {
@@ -18,9 +18,9 @@ const ONERILER = {
       { ad: "Otuz Dokuz Basamak", orijinal: "The Thirty-Nine Steps", kim: "John Buchan", yil: 1915, kapak: "https://covers.openlibrary.org/b/id/93020-M.jpg", not: "Bir cinayetin suçu üstüne kalan adam İskoçya'da hem polisten hem katillerden kaçıyor." },
     ],
     film: [
-      { ad: "It Follows", kim: "David Robert Mitchell", yil: 2014, not: "Yavaş yürüyen ama asla durmayan bir şey peşinde. Kâbusa en çok benzeyen film." },
-      { ad: "Duel", kim: "Steven Spielberg", yil: 1971, not: "Bir kamyon, nedenini hiç öğrenemediğimiz bir şekilde bir sürücüyü otoyolda kovalıyor." },
-      { ad: "Hunt for the Wilderpeople", kim: "Taika Waititi", yil: 2016, not: "Bir çocukla amcası ormanda kaçıyor, peşlerinde bütün ülke. Temanın komik tarafı." },
+      { ad: "It Follows", kim: "David Robert Mitchell", yil: 2014, kapak: "https://image.tmdb.org/t/p/w185/iwnQ1JH1wdWrGYkgWySptJ5284A.jpg", not: "Yavaş yürüyen ama asla durmayan bir şey peşinde. Kâbusa en çok benzeyen film." },
+      { ad: "Duel", kim: "Steven Spielberg", yil: 1971, kapak: "https://image.tmdb.org/t/p/w185/w9Vk1Txx14vWvACELFYFlixrsfr.jpg", not: "Bir kamyon, nedenini hiç öğrenemediğimiz bir şekilde bir sürücüyü otoyolda kovalıyor." },
+      { ad: "Hunt for the Wilderpeople", kim: "Taika Waititi", yil: 2016, kapak: "https://image.tmdb.org/t/p/w185/hkmz9rxgcweizXNElozGeKwmAJE.jpg", not: "Bir çocukla amcası ormanda kaçıyor, peşlerinde bütün ülke. Temanın komik tarafı." },
     ],
     sarki: [
       { ad: "Run Boy Run", kim: "Woodkid", yil: 2013 },
@@ -39,9 +39,9 @@ const ONERILER = {
       { ad: "Yer Çekimli Karanfil", kim: "Edip Cansever", yil: 1957, not: "Şiir kitabı. Yer çekimine karşı koymak üzerine." },
     ],
     film: [
-      { ad: "Vertigo", kim: "Alfred Hitchcock", yil: 1958, not: "Yükseklik korkusu olan bir dedektif. Bütün film düşme korkusu üzerine." },
-      { ad: "Touching the Void", kim: "Kevin Macdonald", yil: 2003, not: "Gerçek hikâye. And Dağları'nda bir buz yarığına düşen dağcının hayatta kalması." },
-      { ad: "The Fall", kim: "Tarsem Singh", yil: 2006, not: "Düşüp yaralanan bir dublörün hastanede bir kız çocuğuna anlattığı rüya gibi bir masal." },
+      { ad: "Vertigo", kim: "Alfred Hitchcock", yil: 1958, kapak: "https://image.tmdb.org/t/p/w185/15uOEfqBNTVtDUT7hGBVCka0rZz.jpg", not: "Yükseklik korkusu olan bir dedektif. Bütün film düşme korkusu üzerine." },
+      { ad: "Touching the Void", kim: "Kevin Macdonald", yil: 2003, kapak: "https://image.tmdb.org/t/p/w185/fsydA5H8FSDaYlYWddfMpMpDUX.jpg", not: "Gerçek hikâye. And Dağları'nda bir buz yarığına düşen dağcının hayatta kalması." },
+      { ad: "The Fall", kim: "Tarsem Singh", yil: 2006, kapak: "https://image.tmdb.org/t/p/w185/ez7xavvDr5yDz4sSvI55xDp0BoU.jpg", not: "Düşüp yaralanan bir dublörün hastanede bir kız çocuğuna anlattığı rüya gibi bir masal." },
     ],
     sarki: [
       { ad: "Falling", kim: "Julee Cruise", yil: 1989 },
@@ -60,9 +60,9 @@ const ONERILER = {
       { ad: "Beni Asla Bırakma", orijinal: "Never Let Me Go", kim: "Kazuo Ishiguro", yil: 2005, kapak: "https://covers.openlibrary.org/b/id/1047334-M.jpg", not: "Mutlu yatılı okul anıları, sonradan çok karanlık bir şeye dönüşüyor." },
     ],
     film: [
-      { ad: "Sınıf", orijinal: "Entre les murs", kim: "Laurent Cantet", yil: 2008, not: "Paris'te bir lise sınıfında bir yıl. Oyuncular gerçek öğrenciler." },
-      { ad: "Kuru Otlar Üstüne", kim: "Nuri Bilge Ceylan", yil: 2023, not: "Doğu Anadolu'da bir köy okulunda öğretmen olmak." },
-      { ad: "İki Dil Bir Bavul", kim: "Orhan Eskiköy ve Özgür Doğan", yil: 2008, not: "Belgesel. Türkçe bilmeyen çocuklara ders veren genç bir öğretmen." },
+      { ad: "Sınıf", orijinal: "Entre les murs", kim: "Laurent Cantet", yil: 2008, kapak: "https://image.tmdb.org/t/p/w185/8yFgK1YgfrnbsRXTg4Hko98nIUt.jpg", not: "Paris'te bir lise sınıfında bir yıl. Oyuncular gerçek öğrenciler." },
+      { ad: "Kuru Otlar Üstüne", kim: "Nuri Bilge Ceylan", yil: 2023, kapak: "https://image.tmdb.org/t/p/w185/mUFpdQSFAch1fMUb9MqHoESpmLS.jpg", not: "Doğu Anadolu'da bir köy okulunda öğretmen olmak." },
+      { ad: "İki Dil Bir Bavul", kim: "Orhan Eskiköy ve Özgür Doğan", yil: 2008, kapak: "https://image.tmdb.org/t/p/w185/cNBskddl0GbjNV6o8LwZaab2hrV.jpg", not: "Belgesel. Türkçe bilmeyen çocuklara ders veren genç bir öğretmen." },
     ],
     sarki: [
       { ad: "The Headmaster Ritual", kim: "The Smiths", yil: 1985 },
@@ -81,9 +81,9 @@ const ONERILER = {
       { ad: "Einstein'ın Düşleri", orijinal: "Einstein's Dreams", kim: "Alan Lightman", yil: 1992, kapak: "https://covers.openlibrary.org/b/id/746912-M.jpg", not: "Her bölüm, zamanın farklı işlediği bir rüya." },
     ],
     film: [
-      { ad: "Koş Lola Koş", orijinal: "Lola rennt", kim: "Tom Tykwer", yil: 1998, not: "20 dakikası olan bir kadın, aynı koşuyu üç kez baştan yaşıyor." },
-      { ad: "Sliding Doors", kim: "Peter Howitt", yil: 1998, not: "Metroyu yakalamak ya da kaçırmak, iki ayrı hayat." },
-      { ad: "Cléo de 5 à 7", kim: "Agnès Varda", yil: 1962, not: "Tahlil sonucunu bekleyen bir kadının iki saati, neredeyse gerçek zamanlı." },
+      { ad: "Koş Lola Koş", orijinal: "Lola rennt", kim: "Tom Tykwer", yil: 1998, kapak: "https://image.tmdb.org/t/p/w185/v0giIi4bTILVhNhJajet3WWY3FA.jpg", not: "20 dakikası olan bir kadın, aynı koşuyu üç kez baştan yaşıyor." },
+      { ad: "Sliding Doors", kim: "Peter Howitt", yil: 1998, kapak: "https://image.tmdb.org/t/p/w185/s8VOVTywXZIIHqdEjkCZziH0ebq.jpg", not: "Metroyu yakalamak ya da kaçırmak, iki ayrı hayat." },
+      { ad: "Cléo de 5 à 7", kim: "Agnès Varda", yil: 1962, kapak: "https://image.tmdb.org/t/p/w185/oelBStY4xpguaplRv15P3Za7Xsr.jpg", not: "Tahlil sonucunu bekleyen bir kadının iki saati, neredeyse gerçek zamanlı." },
     ],
     sarki: [
       { ad: "Time", kim: "Tom Waits", yil: 1985 },
@@ -102,9 +102,9 @@ const ONERILER = {
       { ad: "Büyülü Düşünce Yılı", orijinal: "The Year of Magical Thinking", kim: "Joan Didion", yil: 2005, kapak: "https://covers.openlibrary.org/b/id/13693-M.jpg", not: "Eşini birden kaybeden bir yazarın ilk yılı." },
     ],
     film: [
-      { ad: "The Farewell", kim: "Lulu Wang", yil: 2019, not: "Aile, ölümcül hastalığını büyükanneden saklayıp onunla vedalaşmak için sahte bir düğün düzenliyor." },
-      { ad: "Tokyo Hikâyesi", orijinal: "Tōkyō monogatari", kim: "Yasujirō Ozu", yil: 1953, not: "Yaşlı bir çiftin çocuklarını ziyareti ve geç fark edilen bir kayıp." },
-      { ad: "Amour", kim: "Michael Haneke", yil: 2012, not: "Yaşlı bir adam, karısının yavaş yavaş gidişine bakıyor." },
+      { ad: "The Farewell", kim: "Lulu Wang", yil: 2019, kapak: "https://image.tmdb.org/t/p/w185/7ht2IMGynDSVQGvAXhAb83DLET8.jpg", not: "Aile, ölümcül hastalığını büyükanneden saklayıp onunla vedalaşmak için sahte bir düğün düzenliyor." },
+      { ad: "Tokyo Hikâyesi", orijinal: "Tōkyō monogatari", kim: "Yasujirō Ozu", yil: 1953, kapak: "https://image.tmdb.org/t/p/w185/g2YbTYKpY7N2yDSk7BfXZ18I5QV.jpg", not: "Yaşlı bir çiftin çocuklarını ziyareti ve geç fark edilen bir kayıp." },
+      { ad: "Amour", kim: "Michael Haneke", yil: 2012, kapak: "https://image.tmdb.org/t/p/w185/19hyCudualHxCD0GrEngqsi0wBF.jpg", not: "Yaşlı bir adam, karısının yavaş yavaş gidişine bakıyor." },
     ],
     sarki: [
       { ad: "Fourth of July", kim: "Sufjan Stevens", yil: 2015 },
@@ -123,9 +123,9 @@ const ONERILER = {
       { ad: "Life After Life", kim: "Kate Atkinson", yil: 2013, kapak: "https://covers.openlibrary.org/b/id/7268319-M.jpg", not: "Ursula her öldüğünde hayatına baştan başlıyor ve her seferinde biraz farklı yaşıyor." },
     ],
     film: [
-      { ad: "Palm Springs", kim: "Max Barbakow", yil: 2020, not: "Aynı düğün gününde sıkışıp kalan iki kişi." },
-      { ad: "Triangle", kim: "Christopher Smith", yil: 2009, not: "Bir gemide aynı korkunç günü defalarca yaşayan bir kadın." },
-      { ad: "Timecrimes", orijinal: "Los cronocrímenes", kim: "Nacho Vigalondo", yil: 2007, not: "Bir adam aynı saati tekrar tekrar düzeltmeye çalışıp her şeyi daha da karıştırıyor." },
+      { ad: "Palm Springs", kim: "Max Barbakow", yil: 2020, kapak: "https://image.tmdb.org/t/p/w185/gnAfqiV7yO3Jq9IntTmwkcaICqc.jpg", not: "Aynı düğün gününde sıkışıp kalan iki kişi." },
+      { ad: "Triangle", kim: "Christopher Smith", yil: 2009, kapak: "https://image.tmdb.org/t/p/w185/cRlMrbc4Iof7vN0ZqHwJnMBYBLi.jpg", not: "Bir gemide aynı korkunç günü defalarca yaşayan bir kadın." },
+      { ad: "Timecrimes", orijinal: "Los cronocrímenes", kim: "Nacho Vigalondo", yil: 2007, kapak: "https://image.tmdb.org/t/p/w185/zdxQRP7mzczMJBwKnv8MCPRq7rQ.jpg", not: "Bir adam aynı saati tekrar tekrar düzeltmeye çalışıp her şeyi daha da karıştırıyor." },
     ],
     sarki: [
       { ad: "Once in a Lifetime", kim: "Talking Heads", yil: 1980 },
@@ -144,9 +144,9 @@ const ONERILER = {
       { ad: "Kocaman Kanatlı İhtiyar Adam", orijinal: "Un señor muy viejo con unas alas enormes", kim: "Gabriel García Márquez", yil: 1968, kapak: "https://covers.openlibrary.org/b/id/4543341-M.jpg", not: "Kısa öykü. Bir köyün avlusuna kanatlı yaşlı bir adam düşüyor." },
     ],
     film: [
-      { ad: "Birdy", kim: "Alan Parker", yil: 1984, not: "Kuş olmak ve uçmak isteyen bir genç, savaştan sonra gerçeklikten kopuyor." },
-      { ad: "Rüzgâr Yükseliyor", orijinal: "Kaze tachinu", kim: "Hayao Miyazaki", yil: 2013, not: "Rüyalarında uçaklar tasarlayan bir mühendis." },
-      { ad: "Fly Away Home", kim: "Carroll Ballard", yil: 1996, not: "Bir kız, küçük bir uçakla kazlara göç yolunu gösteriyor." },
+      { ad: "Birdy", kim: "Alan Parker", yil: 1984, kapak: "https://image.tmdb.org/t/p/w185/weIn0Huxx4SQU8PB5ZggzA4PLIE.jpg", not: "Kuş olmak ve uçmak isteyen bir genç, savaştan sonra gerçeklikten kopuyor." },
+      { ad: "Rüzgâr Yükseliyor", orijinal: "Kaze tachinu", kim: "Hayao Miyazaki", yil: 2013, kapak: "https://image.tmdb.org/t/p/w185/jfwSexzlIzaOgxP9A8bTA6t8YYb.jpg", not: "Rüyalarında uçaklar tasarlayan bir mühendis." },
+      { ad: "Fly Away Home", kim: "Carroll Ballard", yil: 1996, kapak: "https://image.tmdb.org/t/p/w185/obcQJkZB2OsRxd5GWIcQ5Qjv4YW.jpg", not: "Bir kız, küçük bir uçakla kazlara göç yolunu gösteriyor." },
     ],
     sarki: [
       { ad: "Fly", kim: "Nick Drake", yil: 1970 },
@@ -165,9 +165,9 @@ const ONERILER = {
       { ad: "Yapraklar Evi", orijinal: "House of Leaves", kim: "Mark Z. Danielewski", yil: 2000, kapak: "https://covers.openlibrary.org/b/id/6450442-M.jpg", not: "İçi dışından büyük olan bir ev. Kitabın sayfa düzeni bile tuhaf." },
     ],
     film: [
-      { ad: "Diğerleri", orijinal: "The Others", kim: "Alejandro Amenábar", yil: 2001, not: "Bir anne, evde onlardan başka birilerinin olduğundan emin." },
-      { ad: "A Ghost Story", kim: "David Lowery", yil: 2017, not: "Hayaletin gözünden, neredeyse sessiz bir film." },
-      { ad: "The Nightmare", kim: "Rodney Ascher", yil: 2015, not: "Belgesel. Uyku felci yaşayanlar odadaki \"gölge adamı\" anlatıyor." },
+      { ad: "Diğerleri", orijinal: "The Others", kim: "Alejandro Amenábar", yil: 2001, kapak: "https://image.tmdb.org/t/p/w185/p8g1vlTvpM6nr2hMMiZ1fUlKF0D.jpg", not: "Bir anne, evde onlardan başka birilerinin olduğundan emin." },
+      { ad: "A Ghost Story", kim: "David Lowery", yil: 2017, kapak: "https://image.tmdb.org/t/p/w185/rp5JPIyZi9sMob15l46zNQLe5cO.jpg", not: "Hayaletin gözünden, neredeyse sessiz bir film." },
+      { ad: "The Nightmare", kim: "Rodney Ascher", yil: 2015, kapak: "https://image.tmdb.org/t/p/w185/ldof0L20WKBt4H6GKQ6aSHSmsk5.jpg", not: "Belgesel. Uyku felci yaşayanlar odadaki \"gölge adamı\" anlatıyor." },
     ],
     sarki: [
       { ad: "Ghosts", kim: "Japan", yil: 1981 },
@@ -186,9 +186,9 @@ const ONERILER = {
       { ad: "Sırça Fanus", orijinal: "The Bell Jar", kim: "Sylvia Plath", yil: 1963, kapak: "https://covers.openlibrary.org/b/id/8477115-M.jpg", not: "Başarılı bir öğrencinin bir yaz içinde çöküşü." },
     ],
     film: [
-      { ad: "Exam", kim: "Stuart Hazeldine", yil: 2009, not: "Sekiz aday bir odada, önlerinde boş bir kâğıt ve 80 dakika." },
-      { ad: "Bad Genius", kim: "Nattawut Poonpiriya", yil: 2017, not: "Bir sınavda kopya, soygun filmi gibi." },
-      { ad: "Sınav", kim: "Ömer Faruk Sorak", yil: 2006, not: "Üniversite sınavından önce soruları çalmaya çalışan öğrenciler." },
+      { ad: "Exam", kim: "Stuart Hazeldine", yil: 2009, kapak: "https://image.tmdb.org/t/p/w185/i1J2zBCyOQJKsQipqJ0qXERC1Ma.jpg", not: "Sekiz aday bir odada, önlerinde boş bir kâğıt ve 80 dakika." },
+      { ad: "Bad Genius", kim: "Nattawut Poonpiriya", yil: 2017, kapak: "https://image.tmdb.org/t/p/w185/g1gW6DQ7QFocDn24QBOZqoYpd3O.jpg", not: "Bir sınavda kopya, soygun filmi gibi." },
+      { ad: "Sınav", kim: "Ömer Faruk Sorak", yil: 2006, kapak: "https://image.tmdb.org/t/p/w185/t53xz110VXSYtBciCuRkYvZsw9Z.jpg", not: "Üniversite sınavından önce soruları çalmaya çalışan öğrenciler." },
     ],
     sarki: [
       { ad: "Pressure", kim: "Billy Joel", yil: 1982 },
@@ -207,9 +207,9 @@ const ONERILER = {
       { ad: "Cujo", kim: "Stephen King", yil: 1981, kapak: "https://covers.openlibrary.org/b/id/8570003-M.jpg", not: "Bir anneyle çocuğu, kuduz bir köpek yüzünden arabada mahsur." },
     ],
     film: [
-      { ad: "Wait Until Dark", kim: "Terence Young", yil: 1967, not: "Kör bir kadın, evine giren adamlara karşı tek başına." },
-      { ad: "Green Room", kim: "Jeremy Saulnier", yil: 2015, not: "Bir grup, konser verdikleri yerde bir odaya kapatılıp kuşatılıyor." },
-      { ad: "Funny Games", kim: "Michael Haneke", yil: 1997, not: "Bir aileyi tatil evinde iki kibar genç rehin alıyor. Ağır bir film." },
+      { ad: "Wait Until Dark", kim: "Terence Young", yil: 1967, kapak: "https://image.tmdb.org/t/p/w185/cNW3ewCB52KkxzSE47PcE5Bqvmr.jpg", not: "Kör bir kadın, evine giren adamlara karşı tek başına." },
+      { ad: "Green Room", kim: "Jeremy Saulnier", yil: 2015, kapak: "https://image.tmdb.org/t/p/w185/evZicaR7nXe4LiD9G6QYTorcJGO.jpg", not: "Bir grup, konser verdikleri yerde bir odaya kapatılıp kuşatılıyor." },
+      { ad: "Funny Games", kim: "Michael Haneke", yil: 1997, kapak: "https://image.tmdb.org/t/p/w185/48uCNgdyYIoN4ayWjTpLaqSDcWI.jpg", not: "Bir aileyi tatil evinde iki kibar genç rehin alıyor. Ağır bir film." },
     ],
     sarki: [
       { ad: "Fight Test", kim: "The Flaming Lips", yil: 2002 },
@@ -228,9 +228,9 @@ const ONERILER = {
       { ad: "The Premature Burial", kim: "Edgar Allan Poe", yil: 1844, kapak: "https://covers.openlibrary.org/b/id/11239784-M.jpg", not: "Kısa öykü. Diri diri gömülmek, kıpırdayamamak ve sesini duyuramamak korkusu." },
     ],
     film: [
-      { ad: "Buried", kim: "Rodrigo Cortés", yil: 2010, not: "Bütün film, tabuta kapatılmış bir adam." },
-      { ad: "İçimdeki Deniz", orijinal: "Mar adentro", kim: "Alejandro Amenábar", yil: 2004, not: "Felçli bir adamın gerçek hikâyesi. Hayalinde pencereden uçup denize gidiyor." },
-      { ad: "Jacob's Ladder", kim: "Adrian Lyne", yil: 1990, not: "Rüya ile gerçek arasında sıkışıp kalan bir adam." },
+      { ad: "Buried", kim: "Rodrigo Cortés", yil: 2010, kapak: "https://image.tmdb.org/t/p/w185/lQP2sZngXzjh3NDIWzo9OVK5YVh.jpg", not: "Bütün film, tabuta kapatılmış bir adam." },
+      { ad: "İçimdeki Deniz", orijinal: "Mar adentro", kim: "Alejandro Amenábar", yil: 2004, kapak: "https://image.tmdb.org/t/p/w185/mQW1JJKCUg02cmWBzr9JFu9vM1V.jpg", not: "Felçli bir adamın gerçek hikâyesi. Hayalinde pencereden uçup denize gidiyor." },
+      { ad: "Jacob's Ladder", kim: "Adrian Lyne", yil: 1990, kapak: "https://image.tmdb.org/t/p/w185/ufLcHIi1aXjjH8MediAMvnwDsVI.jpg", not: "Rüya ile gerçek arasında sıkışıp kalan bir adam." },
     ],
     sarki: [
       { ad: "How to Disappear Completely", kim: "Radiohead", yil: 2000 },
@@ -249,9 +249,9 @@ const ONERILER = {
       { ad: "Sevilen", orijinal: "Beloved", kim: "Toni Morrison", yil: 1987, kapak: "https://covers.openlibrary.org/b/id/8261367-M.jpg", not: "Ölmüş bir kız çocuğu, yıllar sonra genç bir kadın olarak eve geri geliyor." },
     ],
     film: [
-      { ad: "Truly Madly Deeply", kim: "Anthony Minghella", yil: 1990, not: "Yas tutan bir kadının ölen sevgilisi bir gün evde beliriyor." },
-      { ad: "Uncle Boonmee Who Can Recall His Past Lives", kim: "Apichatpong Weerasethakul", yil: 2010, not: "Akşam yemeğinde ölmüş karısı sofraya oturuyor." },
-      { ad: "After Life", orijinal: "Wandafuru raifu", kim: "Hirokazu Kore-eda", yil: 1998, not: "Ölenler sonsuza kadar yanlarına alacakları tek bir anıyı seçiyor." },
+      { ad: "Truly Madly Deeply", kim: "Anthony Minghella", yil: 1990, kapak: "https://image.tmdb.org/t/p/w185/jjLEXLTXfJPYtl31knRS8bjclf0.jpg", not: "Yas tutan bir kadının ölen sevgilisi bir gün evde beliriyor." },
+      { ad: "Uncle Boonmee Who Can Recall His Past Lives", kim: "Apichatpong Weerasethakul", yil: 2010, kapak: "https://image.tmdb.org/t/p/w185/kPFkC9EBvllCIuDTR7A0DSEK6gJ.jpg", not: "Akşam yemeğinde ölmüş karısı sofraya oturuyor." },
+      { ad: "After Life", orijinal: "Wandafuru raifu", kim: "Hirokazu Kore-eda", yil: 1998, kapak: "https://image.tmdb.org/t/p/w185/bs2M1hqAQl5LeAOPPRV4drwouZS.jpg", not: "Ölenler sonsuza kadar yanlarına alacakları tek bir anıyı seçiyor." },
     ],
     sarki: [
       { ad: "Bright Horses", kim: "Nick Cave & The Bad Seeds", yil: 2019 },
@@ -270,9 +270,9 @@ const ONERILER = {
       { ad: "Sevgili Arsız Ölüm", kim: "Latife Tekin", yil: 1983, kapak: "https://covers.openlibrary.org/b/id/5697756-M.jpg", not: "Köyden kente göçen bir ailenin çocukları. Gerçek ile masal karışık." },
     ],
     film: [
-      { ad: "Petite Maman", kim: "Céline Sciamma", yil: 2021, not: "Sekiz yaşında bir kız, ormanda kendi yaşındaki annesiyle karşılaşıyor." },
-      { ad: "Bal", kim: "Semih Kaplanoğlu", yil: 2010, not: "Babası kaybolan küçük bir çocuğun gözünden." },
-      { ad: "El espíritu de la colmena", kim: "Víctor Erice", yil: 1973, not: "Frankenstein filmini izleyen küçük bir kız, canavarı aramaya başlıyor." },
+      { ad: "Petite Maman", kim: "Céline Sciamma", yil: 2021, kapak: "https://image.tmdb.org/t/p/w185/fMghdAE1eRk8PdpDftsA574zs0S.jpg", not: "Sekiz yaşında bir kız, ormanda kendi yaşındaki annesiyle karşılaşıyor." },
+      { ad: "Bal", kim: "Semih Kaplanoğlu", yil: 2010, kapak: "https://image.tmdb.org/t/p/w185/1zeG8HGIJI4ae9SI7SGHhHc7pzG.jpg", not: "Babası kaybolan küçük bir çocuğun gözünden." },
+      { ad: "El espíritu de la colmena", kim: "Víctor Erice", yil: 1973, kapak: "https://image.tmdb.org/t/p/w185/o6pUTkoCh4r6EA2dHNFKA40OmH2.jpg", not: "Frankenstein filmini izleyen küçük bir kız, canavarı aramaya başlıyor." },
     ],
     sarki: [
       { ad: "Kentucky Avenue", kim: "Tom Waits", yil: 1978 },
@@ -291,9 +291,9 @@ const ONERILER = {
       { ad: "The Third Policeman", kim: "Flann O'Brien", yil: 1967, kapak: "https://covers.openlibrary.org/b/id/296165-M.jpg", not: "Anlatıcı ölmüş ama bunu bilmiyor. Saçma ve rüya gibi bir kitap." },
     ],
     film: [
-      { ad: "Happy Death Day", kim: "Christopher Landon", yil: 2017, not: "Her gün öldürülüp aynı sabaha uyanmak." },
-      { ad: "Spoorloos", kim: "George Sluizer", yil: 1988, not: "Kaybolan sevgilisinin başına ne geldiğini öğrenmeye takıntılı bir adam." },
-      { ad: "Carnival of Souls", kim: "Herk Harvey", yil: 1962, not: "Bir kazadan sağ kurtulan kadın, hâlâ hayatta olup olmadığından şüphe ediyor." },
+      { ad: "Happy Death Day", kim: "Christopher Landon", yil: 2017, kapak: "https://image.tmdb.org/t/p/w185/cTaEIUYTt52ooq9quVbAQ7NpGwo.jpg", not: "Her gün öldürülüp aynı sabaha uyanmak." },
+      { ad: "Spoorloos", kim: "George Sluizer", yil: 1988, kapak: "https://image.tmdb.org/t/p/w185/cyOC0KO1aMikFHPBnZ0OG63TLzO.jpg", not: "Kaybolan sevgilisinin başına ne geldiğini öğrenmeye takıntılı bir adam." },
+      { ad: "Carnival of Souls", kim: "Herk Harvey", yil: 1962, kapak: "https://image.tmdb.org/t/p/w185/9ddPGH7kMe81xznwIKCt17VFUPi.jpg", not: "Bir kazadan sağ kurtulan kadın, hâlâ hayatta olup olmadığından şüphe ediyor." },
     ],
     sarki: [
       { ad: "Where the Wild Roses Grow", kim: "Nick Cave & Kylie Minogue", yil: 1995 },
@@ -312,9 +312,9 @@ const ONERILER = {
       { ad: "Havuz Başı", kim: "Sait Faik Abasıyanık", yil: 1952, kapak: "https://covers.openlibrary.org/b/id/12226229-M.jpg", not: "Öykü kitabı." },
     ],
     film: [
-      { ad: "Derinlik Sarhoşluğu", orijinal: "Le Grand Bleu", kim: "Luc Besson", yil: 1988, not: "Derin dalış yapan bir adam, suyun altında kalmak istiyor." },
-      { ad: "Deep End", kim: "Jerzy Skolimowski", yil: 1970, not: "Londra'da bir hamam ve yüzme havuzunda çalışan bir genç." },
-      { ad: "Swimming Pool", kim: "François Ozon", yil: 2003, not: "Bir yazar, yazlık bir evin havuzu başında hayal ile gerçeği karıştırıyor." },
+      { ad: "Derinlik Sarhoşluğu", orijinal: "Le Grand Bleu", kim: "Luc Besson", yil: 1988, kapak: "https://image.tmdb.org/t/p/w185/3t5t7yaFiTJQlqxiTkXJMFZdkh3.jpg", not: "Derin dalış yapan bir adam, suyun altında kalmak istiyor." },
+      { ad: "Deep End", kim: "Jerzy Skolimowski", yil: 1970, kapak: "https://image.tmdb.org/t/p/w185/8pZxUJTgjerjxuifSU13B8pXAJB.jpg", not: "Londra'da bir hamam ve yüzme havuzunda çalışan bir genç." },
+      { ad: "Swimming Pool", kim: "François Ozon", yil: 2003, kapak: "https://image.tmdb.org/t/p/w185/10xMAznUxI0LZPYyPxA9WjJsThr.jpg", not: "Bir yazar, yazlık bir evin havuzu başında hayal ile gerçeği karıştırıyor." },
     ],
     sarki: [
       { ad: "Song to the Siren", kim: "This Mortal Coil", yil: 1983 },
