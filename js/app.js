@@ -303,4 +303,36 @@
   kutu.value = depo.oku();
   kutu.addEventListener("input", () => depo.yaz(kutu.value));
   dumpCiz();
+
+  // Telefona uygulama olarak ekleme. Service worker dosyaları saklar,
+  // böylece ana ekrandan açılan uygulama internet yokken de çalışır.
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    });
+  }
+
+  const uygulamaAcik =
+    (window.matchMedia?.("(display-mode: standalone)").matches ?? false) || navigator.standalone === true;
+  const yukleDugme = document.getElementById("yukle");
+  let yuklemeIstegi = null;
+
+  // Android ve masaüstü Chrome bu olayı kurulabilir olduğunda gönderir.
+  window.addEventListener("beforeinstallprompt", (olay) => {
+    olay.preventDefault();
+    yuklemeIstegi = olay;
+    yukleDugme.hidden = false;
+  });
+  yukleDugme.addEventListener("click", async () => {
+    if (!yuklemeIstegi) return;
+    yuklemeIstegi.prompt();
+    await yuklemeIstegi.userChoice;
+    yuklemeIstegi = null;
+    yukleDugme.hidden = true;
+  });
+  window.addEventListener("appinstalled", () => { yukleDugme.hidden = true; });
+
+  // iPhone'da bu olay yok; Safari'de ekleme yolunu yazıyla gösteriyoruz.
+  const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  if (iphone && !uygulamaAcik) document.getElementById("ios-ipucu").hidden = false;
 })();

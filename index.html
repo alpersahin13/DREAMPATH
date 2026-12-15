@@ -5,13 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DreamPath</title>
   <meta name="description" content="Gördüğün rüyayı yaz, rüyandaki temalara uyan kitap, film, şarkı ve oyunları gör.">
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="icons/ikon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14171e" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="DreamPath">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="ust">
     <h1>DreamPath</h1>
     <p class="giris">Gördüğün rüyayı yaz. Rüyandaki temaları bulup her biri için kitap, film, şarkı ve oyun önereyim.</p>
+    <button type="button" id="yukle" class="ikincil" hidden>Telefona uygulama olarak ekle</button>
+    <p id="ios-ipucu" class="kucuk" hidden>iPhone'da uygulama olarak eklemek için Safari'de Paylaş düğmesine, sonra "Ana Ekrana Ekle"ye dokun.</p>
   </header>
 
   <main>

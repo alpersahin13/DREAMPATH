@@ -247,3 +247,6 @@ button.ikincil {
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
+
+/* Telefona ekleme düğmesi ve iPhone ipucu, girişin hemen altında. */
+#yukle, #ios-ipucu { margin: -1.25rem 0 2rem; }
