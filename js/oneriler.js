@@ -6,7 +6,7 @@
 //   orijinal : Orijinal ad, Türkçe addan farklıysa. Yoksa alan yok.
 //   kim      : Kitapta yazar, filmde yönetmen, şarkıda sanatçı, oyunda yapımcı.
 //   yil      : İlk yayın yılı.
-//   not      : Eserin temayla bağlantısı. Boş olabilir.
+//   not      : Eserin temayla bağlantısı. Boş olabilir. Şarkılarda yok, şarkılar sadece adıyla gösterilir.
 
 const ONERILER = {
   kovalanmak: {
@@ -21,9 +21,9 @@ const ONERILER = {
       { ad: "Hunt for the Wilderpeople", kim: "Taika Waititi", yil: 2016, not: "Bir çocukla amcası ormanda kaçıyor, peşlerinde bütün ülke. Temanın komik tarafı." },
     ],
     sarki: [
-      { ad: "Run Boy Run", kim: "Woodkid", yil: 2013, not: "Klibinde bir çocuk, peşindeki yaratıklardan kaçıyor." },
-      { ad: "Run Like Hell", kim: "Pink Floyd", yil: 1979, not: "Adı ve ritmi kaçmak üzerine." },
-      { ad: "Hunted by a Freak", kim: "Mogwai", yil: 2003, not: "Neredeyse sözsüz, takip edilme hissini veren bir parça." },
+      { ad: "Run Boy Run", kim: "Woodkid", yil: 2013 },
+      { ad: "Run Like Hell", kim: "Pink Floyd", yil: 1979 },
+      { ad: "Hunted by a Freak", kim: "Mogwai", yil: 2003 },
     ],
     oyun: [
       { ad: "Inside", kim: "Playdead", yil: 2016, not: "Sessiz bir çocuk, ormanda ve fabrikalarda peşindeki adamlardan ve köpeklerden kaçıyor." },
@@ -42,9 +42,9 @@ const ONERILER = {
       { ad: "The Fall", kim: "Tarsem Singh", yil: 2006, not: "Düşüp yaralanan bir dublörün hastanede bir kız çocuğuna anlattığı rüya gibi bir masal." },
     ],
     sarki: [
-      { ad: "Falling", kim: "Julee Cruise", yil: 1989, not: "Twin Peaks dizisinin müziği. Rüyada düşer gibi yavaş ve boşlukta." },
-      { ad: "Falling", kim: "Haim", yil: 2013, not: "" },
-      { ad: "Falling Slowly", kim: "Glen Hansard ve Markéta Irglová", yil: 2007, not: "" },
+      { ad: "Falling", kim: "Julee Cruise", yil: 1989 },
+      { ad: "Falling", kim: "Haim", yil: 2013 },
+      { ad: "Falling Slowly", kim: "Glen Hansard ve Markéta Irglová", yil: 2007 },
     ],
     oyun: [
       { ad: "Downwell", kim: "Ojiro Fumoto", yil: 2015, not: "Bütün oyun bir kuyunun dibine doğru düşmekten ibaret." },
@@ -63,9 +63,9 @@ const ONERILER = {
       { ad: "İki Dil Bir Bavul", kim: "Orhan Eskiköy ve Özgür Doğan", yil: 2008, not: "Belgesel. Türkçe bilmeyen çocuklara ders veren genç bir öğretmen." },
     ],
     sarki: [
-      { ad: "The Headmaster Ritual", kim: "The Smiths", yil: 1985, not: "Okul müdürü ve sert öğretmenler üzerine." },
-      { ad: "Teacher", kim: "Jethro Tull", yil: 1970, not: "" },
-      { ad: "School", kim: "Nirvana", yil: 1989, not: "Okulun hiç bitmeyen bir yer gibi hissettirmesi." },
+      { ad: "The Headmaster Ritual", kim: "The Smiths", yil: 1985 },
+      { ad: "Teacher", kim: "Jethro Tull", yil: 1970 },
+      { ad: "School", kim: "Nirvana", yil: 1989 },
     ],
     oyun: [
       { ad: "Detention", kim: "Red Candle Games", yil: 2017, not: "1960'ların Tayvan'ında, gece okulda mahsur kalan iki öğrencinin korku hikâyesi." },
@@ -84,9 +84,9 @@ const ONERILER = {
       { ad: "Cléo de 5 à 7", kim: "Agnès Varda", yil: 1962, not: "Tahlil sonucunu bekleyen bir kadının iki saati, neredeyse gerçek zamanlı." },
     ],
     sarki: [
-      { ad: "Time", kim: "Tom Waits", yil: 1985, not: "" },
-      { ad: "Last Train Home", kim: "Pat Metheny Group", yil: 1987, not: "Sözsüz, hızla giden bir tren gibi." },
-      { ad: "Waiting Room", kim: "Fugazi", yil: 1988, not: "Bekleme ve yetişememe üzerine." },
+      { ad: "Time", kim: "Tom Waits", yil: 1985 },
+      { ad: "Last Train Home", kim: "Pat Metheny Group", yil: 1987 },
+      { ad: "Waiting Room", kim: "Fugazi", yil: 1988 },
     ],
     oyun: [
       { ad: "Minit", kim: "Jan Willem Nijman, Kitty Calis, Jukio Kallio, Dominik Johann", yil: 2018, not: "Her hayatın 60 saniye sürüyor. Süre bitmeden bir yere yetişmeye çalışıyorsun." },
@@ -105,9 +105,9 @@ const ONERILER = {
       { ad: "Amour", kim: "Michael Haneke", yil: 2012, not: "Yaşlı bir adam, karısının yavaş yavaş gidişine bakıyor." },
     ],
     sarki: [
-      { ad: "Fourth of July", kim: "Sufjan Stevens", yil: 2015, not: "Ölüm döşeğindeki annesiyle bir konuşma." },
-      { ad: "Who by Fire", kim: "Leonard Cohen", yil: 1974, not: "Kimin nasıl gideceğini soran bir dua gibi." },
-      { ad: "The Funeral", kim: "Band of Horses", yil: 2006, not: "" },
+      { ad: "Fourth of July", kim: "Sufjan Stevens", yil: 2015 },
+      { ad: "Who by Fire", kim: "Leonard Cohen", yil: 1974 },
+      { ad: "The Funeral", kim: "Band of Horses", yil: 2006 },
     ],
     oyun: [
       { ad: "That Dragon, Cancer", kim: "Numinous Games", yil: 2016, not: "Bir anne babanın, kansere yakalanan küçük oğullarıyla geçirdiği zamanı anlatan gerçek bir hikâye." },
@@ -126,9 +126,9 @@ const ONERILER = {
       { ad: "Timecrimes", orijinal: "Los cronocrímenes", kim: "Nacho Vigalondo", yil: 2007, not: "Bir adam aynı saati tekrar tekrar düzeltmeye çalışıp her şeyi daha da karıştırıyor." },
     ],
     sarki: [
-      { ad: "Once in a Lifetime", kim: "Talking Heads", yil: 1980, not: "\"Same as it ever was\": her şey hep aynı." },
-      { ad: "Do It Again", kim: "Steely Dan", yil: 1972, not: "Aynı hatayı yeniden yapmak üzerine." },
-      { ad: "Sisyphus", kim: "Andrew Bird", yil: 2019, not: "" },
+      { ad: "Once in a Lifetime", kim: "Talking Heads", yil: 1980 },
+      { ad: "Do It Again", kim: "Steely Dan", yil: 1972 },
+      { ad: "Sisyphus", kim: "Andrew Bird", yil: 2019 },
     ],
     oyun: [
       { ad: "Outer Wilds", kim: "Mobius Digital", yil: 2019, not: "Güneş her 22 dakikada bir patlıyor, sen de her seferinde aynı sabaha uyanıp yeniden deniyorsun." },
@@ -147,9 +147,9 @@ const ONERILER = {
       { ad: "Fly Away Home", kim: "Carroll Ballard", yil: 1996, not: "Bir kız, küçük bir uçakla kazlara göç yolunu gösteriyor." },
     ],
     sarki: [
-      { ad: "Fly", kim: "Nick Drake", yil: 1970, not: "" },
-      { ad: "Feeling Gravity's Pull", kim: "R.E.M.", yil: 1985, not: "Yer çekimini hissetmek ve ondan kurtulmak." },
-      { ad: "Flightless Bird, American Mouth", kim: "Iron & Wine", yil: 2007, not: "Uçamayan bir kuş. Temanın tersi." },
+      { ad: "Fly", kim: "Nick Drake", yil: 1970 },
+      { ad: "Feeling Gravity's Pull", kim: "R.E.M.", yil: 1985 },
+      { ad: "Flightless Bird, American Mouth", kim: "Iron & Wine", yil: 2007 },
     ],
     oyun: [
       { ad: "AER: Memories of Old", kim: "Forgotten Key", yil: 2017, not: "Bir kuşa dönüşüp gökyüzünde yüzen adalar arasında uçuyorsun." },
@@ -168,9 +168,9 @@ const ONERILER = {
       { ad: "The Nightmare", kim: "Rodney Ascher", yil: 2015, not: "Belgesel. Uyku felci yaşayanlar odadaki \"gölge adamı\" anlatıyor." },
     ],
     sarki: [
-      { ad: "Ghosts", kim: "Japan", yil: 1981, not: "" },
-      { ad: "Haunted", kim: "Poe", yil: 2000, not: "Şarkıcı Poe, Yapraklar Evi'nin yazarının kardeşi. Albüm kitapla birlikte yazıldı." },
-      { ad: "Is There Anybody Out There?", kim: "Pink Floyd", yil: 1979, not: "" },
+      { ad: "Ghosts", kim: "Japan", yil: 1981 },
+      { ad: "Haunted", kim: "Poe", yil: 2000 },
+      { ad: "Is There Anybody Out There?", kim: "Pink Floyd", yil: 1979 },
     ],
     oyun: [
       { ad: "Visage", kim: "SadSquare Studio", yil: 2020, not: "Boş bir evde, görmediğin ama orada olduğunu hissettiğin bir şeyle baş başasın." },
@@ -189,9 +189,9 @@ const ONERILER = {
       { ad: "Sınav", kim: "Ömer Faruk Sorak", yil: 2006, not: "Üniversite sınavından önce soruları çalmaya çalışan öğrenciler." },
     ],
     sarki: [
-      { ad: "Pressure", kim: "Billy Joel", yil: 1982, not: "" },
-      { ad: "Wonderful World", kim: "Sam Cooke", yil: 1960, not: "\"Don't know much about history\": derslerden hiçbir şey bilmemek." },
-      { ad: "Nervous Breakdown", kim: "Black Flag", yil: 1978, not: "" },
+      { ad: "Pressure", kim: "Billy Joel", yil: 1982 },
+      { ad: "Wonderful World", kim: "Sam Cooke", yil: 1960 },
+      { ad: "Nervous Breakdown", kim: "Black Flag", yil: 1978 },
     ],
     oyun: [
       { ad: "Night in the Woods", kim: "Infinite Fall", yil: 2017, not: "Üniversiteyi bırakıp memleketine dönen Mae, başarısız olmanın utancıyla yüzleşiyor." },
@@ -210,9 +210,9 @@ const ONERILER = {
       { ad: "Funny Games", kim: "Michael Haneke", yil: 1997, not: "Bir aileyi tatil evinde iki kibar genç rehin alıyor. Ağır bir film." },
     ],
     sarki: [
-      { ad: "Fight Test", kim: "The Flaming Lips", yil: 2002, not: "" },
-      { ad: "Knife", kim: "Grizzly Bear", yil: 2006, not: "" },
-      { ad: "The Guns of Brixton", kim: "The Clash", yil: 1979, not: "" },
+      { ad: "Fight Test", kim: "The Flaming Lips", yil: 2002 },
+      { ad: "Knife", kim: "Grizzly Bear", yil: 2006 },
+      { ad: "The Guns of Brixton", kim: "The Clash", yil: 1979 },
     ],
     oyun: [
       { ad: "Darkwood", kim: "Acid Wizard Studio", yil: 2017, not: "Gündüz evini güçlendiriyorsun, gece ormandan gelen saldırılara karşı sabaha kadar dayanmaya çalışıyorsun." },
@@ -231,9 +231,9 @@ const ONERILER = {
       { ad: "Jacob's Ladder", kim: "Adrian Lyne", yil: 1990, not: "Rüya ile gerçek arasında sıkışıp kalan bir adam." },
     ],
     sarki: [
-      { ad: "How to Disappear Completely", kim: "Radiohead", yil: 2000, not: "\"Ben burada değilim, bu olmuyor.\"" },
-      { ad: "Silent Shout", kim: "The Knife", yil: 2006, not: "Sessiz bir çığlık. Bağıramamak." },
-      { ad: "Svefn-g-englar", kim: "Sigur Rós", yil: 1999, not: "Adı \"uyurgezer melekler\" demek. Yarı uyanık bir hal." },
+      { ad: "How to Disappear Completely", kim: "Radiohead", yil: 2000 },
+      { ad: "Silent Shout", kim: "The Knife", yil: 2006 },
+      { ad: "Svefn-g-englar", kim: "Sigur Rós", yil: 1999 },
     ],
     oyun: [
       { ad: "Amnesia: The Dark Descent", kim: "Frictional Games", yil: 2010, not: "Savaşamıyorsun, sadece saklanabiliyorsun. Yaratığa bakmak bile aklını kaybettiriyor." },
@@ -252,9 +252,9 @@ const ONERILER = {
       { ad: "After Life", orijinal: "Wandafuru raifu", kim: "Hirokazu Kore-eda", yil: 1998, not: "Ölenler sonsuza kadar yanlarına alacakları tek bir anıyı seçiyor." },
     ],
     sarki: [
-      { ad: "Bright Horses", kim: "Nick Cave & The Bad Seeds", yil: 2019, not: "Ölen oğlunun bir trenle eve döndüğünü hayal eden bir baba." },
-      { ad: "Death with Dignity", kim: "Sufjan Stevens", yil: 2015, not: "" },
-      { ad: "Real Death", kim: "Mount Eerie", yil: 2017, not: "Ölen eşine gelen bir paket. Çok ağır bir şarkı." },
+      { ad: "Bright Horses", kim: "Nick Cave & The Bad Seeds", yil: 2019 },
+      { ad: "Death with Dignity", kim: "Sufjan Stevens", yil: 2015 },
+      { ad: "Real Death", kim: "Mount Eerie", yil: 2017 },
     ],
     oyun: [
       { ad: "Spiritfarer", kim: "Thunder Lotus", yil: 2020, not: "Ölmüş insanların ruhlarını gemine alıp son yolculuklarına götürüyorsun. Gitmeden önce onlarla yaşıyor, konuşuyorsun." },
@@ -273,9 +273,9 @@ const ONERILER = {
       { ad: "El espíritu de la colmena", kim: "Víctor Erice", yil: 1973, not: "Frankenstein filmini izleyen küçük bir kız, canavarı aramaya başlıyor." },
     ],
     sarki: [
-      { ad: "Kentucky Avenue", kim: "Tom Waits", yil: 1978, not: "Çocukluk arkadaşlarıyla geçen sokak." },
-      { ad: "Neighborhood #1 (Tunnels)", kim: "Arcade Fire", yil: 2004, not: "Çocukların karla kaplı bir mahallede tüneller kazması." },
-      { ad: "Childhood", kim: "Michael Jackson", yil: 1995, not: "Kaybedilen çocukluk üzerine." },
+      { ad: "Kentucky Avenue", kim: "Tom Waits", yil: 1978 },
+      { ad: "Neighborhood #1 (Tunnels)", kim: "Arcade Fire", yil: 2004 },
+      { ad: "Childhood", kim: "Michael Jackson", yil: 1995 },
     ],
     oyun: [
       { ad: "Among the Sleep", kim: "Krillbite Studio", yil: 2014, not: "İki yaşında bir çocuksun. Gece evde annesini arayan bir bebeğin gözünden." },
@@ -294,9 +294,9 @@ const ONERILER = {
       { ad: "Carnival of Souls", kim: "Herk Harvey", yil: 1962, not: "Bir kazadan sağ kurtulan kadın, hâlâ hayatta olup olmadığından şüphe ediyor." },
     ],
     sarki: [
-      { ad: "Where the Wild Roses Grow", kim: "Nick Cave & Kylie Minogue", yil: 1995, not: "Öldürülen kadının ağzından anlatılıyor." },
-      { ad: "Knives Out", kim: "Radiohead", yil: 2001, not: "" },
-      { ad: "Down by the Water", kim: "PJ Harvey", yil: 1995, not: "" },
+      { ad: "Where the Wild Roses Grow", kim: "Nick Cave & Kylie Minogue", yil: 1995 },
+      { ad: "Knives Out", kim: "Radiohead", yil: 2001 },
+      { ad: "Down by the Water", kim: "PJ Harvey", yil: 1995 },
     ],
     oyun: [
       { ad: "Twelve Minutes", kim: "Luís António", yil: 2021, not: "Bir adam evine gelip seni öldürüyor, sen de aynı 12 dakikayı tekrar tekrar yaşıyorsun." },
@@ -315,9 +315,9 @@ const ONERILER = {
       { ad: "Swimming Pool", kim: "François Ozon", yil: 2003, not: "Bir yazar, yazlık bir evin havuzu başında hayal ile gerçeği karıştırıyor." },
     ],
     sarki: [
-      { ad: "Song to the Siren", kim: "This Mortal Coil", yil: 1983, not: "Denizde bir deniz kızına seslenmek." },
-      { ad: "The Swimming Song", kim: "Loudon Wainwright III", yil: 1973, not: "Bütün yaz boyunca yüzmek." },
-      { ad: "Underwater Love", kim: "Smoke City", yil: 1997, not: "Suyun altında, rüya gibi." },
+      { ad: "Song to the Siren", kim: "This Mortal Coil", yil: 1983 },
+      { ad: "The Swimming Song", kim: "Loudon Wainwright III", yil: 1973 },
+      { ad: "Underwater Love", kim: "Smoke City", yil: 1997 },
     ],
     oyun: [
       { ad: "Abzû", kim: "Giant Squid", yil: 2016, not: "Sessiz bir okyanusun derinliklerinde balık sürüleriyle birlikte yüzüyorsun." },

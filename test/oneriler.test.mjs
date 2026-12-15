@@ -20,7 +20,8 @@ for (const tema of TEMALAR) {
     for (const e of liste) {
       if (!e.ad || !e.kim) hatalar.push(`${tema.id}.${tur}: adı ya da kişisi eksik bir eser`);
       if (!Number.isInteger(e.yil) || e.yil < 1800 || e.yil > 2026) hatalar.push(`${tema.id}.${tur}: "${e.ad}" yılı hatalı (${e.yil})`);
-      if (typeof e.not !== "string") hatalar.push(`${tema.id}.${tur}: "${e.ad}" not alanı yok`);
+      if (tur === "sarki" && "not" in e) hatalar.push(`${tema.id}.sarki: "${e.ad}" şarkılarda not olmamalı`);
+      if (tur !== "sarki" && typeof e.not !== "string") hatalar.push(`${tema.id}.${tur}: "${e.ad}" not alanı yok`);
       if (e.orijinal === e.ad) hatalar.push(`${tema.id}.${tur}: "${e.ad}" orijinal adı aynıysa alan yazılmamalı`);
       const anahtar = `${tur}|${e.ad}|${e.kim}`;
       if (goruldu.has(anahtar)) hatalar.push(`"${e.ad}" iki temada: ${goruldu.get(anahtar)} ve ${tema.id}`);
@@ -33,7 +34,7 @@ for (const id of Object.keys(ONERILER)) {
 }
 
 const toplam = [...goruldu.keys()].length;
-const notsuz = Object.values(ONERILER).flatMap((o) => Object.values(o).flat()).filter((e) => !e.not).length;
-console.log(`${toplam} eser, ${notsuz} tanesinin notu boş.`);
+const notsuz = Object.values(ONERILER).flatMap((o) => [...o.kitap, ...o.film, ...o.oyun]).filter((e) => !e.not).length;
+console.log(`${toplam} eser, ${notsuz} kitap/film/oyunun notu boş.`);
 if (hatalar.length) { console.log(hatalar.map((h) => "  HATA " + h).join("\n")); process.exit(1); }
 console.log("Hepsi geçti.");
