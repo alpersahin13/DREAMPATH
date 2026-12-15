@@ -52,6 +52,10 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
+/* Alttaki sabit sekme çubuğu odaklanan öğenin üstünü örtmesin. */
+html { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+@media (min-width: 48rem) { html { scroll-padding-bottom: 0; scroll-padding-top: 4rem; } }
+
 body {
   margin: 0 auto;
   max-width: 46rem;
@@ -169,6 +173,15 @@ button {
 button:hover { opacity: 0.88; }
 
 :focus-visible { outline: 3px solid var(--baglanti); outline-offset: 2px; }
+
+/* Sesle yazma */
+.ses-satiri { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; margin-top: 0.5rem; }
+.ses-dugme { display: inline-flex; align-items: center; gap: 0.35rem; margin: 0; min-height: 2.5rem; padding: 0.35rem 0.85rem; }
+.ses-dugme[hidden] { display: none; }
+.ses-dugme svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ses-dugme[aria-pressed="true"] { background: var(--dugme); color: var(--dugme-yazi); border-color: var(--dugme); }
+.ses-durum { margin: 0; }
+.ses-durum:empty { display: none; }
 
 /* Duygu seçimi: radyo düğmeleri, dokunması kolay olsun diye hap biçiminde. */
 .duygu-secimi { margin: 1.25rem 0 0; padding: 0; border: 0; }

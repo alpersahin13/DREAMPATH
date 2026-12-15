@@ -47,7 +47,15 @@
         <label for="ruya">Rüyan</label>
         <textarea id="ruya" name="ruya" rows="7" maxlength="3000"
           placeholder="Örneğin: Eski okulumdaydım, sınava geç kalmıştım. Koridorda biri beni kovalıyordu…"></textarea>
-        <p class="kucuk">Yazdığın rüya sadece bu tarayıcıda kalır, hiçbir yere gönderilmez.</p>
+        <div class="ses-satiri">
+          <button type="button" id="ses-dugme" class="ikincil ses-dugme" aria-pressed="false" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
+            <span>Sesle yaz</span>
+          </button>
+          <span id="ses-durum" class="kucuk ses-durum" role="status" aria-live="polite"></span>
+        </div>
+        <p class="kucuk">Yazdığın rüya sadece bu tarayıcıda saklanır.</p>
+        <p id="ses-notu" class="kucuk" hidden>Sesle yazarken konuşman, yazıya çevrilmesi için tarayıcının konuşma tanıma hizmetine gider (Chrome'da Google'a, Safari'de Apple'a). Çıkan metin yine sadece bu tarayıcıda saklanır.</p>
         <fieldset class="duygu-secimi">
           <legend>Rüyada en çok ne hissettin? <span class="kucuk">İstersen boş bırak.</span></legend>
           <div id="duygu-secenekleri" class="secenekler"></div>
@@ -72,7 +80,7 @@
 
       <section class="mesaj" aria-labelledby="mesaj-baslik">
         <h2 id="mesaj-baslik">Bir fikrin ya da eksik gördüğün bir şey mi var?</h2>
-        <p class="kucuk">İsim ya da e-posta sormuyorum. Buraya yazdığın mesaj, yukarıya yazdığın rüyadan ayrı gider. Rüyan hiçbir yere gönderilmez.</p>
+        <p class="kucuk">İsim ya da e-posta sormuyorum. Buraya yazdığın mesaj, yukarıya yazdığın rüyadan ayrı gider. Rüyan bu mesajla gönderilmez.</p>
         <form id="mesaj-formu" class="mesaj-formu" novalidate>
           <input type="hidden" name="access_key" value="32ab6b60-a8a5-4047-9a83-ad994a1d6d71">
           <input type="hidden" name="subject" value="DreamPath mesajı">
@@ -190,6 +198,7 @@
   <script src="js/oneriler.js" defer></script>
   <script src="js/veri.js" defer></script>
   <script src="js/takvim.js" defer></script>
+  <script src="js/ses.js" defer></script>
   <script src="js/app.js" defer></script>
 </body>
 </html>

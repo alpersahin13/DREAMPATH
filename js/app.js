@@ -341,8 +341,17 @@
     if (dugme) temaSec(dugme.dataset.tema);
   });
 
+  const sesliYazma = sesliYazmaKur({
+    kutu,
+    dugme: document.getElementById("ses-dugme"),
+    durum: document.getElementById("ses-durum"),
+    gorunurler: [document.getElementById("ses-notu")],
+    degisti: (metin) => DEPO.taslakYaz(metin),
+  });
+
   form.addEventListener("submit", (olay) => {
     olay.preventDefault();
+    sesliYazma.durdur();
     // Kopyalanan metinlerde "ü" bazen "u" + iki nokta olarak iki karakter gelir ve motor
     // kelimeyi ikiye böler. NFC harfleri birleştirir. Vurgulanan konumlar bu metne göre
     // hesaplandığı için ekrana da aynı metin basılıyor.
