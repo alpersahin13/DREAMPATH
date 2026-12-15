@@ -39,7 +39,8 @@
 body {
   margin: 0 auto;
   max-width: 46rem;
-  padding: 2.5rem 1.25rem 3rem;
+  /* Altta sabit sekme çubuğu var; son satırlar onun altında kalmasın. */
+  padding: 2rem 1.25rem calc(6rem + env(safe-area-inset-bottom));
   background: var(--zemin);
   color: var(--yazi);
   font-family: var(--sans);
@@ -52,8 +53,75 @@ a { color: var(--baglanti); }
 h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.25; }
 
 /* Üst kısım */
-.ust h1 { margin: 0; font-size: 2.25rem; letter-spacing: -0.01em; }
-.giris { margin: 0.5rem 0 2rem; color: var(--soluk); max-width: 36rem; }
+.ust h1 { margin: 0 0 1rem; font-size: 2rem; letter-spacing: -0.01em; }
+
+/* Sekmeler: telefonda ekranın altında, başparmağın yetiştiği yerde.
+   Geniş ekranda başlığın altında, sayfa kayınca üstte kalır. */
+.sekmeler {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  background: var(--kart);
+  border-top: 1px solid var(--cizgi);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.sekmeler a {
+  flex: 1;
+  max-width: 7rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.5rem 0.25rem 0.45rem;
+  color: var(--soluk);
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+.sekmeler a[aria-current="page"] { color: var(--yazi); font-weight: 700; }
+.sekmeler svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sekmeler a[aria-current="page"] svg { stroke-width: 2.2; }
+
+@media (min-width: 48rem) {
+  body { padding-bottom: 3rem; }
+  .sekmeler {
+    position: sticky;
+    top: 0;
+    justify-content: flex-start;
+    gap: 0.25rem;
+    margin: 0 0 2rem;
+    background: var(--zemin);
+    border-top: 0;
+    border-bottom: 1px solid var(--cizgi);
+    padding: 0;
+  }
+  .sekmeler a {
+    flex: none;
+    max-width: none;
+    flex-direction: row;
+    gap: 0.4rem;
+    padding: 0.7rem 0.8rem;
+    font-size: 0.95rem;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+  }
+  .sekmeler a[aria-current="page"] { border-bottom-color: var(--yazi); }
+  .sekmeler svg { width: 1.15rem; height: 1.15rem; }
+}
+
+.panel > h2:first-child, .panel > section > h2:first-child { margin-top: 0; font-size: 1.5rem; }
+.giris { margin: 0 0 2rem; color: var(--soluk); max-width: 36rem; }
 
 .kucuk { font-size: 0.875rem; color: var(--soluk); margin: 0.4rem 0 0; }
 
@@ -160,8 +228,7 @@ mark {
 .eser-orijinal:empty, .eser-not:empty { display: none; }
 
 /* Dream Dump */
-.dump { margin-top: 2.5rem; border-top: 1px solid var(--cizgi); padding-top: 1.25rem; }
-.dump h2 { margin: 0 0 0.3rem; font-size: 1.2rem; }
+.dump h2 { margin: 0 0 0.3rem; }
 .dump-bos { color: var(--soluk); margin: 1rem 0 0; }
 .dump-listesi { list-style: none; margin: 1rem 0 0; padding: 0; }
 .dump-kayit {

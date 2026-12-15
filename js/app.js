@@ -8,9 +8,6 @@
 (function () {
   "use strict";
 
-  const KAYIT_ANAHTARI = "dreampath:ruya";
-  const DUMP_ANAHTARI = "dreampath:dump";
-  const DUMP_EN_FAZLA = 100;
   const TUR_SIRASI = ["kitap", "film", "sarki", "oyun"];
 
   const form = document.getElementById("ruya-formu");
@@ -29,36 +26,37 @@
   const dumpTemizle = document.getElementById("dump-temizle");
   const dumpKalibi = document.getElementById("dump-kalibi");
 
-  // localStorage gizli sekmede ya da kapalıyken hata verebilir. O zaman kaydetmeden devam.
-  const depo = {
-    oku() {
-      try { return localStorage.getItem(KAYIT_ANAHTARI) || ""; } catch { return ""; }
-    },
-    yaz(metin) {
-      try {
-        if (metin) localStorage.setItem(KAYIT_ANAHTARI, metin);
-        else localStorage.removeItem(KAYIT_ANAHTARI);
-      } catch { /* kaydedilemedi, sorun değil */ }
-    },
-  };
+  // Sekmeler. Adres çubuğundaki #dump gibi bir parça hangi bölümün açık olduğunu
+  // söyler; böylece telefondaki geri tuşu da bir önceki bölüme döner.
+  const paneller = [...document.querySelectorAll("[data-panel]")];
+  const sekmeBaglantilari = [...document.querySelectorAll("[data-sekme]")];
+  const SEKMELER = paneller.map((p) => p.dataset.panel);
+  let acikSekme = null;
 
-  // Dream Dump: gönderilen rüyalar, en yenisi başta. Tarayıcıdan okunan veri bozuk ya da
-  // elle değiştirilmiş olabilir, bu yüzden metni ve tarihi olmayan kayıtlar atlanıyor.
-  const dump = {
-    oku() {
-      try {
-        const veri = JSON.parse(localStorage.getItem(DUMP_ANAHTARI) || "[]");
-        if (!Array.isArray(veri)) return [];
-        return veri.filter((k) => k && typeof k.id === "string" && typeof k.metin === "string" && typeof k.tarih === "string");
-      } catch { return []; }
-    },
-    yaz(kayitlar) {
-      try {
-        if (kayitlar.length) localStorage.setItem(DUMP_ANAHTARI, JSON.stringify(kayitlar));
-        else localStorage.removeItem(DUMP_ANAHTARI);
-      } catch { /* kaydedilemedi, sorun değil */ }
-    },
-  };
+  function sekmeyiGoster(ad) {
+    if (!SEKMELER.includes(ad)) ad = SEKMELER[0];
+    if (ad === acikSekme) return;
+    const ilkAcilis = acikSekme === null;
+    acikSekme = ad;
+    for (const panel of paneller) panel.hidden = panel.dataset.panel !== ad;
+    for (const baglanti of sekmeBaglantilari) {
+      if (baglanti.dataset.sekme === ad) baglanti.setAttribute("aria-current", "page");
+      else baglanti.removeAttribute("aria-current");
+    }
+    if (!ilkAcilis) window.scrollTo(0, 0);
+    document.dispatchEvent(new CustomEvent("dreampath:sekme", { detail: ad }));
+  }
+
+  // Kod içinden sekme değiştirmek için. Adres değişince hashchange de gelebilir,
+  // ama sekme zaten açık olduğu için ikinci kez çizilmez.
+  function sekmeyeGit(ad) {
+    if (location.hash !== "#" + ad) history.pushState(null, "", "#" + ad);
+    sekmeyiGoster(ad);
+  }
+
+  const hashtenSekme = () => decodeURIComponent(location.hash.slice(1));
+  window.addEventListener("hashchange", () => sekmeyiGoster(hashtenSekme()));
+  window.addEventListener("popstate", () => sekmeyiGoster(hashtenSekme()));
 
   const tarihBicimi = new Intl.DateTimeFormat("tr-TR", {
     day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit",
@@ -87,7 +85,7 @@
   }
 
   function dumpCiz() {
-    const kayitlar = dump.oku();
+    const kayitlar = DEPO.dumpOku();
     dumpListesi.replaceChildren(...kayitlar.map(dumpSatiri));
     dumpBos.hidden = kayitlar.length > 0;
     dumpTemizle.hidden = kayitlar.length === 0;
@@ -95,7 +93,7 @@
 
   // Aynı rüya arka arkaya gönderilirse yeni kayıt açılmaz, eskisi güncellenir.
   function dumpaEkle(metin, temaIdleri) {
-    const kayitlar = dump.oku();
+    const kayitlar = DEPO.dumpOku();
     const yeni = {
       id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
       tarih: new Date().toISOString(),
@@ -104,7 +102,7 @@
     };
     if (kayitlar[0] && kayitlar[0].metin === metin) kayitlar[0] = { ...yeni, id: kayitlar[0].id };
     else kayitlar.unshift(yeni);
-    dump.yaz(kayitlar.slice(0, DUMP_EN_FAZLA));
+    DEPO.dumpYaz(kayitlar);
     dumpCiz();
   }
 
@@ -244,21 +242,22 @@
   dumpListesi.addEventListener("click", (olay) => {
     const satir = olay.target.closest(".dump-kayit");
     if (!satir) return;
-    const kayit = dump.oku().find((k) => k.id === satir.dataset.id);
+    const kayit = DEPO.dumpOku().find((k) => k.id === satir.dataset.id);
     if (!kayit) return;
     if (olay.target.closest(".dump-sil")) {
-      dump.yaz(dump.oku().filter((k) => k.id !== kayit.id));
+      DEPO.dumpYaz(DEPO.dumpOku().filter((k) => k.id !== kayit.id));
       dumpCiz();
     } else if (olay.target.closest(".dump-ac")) {
       kutu.value = kayit.metin;
-      depo.yaz(kayit.metin);
+      DEPO.taslakYaz(kayit.metin);
+      sekmeyeGit("yaz");
       ruyayiIsle(kayit.metin, false);
     }
   });
 
   dumpTemizle.addEventListener("click", () => {
     if (!window.confirm("Dream Dump'taki bütün rüyalar silinsin mi? Bu geri alınamaz.")) return;
-    dump.yaz([]);
+    DEPO.dumpYaz([]);
     dumpCiz();
   });
 
@@ -300,9 +299,10 @@
   });
 
   // Yazılan rüya sayfa yenilenince kaybolmasın.
-  kutu.value = depo.oku();
-  kutu.addEventListener("input", () => depo.yaz(kutu.value));
+  kutu.value = DEPO.taslakOku();
+  kutu.addEventListener("input", () => DEPO.taslakYaz(kutu.value));
   dumpCiz();
+  sekmeyiGoster(hashtenSekme());
 
   // Telefona uygulama olarak ekleme. Service worker dosyaları saklar,
   // böylece ana ekrandan açılan uygulama internet yokken de çalışır.
