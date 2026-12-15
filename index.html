@@ -28,6 +28,10 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
       <span>Dump</span>
     </a>
+    <a href="#takvim" data-sekme="takvim">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+      <span>Takvim</span>
+    </a>
   </nav>
 
   <main>
@@ -106,6 +110,15 @@
         <button type="button" id="dump-temizle" class="ikincil" hidden>Hepsini sil</button>
       </section>
     </div>
+
+    <div class="panel" data-panel="takvim" hidden>
+      <section aria-labelledby="takvim-baslik">
+        <h2 id="takvim-baslik">Rüya takvimi</h2>
+        <p class="kucuk">Rüya kaydettiğin günler renkli. Renk koyulaştıkça o gün daha çok rüya kaydetmişsin. Renkli bir güne dokununca o günün rüyaları Dream Dump'ta açılır.</p>
+        <p id="takvim-bos" class="dump-bos" hidden>Henüz kayıtlı bir rüyan yok. "Temaları bul"a bastığın rüyalar burada günlerine göre işaretlenecek.</p>
+        <div id="takvim" class="takvim"></div>
+      </section>
+    </div>
   </main>
 
   <footer class="alt">
@@ -161,6 +174,7 @@
   <script src="js/eslestir.js" defer></script>
   <script src="js/oneriler.js" defer></script>
   <script src="js/veri.js" defer></script>
+  <script src="js/takvim.js" defer></script>
   <script src="js/app.js" defer></script>
 </body>
 </html>

@@ -16,7 +16,7 @@ function sahteDepo(baslangic = {}) {
   };
 }
 
-const ADLAR = ["DEPO", "DUYGULAR", "duyguAdi", "gunAnahtari", "dumpaKayitEkle", "kayitTemalari", "YOK", "dumpFiltrele", "sayimlar"];
+const ADLAR = ["DEPO", "DUYGULAR", "duyguAdi", "gunAnahtari", "dumpaKayitEkle", "kayitTemalari", "YOK", "dumpFiltrele", "sayimlar", "gunlukSayilar", "ayIzgarasi", "aylikOzet"];
 function yukle(depo) {
   return new Function("localStorage", oku("js/temalar.js") + oku("js/veri.js") + `; return { ${ADLAR.join(", ")} };`)(depo);
 }
@@ -93,6 +93,32 @@ kontrol(V.duyguAdi("kaygi") === "Kaygı" && V.duyguAdi("yok") === "" && V.duyguA
   kontrol(idler({ tema: "dusmek", duygu: "mutluluk", bas: "2026-12-12" }) === "a", "filtreler birlikte çalışıyor");
   const s = V.sayimlar(liste);
   kontrol(s.tema.get("dusmek") === 2 && s.tema.get(V.YOK) === 1 && s.duygu.get(V.YOK) === 2, "sayımlar");
+}
+
+// Takvim
+{
+  const aralik = V.ayIzgarasi(2026, 11);
+  kontrol(aralik.every((h) => h.length === 7), "her hafta yedi gün");
+  kontrol(aralik[0][0] === null && aralik[0][1] === "2026-12-01", "1 Aralık 2026 salı, haftanın ikinci kutusu");
+  kontrol(aralik.flat().filter(Boolean).length === 31, "Aralık'ta 31 gün");
+  const subat = V.ayIzgarasi(2027, 1);
+  kontrol(subat.flat().filter(Boolean).length === 28 && subat[0][0] === "2027-02-01", "Şubat 2027 pazartesi başlıyor, 28 gün");
+  kontrol(V.ayIzgarasi(2028, 1).flat().filter(Boolean).length === 29, "artık yılda Şubat 29 gün");
+
+  const k = (gun, ay, temalar, duygu) => ({ id: "" + gun + ay, metin: "x", tarih: new Date(2026, ay, gun, 22, 50).toISOString(), temalar, duygu });
+  const liste = [k(16, 11, ["dusmek"], "kaygi"), k(16, 11, ["ucmak"], "mutluluk"), k(2, 11, ["ucmak"], "mutluluk"), k(20, 10, ["okul"], null)];
+  const sayi = V.gunlukSayilar(liste);
+  kontrol(sayi.get("2026-12-16") === 2 && sayi.get("2026-12-02") === 1, "aynı gündeki rüyalar sayılıyor");
+
+  const ozet = V.aylikOzet(liste, new Date(2026, 11, 16), 3);
+  kontrol(ozet.map((o) => o.ay).join() === "9,10,11", "son üç ay, eskiden yeniye");
+  const aralikOzet = ozet[2];
+  kontrol(aralikOzet.sayi === 3 && aralikOzet.gunSayisi === 2, "Aralık: 3 rüya, 2 gün");
+  kontrol(aralikOzet.enSikTema.id === "ucmak" && aralikOzet.enSikTema.sayi === 2, "en sık tema");
+  kontrol(aralikOzet.enSikDuygu.id === "mutluluk", "en sık duygu");
+  kontrol(ozet[1].enSikDuygu === null && ozet[0].sayi === 0 && ozet[0].enSikTema === null, "duygusuz ve boş aylar");
+  const yilDonumu = V.aylikOzet([], new Date(2027, 0, 10), 2);
+  kontrol(yilDonumu[0].yil === 2026 && yilDonumu[0].ay === 11, "yıl dönümünde önceki ay Aralık 2026");
 }
 
 console.log(hata ? `${hata} hata` : "Hepsi geçti.");

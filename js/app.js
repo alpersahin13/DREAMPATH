@@ -398,6 +398,17 @@
     }
   });
 
+  // Rüya takvimi. Sekme her açıldığında güncel kayıtlarla yeniden çizilir.
+  const takvim = takvimKur(document.getElementById("takvim"), {
+    kayitlariAl: () => DEPO.dumpOku(),
+    gunSecildi: (gun) => filtreyleDumpaGit({ bas: gun, son: gun }),
+  });
+  document.addEventListener("dreampath:sekme", (olay) => {
+    if (olay.detail !== "takvim") return;
+    document.getElementById("takvim-bos").hidden = DEPO.dumpOku().length > 0;
+    takvim.ciz();
+  });
+
   // Yazılan rüya sayfa yenilenince kaybolmasın.
   kutu.value = DEPO.taslakOku();
   kutu.addEventListener("input", () => DEPO.taslakYaz(kutu.value));

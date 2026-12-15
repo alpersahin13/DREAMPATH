@@ -131,3 +131,60 @@ function sayimlar(kayitlar) {
   }
   return { tema, duygu };
 }
+
+// Takvim: her gün kaç rüya kaydedilmiş. Anahtar gunAnahtari() biçiminde.
+function gunlukSayilar(kayitlar) {
+  const sayilar = new Map();
+  for (const k of kayitlar) {
+    const gun = gunAnahtari(k.tarih);
+    sayilar.set(gun, (sayilar.get(gun) || 0) + 1);
+  }
+  return sayilar;
+}
+
+// Bir ayın takvim ızgarası, haftalar pazartesiden başlar. ay: 0 = ocak.
+// Ayın dışında kalan kutular null.
+function ayIzgarasi(yil, ay) {
+  const ilk = new Date(yil, ay, 1);
+  const gunSayisi = new Date(yil, ay + 1, 0).getDate();
+  const bosluk = (ilk.getDay() + 6) % 7; // pazar 0 geliyor, pazartesiyi 0 yap
+  const kutular = Array(bosluk).fill(null);
+  for (let g = 1; g <= gunSayisi; g++) kutular.push(gunAnahtari(new Date(yil, ay, g)));
+  while (kutular.length % 7) kutular.push(null);
+  const haftalar = [];
+  for (let i = 0; i < kutular.length; i += 7) haftalar.push(kutular.slice(i, i + 7));
+  return haftalar;
+}
+
+// En çok geçen kimlik. Eşitlikte sira listesinde önce gelen kazanır, böylece
+// sonuç her seferinde aynı çıkar.
+function enSik(sayac, sira) {
+  let en = null;
+  for (const id of sira) {
+    const sayi = sayac.get(id) || 0;
+    if (sayi > 0 && (!en || sayi > en.sayi)) en = { id, sayi };
+  }
+  return en;
+}
+
+// Son kacAy ayın özeti, eskiden yeniye: kaç rüya, kaç farklı gün, en sık tema ve duygu.
+function aylikOzet(kayitlar, sonTarih = new Date(), kacAy = 6) {
+  const aylar = [];
+  for (let i = kacAy - 1; i >= 0; i--) {
+    const t = new Date(sonTarih.getFullYear(), sonTarih.getMonth() - i, 1);
+    aylar.push({ yil: t.getFullYear(), ay: t.getMonth() });
+  }
+  return aylar.map(({ yil, ay }) => {
+    const onEk = `${yil}-${String(ay + 1).padStart(2, "0")}-`;
+    const buAy = kayitlar.filter((k) => gunAnahtari(k.tarih).startsWith(onEk));
+    const { tema, duygu } = sayimlar(buAy);
+    return {
+      yil,
+      ay,
+      sayi: buAy.length,
+      gunSayisi: gunlukSayilar(buAy).size,
+      enSikTema: enSik(tema, TEMALAR.map((t) => t.id)),
+      enSikDuygu: enSik(duygu, DUYGULAR.map((d) => d.id)),
+    };
+  });
+}

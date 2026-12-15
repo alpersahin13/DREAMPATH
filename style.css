@@ -15,6 +15,14 @@
   --dugme: #1e2430;
   --dugme-yazi: #f6f4ef;
 
+  /* Takvimde rüya sayısı: tek renk tonu, açıktan koyuya (1, 2, 3+). */
+  --yogun-1: #84b9f3;
+  --yogun-2: #257de0;
+  --yogun-3: #0f4a96;
+  --yogun-1-yazi: #1e2430;
+  --yogun-2-yazi: #ffffff;
+  --yogun-3-yazi: #ffffff;
+
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
@@ -31,6 +39,14 @@
     --vurgu-yazi: #fff6dc;
     --dugme: #e6e2d9;
     --dugme-yazi: #14171e;
+
+    /* Koyu zeminde sıra ters: az rüya zemine yakın koyu, çok rüya parlak. */
+    --yogun-1: #1757ac;
+    --yogun-2: #338ced;
+    --yogun-3: #9dc8f7;
+    --yogun-1-yazi: #ffffff;
+    --yogun-2-yazi: #0b0b0b;
+    --yogun-3-yazi: #0b0b0b;
   }
 }
 
@@ -292,6 +308,68 @@ mark {
 }
 .filtre-ozet { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 0.9rem 0 0; font-size: 0.9rem; color: var(--soluk); }
 .filtre-ozet button { margin: 0; }
+
+/* Rüya takvimi */
+.takvim { margin-top: 1rem; }
+.takvim-ust { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.takvim-ust button { margin: 0; min-width: 2.75rem; min-height: 2.75rem; font-size: 1.25rem; line-height: 1; }
+.takvim-ust button:disabled { opacity: 0.35; cursor: default; }
+.takvim-baslik { margin: 0; font-size: 1.2rem; }
+.takvim-tablo { width: 100%; border-collapse: separate; border-spacing: 3px; table-layout: fixed; margin-top: 0.5rem; }
+.takvim-tablo th { font: 600 0.75rem var(--sans); color: var(--soluk); padding: 0.2rem 0; }
+.takvim-tablo td { padding: 0; }
+.takvim-gun {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1;
+  margin: 0;
+  padding: 0;
+  border-radius: 6px;
+  background: var(--kart);
+  border: 1px solid var(--cizgi);
+  color: var(--soluk);
+  font: 0.9rem var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+button.takvim-gun { font-weight: 700; border: 0; }
+button.takvim-gun:hover { opacity: 1; box-shadow: 0 0 0 2px var(--yazi); }
+.yogunluk-1 { background: var(--yogun-1); color: var(--yogun-1-yazi); }
+.yogunluk-2 { background: var(--yogun-2); color: var(--yogun-2-yazi); }
+.yogunluk-3 { background: var(--yogun-3); color: var(--yogun-3-yazi); }
+.takvim-gun.bugun { box-shadow: inset 0 0 0 2px var(--yazi); }
+.takvim-lejant { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.9rem; margin-top: 0.6rem; font-size: 0.85rem; color: var(--soluk); }
+.lejant-parca { display: inline-flex; align-items: center; gap: 0.3rem; }
+.lejant-kutu { display: inline-block; width: 0.9rem; height: 0.9rem; border-radius: 3px; }
+.takvim-ozet { margin: 0.9rem 0 0; font-weight: 600; }
+
+.aylar-baslik { margin: 2rem 0 0.2rem; font-size: 1.1rem; }
+.aylar { list-style: none; margin: 0.75rem 0 0; padding: 0; }
+.ay-satiri {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr 4.5rem;
+  grid-template-areas: "ad cubuk sayi" "ad detay detay";
+  align-items: center;
+  gap: 0.1rem 0.75rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.55rem 0.25rem;
+  background: transparent;
+  color: var(--yazi);
+  border-bottom: 1px solid var(--cizgi);
+  border-radius: 0;
+  text-align: left;
+  font: 400 0.95rem var(--sans);
+}
+.ay-satiri:hover { opacity: 1; background: var(--kart); }
+.ay-satiri[aria-current="true"] .ay-adi { font-weight: 700; }
+.ay-adi { grid-area: ad; }
+.ay-cubuk-kutu { grid-area: cubuk; height: 0.6rem; }
+.ay-cubuk { display: block; height: 100%; min-width: 0; background: var(--yogun-2); border-radius: 0 4px 4px 0; }
+.ay-sayi { grid-area: sayi; text-align: right; font-variant-numeric: tabular-nums; color: var(--soluk); font-size: 0.875rem; }
+.ay-detay { grid-area: detay; font-size: 0.85rem; color: var(--soluk); }
+.ay-detay:empty { display: none; }
 
 button.ikincil {
   background: transparent;
