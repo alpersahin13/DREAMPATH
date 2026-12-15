@@ -12,8 +12,9 @@
 // Kökler küçük harfle ve Türkçe karakterlerle yazıldı. Metin de eşleştirmeden önce
 // toLocaleLowerCase("tr-TR") ile küçültülmeli, yoksa "I" harfi "ı" yerine "i" olur.
 //
-// Olumsuz çekimler ("kovalamadı", "düşmedim") hâlâ eşleşir. Bunu motor tarafında
-// ele alacağız (2. adım).
+// Olumsuz çekimleri ("kovalamadı", "düşmedim") js/eslestir.js ayıklıyor. "kaçamı",
+// "yetişem" gibi "-am/-em/-amı/-eme/-mı" ile biten köklerde olumsuzluk temanın kendisi
+// olduğu için bu kökler olumsuzluk kuralına takılmaz.
 
 const TEMALAR = [
   {
@@ -122,7 +123,7 @@ const TEMALAR = [
     aciklama: "Havada uçtuğun ya da süzüldüğün rüyalar.",
     kaynak: { tdq: "T11", yuzde: 48.3 },
     kokler: [
-      "uçuyor", "uçtu", "uçabil", "uçmak", "uçmaya", "uçar", "uçacak",
+      "uçuyor", "uçtu", "uçabil", "uçmak", "uçmaya", "uçmuş", "uçar", "uçacak",
       "süzül",
       "kanat",
     ],
@@ -146,7 +147,7 @@ const TEMALAR = [
     ifadeler: [
       "odada biri", "odada bir şey", "yanımda biri", "başımda biri",
       "biri vardı", "birinin olduğunu", "birinin varlığını",
-      "beni izliyor",
+      "beni izliyor", "beni izled",
     ],
     // "varlıklı" zengin demek. "gölgede oturduk" gibi cümlelerde gölge serinlik anlamında.
     haric: ["varlıklı", "gölgede", "gölgesinde", "gölgeye", "gölgeli", "gölgelik"],
@@ -204,7 +205,7 @@ const TEMALAR = [
       "felç",
       "bağıram",
     ],
-    ifadeler: ["hareket edemi", "hareket edeme", "olduğum yerde", "yerimden kalkam", "sesim çıkmı", "sesim çıkma", "dondu kal"],
+    ifadeler: ["hareket edemi", "hareket edeme", "olduğum yerde", "yerimden kalkam", "sesim çıkmı", "sesim çıkmadı", "dondu kal"],
     // "dondu" kökü "dondurma" kelimesini yakalardı, bu yüzden "dondum" ve "donduk" kullanıldı.
     haric: [],
   },
@@ -221,7 +222,7 @@ const TEMALAR = [
       "hayattay",
       "yaşıyormuş",
     ],
-    ifadeler: ["hala yaşıyor", "hâlâ yaşıyor", "hayata dön", "hayata geri", "ölümden dön", "yıllar önce öl"],
+    ifadeler: ["hala yaşıyor", "hayata dön", "hayata geri", "ölümden dön", "yıllar önce öl"],
     // "canlı" tek başına kullanılmadı: "canlı yayın", "canlı renkler" gibi anlamları var.
     // "yaşıyormuşum": "bir köyde yaşıyormuşum" gibi cümleler bu tema değil.
     haric: ["yaşıyormuşum", "yaşıyormuşuz"],
@@ -274,4 +275,18 @@ const TEMALAR = [
     // kelimesini yakalardı. "yüzer" kökü "yüzey" kelimesini yakalamıyor.
     haric: [],
   },
+];
+
+// Türkçe karakter kullanılmadan yazılmış rüyalarda (örneğin "dusuyordum") kökler de
+// sadeleştirilir: ç→c, ğ→g, ı→i, ö→o, ş→s, ü→u. Aşağıdaki kökler sadeleşince başka
+// yaygın bir kelimeye dönüştüğü için o durumda kullanılmaz.
+const SADE_MODDA_KULLANILMAYANLAR = [
+  "öldü",           // → "oldu"
+  "öldüğ",          // → "olduğ"
+  "öldüm",          // → "oldum"
+  "ölüyordum",      // → "oluyordum"
+  "ölüsü",          // → "oluşu"
+  "yıllar önce öl", // → "yıllar önce oldu"
+  "göle",           // → "gole"
+  "gölün",          // → "golün"
 ];
