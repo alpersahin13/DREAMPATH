@@ -2,7 +2,7 @@
 
 Gördüğün rüyayı DreamPath'e yazıp bir sonraki kitabını, filmini, şarkısını veya oyununu bulmak isteyenler için rüyadaki temalara göre elle seçilmiş eserleri eşleşme mantığıyla birlikte öneren günlük.
 
-**Canlı link:** henüz yayında değil.
+**Canlı link:** https://alpersahin13.github.io/DREAMPATH/
 
 ## DreamPath Nasıl çalışıyor?
 
@@ -14,9 +14,18 @@ Gördüğün rüyayı DreamPath'e yazıp bir sonraki kitabını, filmini, şark�
 
 Rüyalar sadece tarayıcında saklanacak, hiçbir sunucuya gönderilmeyecek.
 
+## Telefona uygulama olarak ekleme
+
+DreamPath telefona kurulabilen bir web uygulaması (PWA). Mağazadan indirilmiyor, linkten ekleniyor:
+
+- **Android (Chrome):** Sayfadaki "Telefona uygulama olarak ekle" düğmesine dokun. Düğme görünmüyorsa menüden "Ana ekrana ekle"yi seç.
+- **iPhone (Safari):** Paylaş düğmesine, sonra "Ana Ekrana Ekle"ye dokun.
+
+Ana ekrandaki simgeden açınca tarayıcı çubuğu olmadan tam ekran açılıyor. İlk açılıştan sonra internet olmadan da rüya yazıp tema bulabiliyorsun. Kapak resimleri ve anonim mesaj kutusu için internet gerekiyor.
+
 ## Kurulum
 
-Derleme adımı yok. Klasörü indirip `index.html` dosyasını tarayıcıda açman yeterli. Yerel sunucu istersen:
+Derleme adımı yok. Klasörü indirip `index.html` dosyasını tarayıcıda açman yeterli. Telefona ekleme ve internetsiz çalışma dosyadan açınca çalışmıyor; onlar için yerel sunucu gerekiyor:
 
 ```
 npx serve .
