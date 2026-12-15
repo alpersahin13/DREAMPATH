@@ -456,7 +456,7 @@
   });
 
   // Rüya takvimi. Sekme her açıldığında güncel kayıtlarla yeniden çizilir.
-  const takvim = takvimKur(document.getElementById("takvim"), {
+  const takvim = takvimKur(document.getElementById("takvim-kutusu"), {
     kayitlariAl: () => DEPO.dumpOku(),
     gunSecildi: (gun) => filtreyleDumpaGit({ bas: gun, son: gun }),
   });
@@ -467,7 +467,7 @@
   });
 
   // Rüya evreni.
-  const evren = evrenKur(document.getElementById("evren"), {
+  const evren = evrenKur(document.getElementById("evren-kutusu"), {
     kayitlariAl: () => DEPO.dumpOku(),
     temaRuyalari: (id) => filtreyleDumpaGit({ tema: id }),
     temaOnerileri: (id) => { sekmeyeGit("yaz"); temaSec(id); },
