@@ -152,7 +152,10 @@
 
   form.addEventListener("submit", (olay) => {
     olay.preventDefault();
-    ruyayiIsle(kutu.value);
+    // Kopyalanan metinlerde "ü" bazen "u" + iki nokta olarak iki karakter gelir ve motor
+    // kelimeyi ikiye böler. NFC harfleri birleştirir. Vurgulanan konumlar bu metne göre
+    // hesaplandığı için ekrana da aynı metin basılıyor.
+    ruyayiIsle(kutu.value.normalize("NFC"));
   });
 
   // Mesaj kutusu (Web3Forms). Sadece mesaj gider, rüya metni göndermeye karışmaz.
@@ -181,8 +184,8 @@
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(Object.fromEntries(veri)),
       });
-      const sonuc = await cevap.json();
-      if (!cevap.ok || !sonuc.success) throw new Error("gönderilemedi");
+      const yanit = await cevap.json();
+      if (!cevap.ok || !yanit.success) throw new Error("gönderilemedi");
       mesajKutusu.value = "";
       mesajDurumu("Teşekkürler, mesajın ulaştı.", false);
     } catch {
