@@ -274,6 +274,25 @@ mark {
 .dump-duygu { display: block; font-size: 0.85rem; color: var(--soluk); font-style: italic; }
 .dump-duygu:empty { display: none; }
 
+/* Dump filtreleri */
+.filtreler { margin: 1.25rem 0 0; padding: 1rem; background: var(--kart); border: 1px solid var(--cizgi); border-radius: 8px; }
+.hazir-araliklar { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.hazir-araliklar button { margin: 0; }
+.filtre-izgara { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 0.9rem; }
+.filtre-izgara label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem; font-weight: 600; min-width: 0; }
+.filtre-izgara input, .filtre-izgara select {
+  width: 100%;
+  min-width: 0;
+  padding: 0.45rem 0.5rem;
+  border: 1px solid var(--cizgi);
+  border-radius: 6px;
+  background: var(--zemin);
+  color: var(--yazi);
+  font: 1rem var(--sans);   /* 16px: iPhone dokununca sayfayı büyütmesin */
+}
+.filtre-ozet { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 0.9rem 0 0; font-size: 0.9rem; color: var(--soluk); }
+.filtre-ozet button { margin: 0; }
+
 button.ikincil {
   background: transparent;
   color: var(--soluk);

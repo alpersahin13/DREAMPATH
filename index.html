@@ -82,6 +82,26 @@
         <h2 id="dump-baslik">Dream Dump</h2>
         <p class="kucuk">"Temaları bul"a bastığın her rüya burada birikir. Hepsi sadece bu tarayıcıda durur.</p>
         <p id="dump-bos" class="dump-bos">Henüz kayıtlı bir rüyan yok.</p>
+
+        <div id="dump-filtre" class="filtreler" hidden>
+          <div class="hazir-araliklar" role="group" aria-label="Hazır tarih aralıkları">
+            <button type="button" class="ikincil" data-aralik="7">Son 7 gün</button>
+            <button type="button" class="ikincil" data-aralik="30">Son 30 gün</button>
+            <button type="button" class="ikincil" data-aralik="ay">Bu ay</button>
+          </div>
+          <div class="filtre-izgara">
+            <label>Başlangıç <input type="date" id="filtre-bas"></label>
+            <label>Bitiş <input type="date" id="filtre-son"></label>
+            <label>Tema <select id="filtre-tema"></select></label>
+            <label>Duygu <select id="filtre-duygu"></select></label>
+          </div>
+          <p class="filtre-ozet">
+            <span id="filtre-ozet" role="status"></span>
+            <button type="button" id="filtre-temizle" class="ikincil" hidden>Filtreleri temizle</button>
+          </p>
+        </div>
+        <p id="filtre-bos" class="dump-bos" hidden>Bu filtrelere uyan rüya yok.</p>
+
         <ol id="dump-listesi" class="dump-listesi"></ol>
         <button type="button" id="dump-temizle" class="ikincil" hidden>Hepsini sil</button>
       </section>

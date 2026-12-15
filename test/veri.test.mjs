@@ -16,7 +16,7 @@ function sahteDepo(baslangic = {}) {
   };
 }
 
-const ADLAR = ["DEPO", "DUYGULAR", "duyguAdi", "gunAnahtari", "dumpaKayitEkle", "kayitTemalari"];
+const ADLAR = ["DEPO", "DUYGULAR", "duyguAdi", "gunAnahtari", "dumpaKayitEkle", "kayitTemalari", "YOK", "dumpFiltrele", "sayimlar"];
 function yukle(depo) {
   return new Function("localStorage", oku("js/temalar.js") + oku("js/veri.js") + `; return { ${ADLAR.join(", ")} };`)(depo);
 }
@@ -72,6 +72,27 @@ kontrol(V.duyguAdi("kaygi") === "Kaygı" && V.duyguAdi("yok") === "" && V.duyguA
   kontrol(!("dreampath:dump" in depo.veri), "boş liste yazılınca anahtar siliniyor");
   const D2 = yukle(sahteDepo({ "dreampath:dump": "{bozuk" })).DEPO;
   kontrol(Array.isArray(D2.dumpOku()) && D2.dumpOku().length === 0, "JSON bozuksa boş liste");
+}
+
+// Filtreler
+{
+  const k = (id, gun, temalar, duygu) => ({ id, metin: id, tarih: new Date(2026, 11, gun, 9).toISOString(), temalar, duygu });
+  const liste = [
+    k("a", 15, ["ucmak", "dusmek"], "mutluluk"),
+    k("b", 10, ["dusmek"], "kaygi"),
+    k("c", 3, [], null),
+    k("d", 1, ["okul"], "bilinmeyen-duygu"),
+  ];
+  const idler = (f) => V.dumpFiltrele(liste, f).map((x) => x.id).join("");
+  kontrol(idler({}) === "abcd", "filtre yokken hepsi");
+  kontrol(idler({ bas: "2026-12-03", son: "2026-12-10" }) === "bc", "tarih aralığının iki ucu da dahil");
+  kontrol(idler({ tema: "dusmek" }) === "ab", "temaya göre");
+  kontrol(idler({ tema: V.YOK }) === "c", "tema bulunamayanlar");
+  kontrol(idler({ duygu: "kaygi" }) === "b", "duyguya göre");
+  kontrol(idler({ duygu: V.YOK }) === "cd", "duygusu seçilmemiş ya da tanınmayanlar");
+  kontrol(idler({ tema: "dusmek", duygu: "mutluluk", bas: "2026-12-12" }) === "a", "filtreler birlikte çalışıyor");
+  const s = V.sayimlar(liste);
+  kontrol(s.tema.get("dusmek") === 2 && s.tema.get(V.YOK) === 1 && s.duygu.get(V.YOK) === 2, "sayımlar");
 }
 
 console.log(hata ? `${hata} hata` : "Hepsi geçti.");

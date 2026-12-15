@@ -100,3 +100,34 @@ function dumpaKayitEkle(kayitlar, { metin, temalar, duygu = null, guncellenecekI
   else liste.unshift(yeni);
   return liste;
 }
+
+// Dream Dump filtresi. bas ve son "2026-12-01" biçiminde günler, ikisi de dahil.
+// tema ve duygu: "" hepsi, YOK seçilmemiş/bulunamamış olanlar, yoksa bir kimlik.
+const YOK = "__yok";
+
+function dumpFiltrele(kayitlar, { bas = "", son = "", tema = "", duygu = "" } = {}) {
+  return kayitlar.filter((k) => {
+    const gun = gunAnahtari(k.tarih);
+    if (bas && gun < bas) return false;
+    if (son && gun > son) return false;
+    const temalar = kayitTemalari(k);
+    if (tema === YOK && temalar.length > 0) return false;
+    if (tema && tema !== YOK && !temalar.includes(tema)) return false;
+    if (duygu === YOK && duyguAdi(k.duygu)) return false;
+    if (duygu && duygu !== YOK && k.duygu !== duygu) return false;
+    return true;
+  });
+}
+
+// Her temanın ve duygunun kaç rüyada geçtiği. Filtre listelerinde sayı göstermek için.
+function sayimlar(kayitlar) {
+  const tema = new Map();
+  const duygu = new Map();
+  for (const k of kayitlar) {
+    const temalar = kayitTemalari(k);
+    for (const id of temalar.length ? temalar : [YOK]) tema.set(id, (tema.get(id) || 0) + 1);
+    const d = duyguAdi(k.duygu) ? k.duygu : YOK;
+    duygu.set(d, (duygu.get(d) || 0) + 1);
+  }
+  return { tema, duygu };
+}

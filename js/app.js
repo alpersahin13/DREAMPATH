@@ -26,6 +26,14 @@
   const dumpTemizle = document.getElementById("dump-temizle");
   const dumpKalibi = document.getElementById("dump-kalibi");
   const duyguSecenekleri = document.getElementById("duygu-secenekleri");
+  const filtreKutusu = document.getElementById("dump-filtre");
+  const filtreBas = document.getElementById("filtre-bas");
+  const filtreSon = document.getElementById("filtre-son");
+  const filtreTema = document.getElementById("filtre-tema");
+  const filtreDuygu = document.getElementById("filtre-duygu");
+  const filtreOzet = document.getElementById("filtre-ozet");
+  const filtreTemizle = document.getElementById("filtre-temizle");
+  const filtreBos = document.getElementById("filtre-bos");
 
   // Dream Dump'tan açılan rüyanın kimliği. Metni değişmeden yeniden gönderilirse
   // yeni kayıt açılmaz, o kaydın duygusu ve temaları güncellenir.
@@ -90,12 +98,83 @@
     return satir;
   }
 
-  function dumpCiz() {
-    const kayitlar = DEPO.dumpOku();
-    dumpListesi.replaceChildren(...kayitlar.map(dumpSatiri));
-    dumpBos.hidden = kayitlar.length > 0;
-    dumpTemizle.hidden = kayitlar.length === 0;
+  const filtreDegerleri = () => ({
+    bas: filtreBas.value, son: filtreSon.value, tema: filtreTema.value, duygu: filtreDuygu.value,
+  });
+
+  // Seçili değer yeni listede de varsa korunur; yoksa (o rüyalar silindiyse) "Hepsi"ne döner.
+  function secenekleriDoldur(liste, secenekler) {
+    const secili = liste.value;
+    liste.replaceChildren(...secenekler.map(({ deger, yazi }) => {
+      const secenek = document.createElement("option");
+      secenek.value = deger;
+      secenek.textContent = yazi;
+      return secenek;
+    }));
+    liste.value = secenekler.some((s) => s.deger === secili) ? secili : "";
   }
+
+  // Listelerde sadece Dump'ta gerçekten geçen temalar ve duygular, kaç rüyada geçtikleriyle.
+  function filtreListeleriniDoldur(tum) {
+    const sayi = sayimlar(tum);
+    secenekleriDoldur(filtreTema, [
+      { deger: "", yazi: "Hepsi" },
+      ...TEMALAR.filter((t) => sayi.tema.has(t.id)).map((t) => ({ deger: t.id, yazi: `${t.ad} (${sayi.tema.get(t.id)})` })),
+      ...(sayi.tema.has(YOK) ? [{ deger: YOK, yazi: `Tema bulunamayan (${sayi.tema.get(YOK)})` }] : []),
+    ]);
+    secenekleriDoldur(filtreDuygu, [
+      { deger: "", yazi: "Hepsi" },
+      ...DUYGULAR.filter((d) => sayi.duygu.has(d.id)).map((d) => ({ deger: d.id, yazi: `${d.ad} (${sayi.duygu.get(d.id)})` })),
+      ...(sayi.duygu.has(YOK) ? [{ deger: YOK, yazi: `Duygu seçilmemiş (${sayi.duygu.get(YOK)})` }] : []),
+    ]);
+  }
+
+  function dumpCiz() {
+    const tum = DEPO.dumpOku();
+    filtreListeleriniDoldur(tum);
+    const kayitlar = dumpFiltrele(tum, filtreDegerleri());
+    const filtreVar = Object.values(filtreDegerleri()).some(Boolean);
+
+    dumpListesi.replaceChildren(...kayitlar.map(dumpSatiri));
+    dumpBos.hidden = tum.length > 0;
+    filtreKutusu.hidden = tum.length === 0;
+    filtreBos.hidden = tum.length === 0 || kayitlar.length > 0;
+    filtreOzet.textContent = filtreVar
+      ? `${tum.length} rüyadan ${kayitlar.length} tanesi gösteriliyor.`
+      : `${tum.length} rüya kayıtlı.`;
+    filtreTemizle.hidden = !filtreVar;
+    dumpTemizle.hidden = tum.length === 0;
+  }
+
+  // Takvimden ya da rüya evreninden Dump'a belli bir filtreyle gelmek için.
+  function filtreyleDumpaGit({ bas = "", son = "", tema = "", duygu = "" }) {
+    filtreBas.value = bas;
+    filtreSon.value = son;
+    filtreListeleriniDoldur(DEPO.dumpOku());
+    filtreTema.value = tema;
+    filtreDuygu.value = duygu;
+    dumpCiz();
+    sekmeyeGit("dump");
+  }
+
+  for (const kontrol of [filtreBas, filtreSon, filtreTema, filtreDuygu]) {
+    kontrol.addEventListener("change", dumpCiz);
+  }
+  filtreTemizle.addEventListener("click", () => {
+    filtreBas.value = filtreSon.value = filtreTema.value = filtreDuygu.value = "";
+    dumpCiz();
+  });
+  filtreKutusu.querySelector(".hazir-araliklar").addEventListener("click", (olay) => {
+    const dugme = olay.target.closest("button[data-aralik]");
+    if (!dugme) return;
+    const bugun = new Date();
+    const bas = new Date(bugun);
+    if (dugme.dataset.aralik === "ay") bas.setDate(1);
+    else bas.setDate(bas.getDate() - Number(dugme.dataset.aralik) + 1);
+    filtreBas.value = gunAnahtari(bas);
+    filtreSon.value = gunAnahtari(bugun);
+    dumpCiz();
+  });
 
   // Formdaki duygu seçenekleri. İlki "seçmedim"; duygu seçmek zorunlu değil.
   for (const { id, ad } of [{ id: "", ad: "Seçmedim" }, ...DUYGULAR]) {
