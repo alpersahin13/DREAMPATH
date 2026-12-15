@@ -25,6 +25,11 @@
   const dumpBos = document.getElementById("dump-bos");
   const dumpTemizle = document.getElementById("dump-temizle");
   const dumpKalibi = document.getElementById("dump-kalibi");
+  const duyguSecenekleri = document.getElementById("duygu-secenekleri");
+
+  // Dream Dump'tan açılan rüyanın kimliği. Metni değişmeden yeniden gönderilirse
+  // yeni kayıt açılmaz, o kaydın duygusu ve temaları güncellenir.
+  let acikKayitId = null;
 
   // Sekmeler. Adres çubuğundaki #dump gibi bir parça hangi bölümün açık olduğunu
   // söyler; böylece telefondaki geri tuşu da bir önceki bölüme döner.
@@ -80,6 +85,7 @@
       .filter(Boolean)
       .map((t) => t.ad);
     satir.querySelector(".dump-temalar").textContent = adlar.length ? adlar.join(", ") : "Tema bulunamadı";
+    satir.querySelector(".dump-duygu").textContent = duyguAdi(kayit.duygu);
     satir.querySelector(".dump-sil").setAttribute("aria-label", "Bu rüyayı sil: " + ozetle(kayit.metin).slice(0, 40));
     return satir;
   }
@@ -91,17 +97,30 @@
     dumpTemizle.hidden = kayitlar.length === 0;
   }
 
-  // Aynı rüya arka arkaya gönderilirse yeni kayıt açılmaz, eskisi güncellenir.
+  // Formdaki duygu seçenekleri. İlki "seçmedim"; duygu seçmek zorunlu değil.
+  for (const { id, ad } of [{ id: "", ad: "Seçmedim" }, ...DUYGULAR]) {
+    const etiket = document.createElement("label");
+    etiket.className = "secenek";
+    const dugme = document.createElement("input");
+    dugme.type = "radio";
+    dugme.name = "duygu";
+    dugme.value = id;
+    dugme.checked = id === "";
+    const yazi = document.createElement("span");
+    yazi.textContent = ad;
+    etiket.append(dugme, yazi);
+    duyguSecenekleri.append(etiket);
+  }
+
+  const seciliDuygu = () => form.elements.duygu.value || null;
+  function duyguyuSec(id) {
+    for (const dugme of form.elements.duygu) dugme.checked = dugme.value === (id || "");
+  }
+
   function dumpaEkle(metin, temaIdleri) {
-    const kayitlar = DEPO.dumpOku();
-    const yeni = {
-      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
-      tarih: new Date().toISOString(),
-      metin,
-      temalar: temaIdleri,
-    };
-    if (kayitlar[0] && kayitlar[0].metin === metin) kayitlar[0] = { ...yeni, id: kayitlar[0].id };
-    else kayitlar.unshift(yeni);
+    const kayitlar = dumpaKayitEkle(DEPO.dumpOku(), {
+      metin, temalar: temaIdleri, duygu: seciliDuygu(), guncellenecekId: acikKayitId,
+    });
     DEPO.dumpYaz(kayitlar);
     dumpCiz();
   }
@@ -250,6 +269,8 @@
     } else if (olay.target.closest(".dump-ac")) {
       kutu.value = kayit.metin;
       DEPO.taslakYaz(kayit.metin);
+      acikKayitId = kayit.id;
+      duyguyuSec(kayit.duygu);
       sekmeyeGit("yaz");
       ruyayiIsle(kayit.metin, false);
     }

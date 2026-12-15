@@ -40,6 +40,10 @@
         <textarea id="ruya" name="ruya" rows="7" maxlength="3000"
           placeholder="Örneğin: Eski okulumdaydım, sınava geç kalmıştım. Koridorda biri beni kovalıyordu…"></textarea>
         <p class="kucuk">Yazdığın rüya sadece bu tarayıcıda kalır, hiçbir yere gönderilmez.</p>
+        <fieldset class="duygu-secimi">
+          <legend>Rüyada en çok ne hissettin? <span class="kucuk">İstersen boş bırak.</span></legend>
+          <div id="duygu-secenekleri" class="secenekler"></div>
+        </fieldset>
         <button type="submit">Temaları bul</button>
       </form>
 
@@ -127,6 +131,7 @@
         <time class="dump-tarih"></time>
         <span class="dump-ozet"></span>
         <span class="dump-temalar"></span>
+        <span class="dump-duygu"></span>
       </button>
       <button type="button" class="dump-sil ikincil">Sil</button>
     </li>

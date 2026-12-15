@@ -154,6 +154,24 @@ button:hover { opacity: 0.88; }
 
 :focus-visible { outline: 3px solid var(--baglanti); outline-offset: 2px; }
 
+/* Duygu seçimi: radyo düğmeleri, dokunması kolay olsun diye hap biçiminde. */
+.duygu-secimi { margin: 1.25rem 0 0; padding: 0; border: 0; }
+.duygu-secimi legend { padding: 0; font-weight: 600; }
+.duygu-secimi legend .kucuk { display: block; font-weight: 400; margin: 0; }
+.secenekler { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; }
+.secenek { position: relative; }
+.secenek input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.secenek span {
+  display: block;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--cizgi);
+  border-radius: 999px;
+  background: var(--kart);
+  font-size: 0.925rem;
+}
+.secenek input:checked + span { background: var(--dugme); color: var(--dugme-yazi); border-color: var(--dugme); }
+.secenek input:focus-visible + span { outline: 3px solid var(--baglanti); outline-offset: 2px; }
+
 /* Sonuç */
 .sonuc { margin-top: 2.5rem; }
 .durum { font-weight: 600; margin: 0 0 1rem; }
@@ -253,6 +271,8 @@ mark {
 .dump-ozet { display: block; font-family: var(--serif); }
 .dump-temalar { display: block; font-size: 0.85rem; color: var(--soluk); }
 .dump-temalar:empty { display: none; }
+.dump-duygu { display: block; font-size: 0.85rem; color: var(--soluk); font-style: italic; }
+.dump-duygu:empty { display: none; }
 
 button.ikincil {
   background: transparent;
