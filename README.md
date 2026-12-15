@@ -1,18 +1,16 @@
 # DreamPath
 
-Gördüğü rüyayı yazıp bir sonraki kitabını, filmini ya da şarkısını arayanlar için, rüyadaki temalara göre elle seçilmiş eserleri eşleşme nedeniyle birlikte öneren günlük.
+Gördüğün rüyayı DreamPath'e yazıp bir sonraki kitabını, filmini, şarkısını veya tatil rotasını bulamk isteyenler için rüyadaki temalara göre elle seçilmiş eserleri eşleşme mantığıyla birlikte öneren günlük.
 
-> Bu cümle taslak. Kendi cümlemle yeniden yazacağım.
+**Canlı link:** henüz yayında değil.
 
-**Canlı link:** henüz yayında değil. Uygulama geliştirme aşamasında, aşağıdaki akış planlanan hâli.
-
-## Nasıl çalışacak
+## DreamPath Nasıl çalışıyor?
 
 1. Rüyanı yazıyorsun.
-2. Uygulama metindeki kelimeleri tema listesiyle karşılaştırıyor (kovalanmak, düşmek, sınav gibi).
-3. Eşleşen temaya bağlı kitap, film ve şarkıları, hangi kelimenin eşleştiğini göstererek öneriyor.
+2. Uygulama metindeki kelimeleri tema listesiyle eşleştiriyor.
+3. Eşleşen temaya bağlı kitap, film, şarkı ve tatil rotasını seninle eşleştiriyor.
 
-Öneriler bir yapay zekâ modelinden gelmeyecek. Eserleri ben seçeceğim ve her birinin yanına neden seçtiğimi yazacağım. Uygulama rüyaları yorumlamayacak, sadece benzer temaları işleyen eserleri gösterecek. Temaları nasıl seçtiğim [docs/tema-arastirmasi.md](docs/tema-arastirmasi.md) dosyasında.
+Öneriler bir yapay zekâ modelinden ve benim seçtiklerimden ortak olarak gelecek. Uygulama rüyaları yorumlamayacak, sadece benzer temaları işleyen eserleri gösterecek. Temaları nasıl seçtiğim [docs/tema-arastirmasi.md](docs/tema-arastirmasi.md) dosyasında.
 
 Rüyalar sadece tarayıcında saklanacak, hiçbir sunucuya gönderilmeyecek.
 
