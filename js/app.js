@@ -9,6 +9,8 @@
   "use strict";
 
   const KAYIT_ANAHTARI = "dreampath:ruya";
+  const DUMP_ANAHTARI = "dreampath:dump";
+  const DUMP_EN_FAZLA = 100;
   const TUR_SIRASI = ["kitap", "film", "sarki", "oyun"];
 
   const form = document.getElementById("ruya-formu");
@@ -22,6 +24,10 @@
   const temaDugmeleri = document.getElementById("tema-dugmeleri");
   const temaKalibi = document.getElementById("tema-kalibi");
   const eserKalibi = document.getElementById("eser-kalibi");
+  const dumpListesi = document.getElementById("dump-listesi");
+  const dumpBos = document.getElementById("dump-bos");
+  const dumpTemizle = document.getElementById("dump-temizle");
+  const dumpKalibi = document.getElementById("dump-kalibi");
 
   // localStorage gizli sekmede ya da kapalıyken hata verebilir. O zaman kaydetmeden devam.
   const depo = {
@@ -35,6 +41,72 @@
       } catch { /* kaydedilemedi, sorun değil */ }
     },
   };
+
+  // Dream Dump: gönderilen rüyalar, en yenisi başta. Tarayıcıdan okunan veri bozuk ya da
+  // elle değiştirilmiş olabilir, bu yüzden metni ve tarihi olmayan kayıtlar atlanıyor.
+  const dump = {
+    oku() {
+      try {
+        const veri = JSON.parse(localStorage.getItem(DUMP_ANAHTARI) || "[]");
+        if (!Array.isArray(veri)) return [];
+        return veri.filter((k) => k && typeof k.id === "string" && typeof k.metin === "string" && typeof k.tarih === "string");
+      } catch { return []; }
+    },
+    yaz(kayitlar) {
+      try {
+        if (kayitlar.length) localStorage.setItem(DUMP_ANAHTARI, JSON.stringify(kayitlar));
+        else localStorage.removeItem(DUMP_ANAHTARI);
+      } catch { /* kaydedilemedi, sorun değil */ }
+    },
+  };
+
+  const tarihBicimi = new Intl.DateTimeFormat("tr-TR", {
+    day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit",
+  });
+
+  function ozetle(metin) {
+    const tek = metin.replace(/\s+/g, " ").trim();
+    return tek.length > 140 ? tek.slice(0, 140).trimEnd() + "…" : tek;
+  }
+
+  function dumpSatiri(kayit) {
+    const satir = dumpKalibi.content.firstElementChild.cloneNode(true);
+    satir.dataset.id = kayit.id;
+    const zaman = satir.querySelector(".dump-tarih");
+    const tarih = new Date(kayit.tarih);
+    zaman.dateTime = kayit.tarih;
+    zaman.textContent = Number.isNaN(tarih.getTime()) ? "" : tarihBicimi.format(tarih);
+    satir.querySelector(".dump-ozet").textContent = ozetle(kayit.metin);
+    const adlar = (Array.isArray(kayit.temalar) ? kayit.temalar : [])
+      .map((id) => TEMALAR.find((t) => t.id === id))
+      .filter(Boolean)
+      .map((t) => t.ad);
+    satir.querySelector(".dump-temalar").textContent = adlar.length ? adlar.join(", ") : "Tema bulunamadı";
+    satir.querySelector(".dump-sil").setAttribute("aria-label", "Bu rüyayı sil: " + ozetle(kayit.metin).slice(0, 40));
+    return satir;
+  }
+
+  function dumpCiz() {
+    const kayitlar = dump.oku();
+    dumpListesi.replaceChildren(...kayitlar.map(dumpSatiri));
+    dumpBos.hidden = kayitlar.length > 0;
+    dumpTemizle.hidden = kayitlar.length === 0;
+  }
+
+  // Aynı rüya arka arkaya gönderilirse yeni kayıt açılmaz, eskisi güncellenir.
+  function dumpaEkle(metin, temaIdleri) {
+    const kayitlar = dump.oku();
+    const yeni = {
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+      tarih: new Date().toISOString(),
+      metin,
+      temalar: temaIdleri,
+    };
+    if (kayitlar[0] && kayitlar[0].metin === metin) kayitlar[0] = { ...yeni, id: kayitlar[0].id };
+    else kayitlar.unshift(yeni);
+    dump.yaz(kayitlar.slice(0, DUMP_EN_FAZLA));
+    dumpCiz();
+  }
 
   // Rüya metnini, eşleşen kelimeler <mark> içinde olacak şekilde parçalara böler.
   // araliklar: [{ bas, son }] metindeki karakter konumları, eslestir() verir.
@@ -94,7 +166,8 @@
     sonuc.scrollIntoView({ block: "start" });
   }
 
-  function ruyayiIsle(metin) {
+  // kaydet: Dream Dump'tan açılan eski bir rüya yeniden kaydedilmez.
+  function ruyayiIsle(metin, kaydet = true) {
     temizle();
 
     if (!metin.trim()) {
@@ -105,6 +178,7 @@
     }
 
     const sonuclar = eslestir(metin);
+    if (kaydet) dumpaEkle(metin, sonuclar.map((s) => s.tema.id));
 
     if (sonuclar.length === 0) {
       durum.textContent = "Bu rüyada tanıdığım bir tema bulamadım. Aşağıdaki listeden bir tema seçebilirsin.";
@@ -158,6 +232,27 @@
     ruyayiIsle(kutu.value.normalize("NFC"));
   });
 
+  dumpListesi.addEventListener("click", (olay) => {
+    const satir = olay.target.closest(".dump-kayit");
+    if (!satir) return;
+    const kayit = dump.oku().find((k) => k.id === satir.dataset.id);
+    if (!kayit) return;
+    if (olay.target.closest(".dump-sil")) {
+      dump.yaz(dump.oku().filter((k) => k.id !== kayit.id));
+      dumpCiz();
+    } else if (olay.target.closest(".dump-ac")) {
+      kutu.value = kayit.metin;
+      depo.yaz(kayit.metin);
+      ruyayiIsle(kayit.metin, false);
+    }
+  });
+
+  dumpTemizle.addEventListener("click", () => {
+    if (!window.confirm("Dream Dump'taki bütün rüyalar silinsin mi? Bu geri alınamaz.")) return;
+    dump.yaz([]);
+    dumpCiz();
+  });
+
   // Mesaj kutusu (Web3Forms). Sadece mesaj gider, rüya metni göndermeye karışmaz.
   const mesajFormu = document.getElementById("mesaj-formu");
   const mesajKutusu = document.getElementById("mesaj");
@@ -198,4 +293,5 @@
   // Yazılan rüya sayfa yenilenince kaybolmasın.
   kutu.value = depo.oku();
   kutu.addEventListener("input", () => depo.yaz(kutu.value));
+  dumpCiz();
 })();

@@ -32,6 +32,14 @@
       <div id="tema-listesi"></div>
     </section>
 
+    <section id="dump" class="dump" aria-labelledby="dump-baslik">
+      <h2 id="dump-baslik">Dream Dump</h2>
+      <p class="kucuk">"Temaları bul"a bastığın her rüya burada birikir. Hepsi sadece bu tarayıcıda durur.</p>
+      <p id="dump-bos" class="dump-bos">Henüz kayıtlı bir rüyan yok.</p>
+      <ol id="dump-listesi" class="dump-listesi"></ol>
+      <button type="button" id="dump-temizle" class="ikincil" hidden>Hepsini sil</button>
+    </section>
+
     <details id="tum-temalar" class="tum-temalar">
       <summary>15 temanın hepsine bak</summary>
       <p class="kucuk">Rüyan bir temayla eşleşmediyse ya da başka bir temayı merak ediyorsan buradan seçebilirsin.</p>
@@ -82,6 +90,17 @@
       <span class="eser-orijinal"></span>
       <span class="eser-kim"></span>
       <p class="eser-not"></p>
+    </li>
+  </template>
+
+  <template id="dump-kalibi">
+    <li class="dump-kayit">
+      <button type="button" class="dump-ac">
+        <time class="dump-tarih"></time>
+        <span class="dump-ozet"></span>
+        <span class="dump-temalar"></span>
+      </button>
+      <button type="button" class="dump-sil ikincil">Sil</button>
     </li>
   </template>
 

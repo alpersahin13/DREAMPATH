@@ -149,6 +149,45 @@ mark {
 .eser-not { margin: 0.2rem 0 0; font-size: 0.925rem; }
 .eser-orijinal:empty, .eser-not:empty { display: none; }
 
+/* Dream Dump */
+.dump { margin-top: 2.5rem; border-top: 1px solid var(--cizgi); padding-top: 1.25rem; }
+.dump h2 { margin: 0 0 0.3rem; font-size: 1.2rem; }
+.dump-bos { color: var(--soluk); margin: 1rem 0 0; }
+.dump-listesi { list-style: none; margin: 1rem 0 0; padding: 0; }
+.dump-kayit {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--cizgi);
+  padding: 0.6rem 0;
+}
+.dump-ac {
+  flex: 1;
+  margin: 0;
+  padding: 0.2rem 0;
+  background: transparent;
+  color: var(--yazi);
+  text-align: left;
+  font-weight: 400;
+}
+.dump-ac:hover { opacity: 1; }
+.dump-ac:hover .dump-ozet { text-decoration: underline; }
+.dump-tarih { display: block; font-size: 0.8rem; color: var(--soluk); }
+.dump-ozet { display: block; font-family: var(--serif); }
+.dump-temalar { display: block; font-size: 0.85rem; color: var(--soluk); }
+.dump-temalar:empty { display: none; }
+
+button.ikincil {
+  background: transparent;
+  color: var(--soluk);
+  border: 1px solid var(--cizgi);
+  font-weight: 500;
+  font-size: 0.875rem;
+  padding: 0.3rem 0.7rem;
+}
+.dump-sil { margin: 0.2rem 0 0; }
+#dump-temizle { margin-top: 1rem; }
+
 /* Bütün temalar */
 .tum-temalar { margin-top: 2.5rem; border-top: 1px solid var(--cizgi); padding-top: 1.25rem; }
 .tum-temalar summary { cursor: pointer; font-weight: 600; }
