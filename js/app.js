@@ -155,6 +155,43 @@
     ruyayiIsle(kutu.value);
   });
 
+  // Mesaj kutusu (Web3Forms). Sadece mesaj gider, rüya metni göndermeye karışmaz.
+  const mesajFormu = document.getElementById("mesaj-formu");
+  const mesajKutusu = document.getElementById("mesaj");
+  const mesajDurum = document.getElementById("mesaj-durum");
+  const mesajDugme = mesajFormu.querySelector('button[type="submit"]');
+
+  function mesajDurumu(yazi, hata) {
+    mesajDurum.textContent = yazi;
+    mesajDurum.classList.toggle("hata", Boolean(hata));
+  }
+
+  mesajFormu.addEventListener("submit", async (olay) => {
+    olay.preventDefault();
+    const mesaj = mesajKutusu.value.trim();
+    if (!mesaj) { mesajDurumu("Önce bir şey yaz.", true); mesajKutusu.focus(); return; }
+
+    const veri = new FormData(mesajFormu);
+    veri.set("message", mesaj);
+    mesajDugme.disabled = true;
+    mesajDurumu("Gönderiliyor…", false);
+    try {
+      const cevap = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(Object.fromEntries(veri)),
+      });
+      const sonuc = await cevap.json();
+      if (!cevap.ok || !sonuc.success) throw new Error("gönderilemedi");
+      mesajKutusu.value = "";
+      mesajDurumu("Teşekkürler, mesajın ulaştı.", false);
+    } catch {
+      mesajDurumu("Mesaj gönderilemedi. Biraz sonra tekrar dener misin?", true);
+    } finally {
+      mesajDugme.disabled = false;
+    }
+  });
+
   // Yazılan rüya sayfa yenilenince kaybolmasın.
   kutu.value = depo.oku();
   kutu.addEventListener("input", () => depo.yaz(kutu.value));

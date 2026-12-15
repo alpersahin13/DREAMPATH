@@ -39,6 +39,20 @@
     </details>
   </main>
 
+  <section class="mesaj" aria-labelledby="mesaj-baslik">
+    <h2 id="mesaj-baslik">Bir fikrin ya da eksik gördüğün bir şey mi var?</h2>
+    <p class="kucuk">İsim ya da e-posta sormuyorum. Buraya yazdığın mesaj, yukarıya yazdığın rüyadan ayrı gider. Rüyan hiçbir yere gönderilmez.</p>
+    <form id="mesaj-formu" class="mesaj-formu" novalidate>
+      <input type="hidden" name="access_key" value="32ab6b60-a8a5-4047-9a83-ad994a1d6d71">
+      <input type="hidden" name="subject" value="DreamPath mesajı">
+      <input type="checkbox" name="botcheck" class="bal-kutusu" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label for="mesaj">Mesajın</label>
+      <textarea id="mesaj" name="message" rows="4" maxlength="1000" placeholder="Önermemi istediğin bir eser, yanlış eşleşen bir rüya, bulduğun bir hata…"></textarea>
+      <button type="submit">Gönder</button>
+      <p id="mesaj-durum" class="kucuk mesaj-durum" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
   <footer class="alt">
     <p>Temalar, rüya araştırmalarında kullanılan Tipik Rüyalar Anketi'nden
       (Nielsen ve ark., 2003, <i>Dreaming</i> 13(4)) seçildi.

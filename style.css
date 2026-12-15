@@ -164,6 +164,27 @@ mark {
 }
 .tema-dugmeleri button:hover { border-color: var(--yazi); opacity: 1; }
 
+/* Mesaj kutusu */
+.mesaj { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--cizgi); }
+.mesaj h2 { margin: 0 0 0.3rem; font-size: 1.2rem; }
+.mesaj-formu label { display: block; font-weight: 600; margin: 1rem 0 0.4rem; }
+.mesaj-formu textarea {
+  display: block;
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--cizgi);
+  border-radius: 6px;
+  background: var(--kart);
+  color: var(--yazi);
+  font: 1rem/1.5 var(--sans);
+  resize: vertical;
+}
+.mesaj-durum { min-height: 1.5em; }
+.mesaj-durum.hata { color: #b3261e; }
+@media (prefers-color-scheme: dark) { .mesaj-durum.hata { color: #f2a29b; } }
+/* Bot tuzağı: insan görmez, botlar doldurur. */
+.bal-kutusu { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
 /* Alt bilgi */
 .alt {
   margin-top: 3rem;
