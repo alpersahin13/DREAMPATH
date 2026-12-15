@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DreamPath</title>
+  <meta name="description" content="Gördüğün rüyayı yaz, rüyandaki temalara uyan kitap, film, şarkı ve oyunları gör.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="ust">
+    <h1>DreamPath</h1>
+    <p class="giris">Gördüğün rüyayı yaz. Rüyandaki temaları bulup her biri için kitap, film, şarkı ve oyun önereyim.</p>
+  </header>
+
+  <main>
+    <form id="ruya-formu" class="ruya-formu" novalidate>
+      <label for="ruya">Rüyan</label>
+      <textarea id="ruya" name="ruya" rows="7" maxlength="3000"
+        placeholder="Örneğin: Eski okulumdaydım, sınava geç kalmıştım. Koridorda biri beni kovalıyordu…"></textarea>
+      <p class="kucuk">Yazdığın rüya sadece bu tarayıcıda kalır, hiçbir yere gönderilmez.</p>
+      <button type="submit">Temaları bul</button>
+    </form>
+
+    <section id="sonuc" class="sonuc" aria-live="polite" hidden>
+      <p id="durum" class="durum"></p>
+      <div id="vurgulu-blok" hidden>
+        <h2 class="ara-baslik">Rüyanda bulduğum kelimeler</h2>
+        <p id="vurgulu" class="vurgulu"></p>
+      </div>
+      <div id="tema-listesi"></div>
+    </section>
+
+    <details id="tum-temalar" class="tum-temalar">
+      <summary>15 temanın hepsine bak</summary>
+      <p class="kucuk">Rüyan bir temayla eşleşmediyse ya da başka bir temayı merak ediyorsan buradan seçebilirsin.</p>
+      <div id="tema-dugmeleri" class="tema-dugmeleri"></div>
+    </details>
+  </main>
+
+  <footer class="alt">
+    <p>Temalar, rüya araştırmalarında kullanılan Tipik Rüyalar Anketi'nden
+      (Nielsen ve ark., 2003, <i>Dreaming</i> 13(4)) seçildi.
+      <a href="https://github.com/alpersahin13/DREAMPATH/blob/main/docs/tema-arastirmasi.md">Kaynaklar ve seçim yöntemi</a></p>
+    <p>DreamPath rüya yorumu yapmaz. Rüyandaki temalara bakıp sana okuyacak, izleyecek, dinleyecek bir şey önerir.</p>
+    <p><a href="https://github.com/alpersahin13/DREAMPATH">GitHub</a></p>
+  </footer>
+
+  <!-- app.js bu kalıpları kopyalayıp içlerini textContent ile doldurur. -->
+  <template id="tema-kalibi">
+    <article class="tema">
+      <h2 class="tema-ad"></h2>
+      <p class="tema-aciklama"></p>
+      <p class="tema-kelimeler"></p>
+      <div class="eserler">
+        <section class="eser-grubu" data-tur="kitap"><h3>Kitaplar</h3><ul></ul></section>
+        <section class="eser-grubu" data-tur="film"><h3>Filmler</h3><ul></ul></section>
+        <section class="eser-grubu" data-tur="sarki"><h3>Şarkılar</h3><ul></ul></section>
+        <section class="eser-grubu" data-tur="oyun"><h3>Oyun</h3><ul></ul></section>
+      </div>
+    </article>
+  </template>
+
+  <template id="eser-kalibi">
+    <li class="eser">
+      <span class="eser-ad"></span>
+      <span class="eser-orijinal"></span>
+      <span class="eser-kim"></span>
+      <p class="eser-not"></p>
+    </li>
+  </template>
+
+  <script src="js/temalar.js" defer></script>
+  <script src="js/eslestir.js" defer></script>
+  <script src="js/oneriler.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

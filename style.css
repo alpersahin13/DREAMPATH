@@ -1,0 +1,179 @@
+/* DreamPath
+   Renkler değişkenlerde. Koyu tema, işletim sisteminin ayarına göre kendiliğinden açılır.
+   Dış yazı tipi yüklenmiyor: sayfa hızlı açılsın ve kimseye istek gitmesin. */
+
+:root {
+  --zemin: #f6f4ef;
+  --kart: #ffffff;
+  --yazi: #1e2430;
+  --soluk: #5d6574;
+  --cizgi: #ddd8cc;
+  --baglanti: #2c4a7a;
+  --vurgu-zemin: #f6d77a;
+  --vurgu-yazi: #1e2430;
+  --dugme: #1e2430;
+  --dugme-yazi: #f6f4ef;
+
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --zemin: #14171e;
+    --kart: #1b1f28;
+    --yazi: #e6e2d9;
+    --soluk: #a2a8b4;
+    --cizgi: #2c323e;
+    --baglanti: #9fb9e6;
+    --vurgu-zemin: #7a5f1c;
+    --vurgu-yazi: #fff6dc;
+    --dugme: #e6e2d9;
+    --dugme-yazi: #14171e;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0 auto;
+  max-width: 46rem;
+  padding: 2.5rem 1.25rem 3rem;
+  background: var(--zemin);
+  color: var(--yazi);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+a { color: var(--baglanti); }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.25; }
+
+/* Üst kısım */
+.ust h1 { margin: 0; font-size: 2.25rem; letter-spacing: -0.01em; }
+.giris { margin: 0.5rem 0 2rem; color: var(--soluk); max-width: 36rem; }
+
+.kucuk { font-size: 0.875rem; color: var(--soluk); margin: 0.4rem 0 0; }
+
+/* Rüya formu */
+.ruya-formu label { display: block; font-weight: 600; margin-bottom: 0.4rem; }
+
+.ruya-formu textarea {
+  display: block;
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--cizgi);
+  border-radius: 6px;
+  background: var(--kart);
+  color: var(--yazi);
+  font: 1.0625rem/1.6 var(--serif);
+  resize: vertical;
+}
+
+button {
+  margin-top: 1rem;
+  padding: 0.65rem 1.4rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--dugme);
+  color: var(--dugme-yazi);
+  font: 600 1rem var(--sans);
+  cursor: pointer;
+}
+button:hover { opacity: 0.88; }
+
+:focus-visible { outline: 3px solid var(--baglanti); outline-offset: 2px; }
+
+/* Sonuç */
+.sonuc { margin-top: 2.5rem; }
+.durum { font-weight: 600; margin: 0 0 1rem; }
+.durum:empty { display: none; }
+
+.ara-baslik { font-size: 1.1rem; margin: 0 0 0.5rem; }
+
+.vurgulu {
+  margin: 0 0 2rem;
+  padding: 1rem 1.1rem;
+  border-left: 3px solid var(--cizgi);
+  font-family: var(--serif);
+  white-space: pre-wrap;      /* kullanıcının satır sonları korunsun */
+  overflow-wrap: anywhere;
+}
+
+mark {
+  background: var(--vurgu-zemin);
+  color: var(--vurgu-yazi);
+  padding: 0 0.15em;
+  border-radius: 3px;
+}
+
+/* Tema kartı */
+.tema {
+  margin: 0 0 1.75rem;
+  padding: 1.4rem 1.4rem 0.6rem;
+  background: var(--kart);
+  border: 1px solid var(--cizgi);
+  border-radius: 8px;
+}
+.tema-ad { margin: 0; font-size: 1.5rem; }
+.tema-aciklama { margin: 0.3rem 0 0; color: var(--soluk); }
+.tema-kelimeler { margin: 0.6rem 0 0; font-size: 0.9rem; color: var(--soluk); }
+.tema-kelimeler:empty { display: none; }
+
+.eserler {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 2rem;
+  margin-top: 1.2rem;
+}
+@media (min-width: 40rem) {
+  .eserler { grid-template-columns: 1fr 1fr; }
+}
+
+.eser-grubu h3 {
+  margin: 0.6rem 0 0.4rem;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--soluk);
+}
+.eser-grubu ul { list-style: none; margin: 0 0 1rem; padding: 0; }
+
+.eser { margin: 0 0 0.8rem; }
+.eser-ad { font-weight: 600; }
+.eser-orijinal { display: block; font-size: 0.85rem; font-style: italic; color: var(--soluk); }
+.eser-kim { display: block; font-size: 0.875rem; color: var(--soluk); }
+.eser-not { margin: 0.2rem 0 0; font-size: 0.925rem; }
+.eser-orijinal:empty, .eser-not:empty { display: none; }
+
+/* Bütün temalar */
+.tum-temalar { margin-top: 2.5rem; border-top: 1px solid var(--cizgi); padding-top: 1.25rem; }
+.tum-temalar summary { cursor: pointer; font-weight: 600; }
+.tema-dugmeleri { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.tema-dugmeleri button {
+  margin: 0;
+  padding: 0.4rem 0.8rem;
+  background: transparent;
+  color: var(--yazi);
+  border: 1px solid var(--cizgi);
+  font-weight: 500;
+  font-size: 0.925rem;
+}
+.tema-dugmeleri button:hover { border-color: var(--yazi); opacity: 1; }
+
+/* Alt bilgi */
+.alt {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--cizgi);
+  font-size: 0.875rem;
+  color: var(--soluk);
+}
+.alt p { margin: 0 0 0.5rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
