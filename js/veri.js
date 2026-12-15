@@ -8,6 +8,7 @@
 const ANAHTARLAR = {
   taslak: "dreampath:ruya",
   dump: "dreampath:dump",
+  klasor: "dreampath:klasor",
 };
 const DUMP_EN_FAZLA = 100;
 
@@ -46,6 +47,16 @@ const DEPO = {
   },
   dumpYaz(kayitlar) {
     jsonYaz(ANAHTARLAR.dump, kayitlar.slice(0, DUMP_EN_FAZLA), kayitlar.length === 0);
+  },
+  // Klasöre eklenen eserler: [{ anahtar, tarih }], en yeni başta.
+  klasorOku() {
+    const veri = jsonOku(ANAHTARLAR.klasor);
+    return Array.isArray(veri)
+      ? veri.filter((k) => k && typeof k.anahtar === "string" && typeof k.tarih === "string")
+      : [];
+  },
+  klasorYaz(liste) {
+    jsonYaz(ANAHTARLAR.klasor, liste, liste.length === 0);
   },
 };
 
@@ -187,4 +198,27 @@ function aylikOzet(kayitlar, sonTarih = new Date(), kacAy = 6) {
       enSikDuygu: enSik(duygu, DUYGULAR.map((d) => d.id)),
     };
   });
+}
+
+// Klasör. Eser, türü, adı ve sahibiyle tanınıyor. Klasörde sadece bu anahtar duruyor;
+// kapak ve yıl gibi bilgiler her seferinde ONERILER'den okunuyor.
+function eserAnahtari(tur, eser) {
+  return `${tur}|${eser.ad}|${eser.kim}`;
+}
+
+// Anahtardan eseri ve hangi temanın önerisi olduğunu bulur. Bulamazsa null.
+function eserBul(anahtar) {
+  for (const [temaId, oneriler] of Object.entries(ONERILER)) {
+    for (const [tur, liste] of Object.entries(oneriler)) {
+      const eser = liste.find((e) => eserAnahtari(tur, e) === anahtar);
+      if (eser) return { tur, eser, temaId };
+    }
+  }
+  return null;
+}
+
+// Eser klasördeyse çıkarır, değilse en başa ekler. Yeni listeyi döndürür.
+function klasordeDegistir(liste, anahtar, simdi = new Date()) {
+  if (liste.some((k) => k.anahtar === anahtar)) return liste.filter((k) => k.anahtar !== anahtar);
+  return [{ anahtar, tarih: simdi.toISOString() }, ...liste];
 }

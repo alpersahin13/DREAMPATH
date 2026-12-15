@@ -221,8 +221,20 @@
     return parca;
   }
 
-  function eserSatiri(eser) {
+  function kaydetDugmesi(dugme, klasorde) {
+    dugme.setAttribute("aria-pressed", String(klasorde));
+    dugme.textContent = klasorde ? "Klasörde, çıkar" : "Klasöre ekle";
+  }
+
+  // temaId verilirse (klasör sayfasında) eserin hangi temanın önerisi olduğu da yazılır.
+  function eserSatiri(eser, tur, temaId = null) {
     const satir = eserKalibi.content.firstElementChild.cloneNode(true);
+    const anahtar = eserAnahtari(tur, eser);
+    const dugme = satir.querySelector(".eser-kaydet");
+    dugme.dataset.anahtar = anahtar;
+    kaydetDugmesi(dugme, DEPO.klasorOku().some((k) => k.anahtar === anahtar));
+    const tema = temaId && TEMALAR.find((t) => t.id === temaId);
+    satir.querySelector(".eser-tema").textContent = tema ? "Tema: " + tema.ad : "";
     const kapak = satir.querySelector(".eser-kapak");
     if (eser.kapak) {
       kapak.src = eser.kapak;
@@ -254,7 +266,7 @@
       const grup = kart.querySelector(`.eser-grubu[data-tur="${tur}"]`);
       const liste = oneriler[tur] || [];
       if (liste.length === 0) { grup.remove(); continue; }
-      grup.querySelector("ul").append(...liste.map(eserSatiri));
+      grup.querySelector("ul").append(...liste.map((eser) => eserSatiri(eser, tur)));
     }
     return kart;
   }
@@ -396,6 +408,40 @@
     } finally {
       mesajDugme.disabled = false;
     }
+  });
+
+  // Klasör: kaydedilen eserler türlerine göre gruplanır, en son eklenen başta.
+  const klasorListesi = document.getElementById("klasor-listesi");
+  const TUR_BASLIKLARI = { kitap: "Kitaplar", film: "Filmler", sarki: "Şarkılar", oyun: "Oyunlar" };
+
+  function klasorCiz() {
+    const kayitlar = DEPO.klasorOku().map((k) => eserBul(k.anahtar)).filter(Boolean);
+    document.getElementById("klasor-bos").hidden = kayitlar.length > 0;
+    klasorListesi.replaceChildren(...TUR_SIRASI.flatMap((tur) => {
+      const buTur = kayitlar.filter((k) => k.tur === tur);
+      if (buTur.length === 0) return [];
+      const grup = document.createElement("section");
+      grup.className = "klasor-grubu eser-grubu";
+      const baslik = document.createElement("h3");
+      baslik.textContent = `${TUR_BASLIKLARI[tur]} (${buTur.length})`;
+      const liste = document.createElement("ul");
+      liste.append(...buTur.map((k) => eserSatiri(k.eser, k.tur, k.temaId)));
+      grup.append(baslik, liste);
+      return [grup];
+    }));
+  }
+
+  // Öneri kartında da klasör sayfasında da aynı düğme: eser klasörde değilse ekler, varsa çıkarır.
+  document.addEventListener("click", (olay) => {
+    const dugme = olay.target.closest(".eser-kaydet");
+    if (!dugme) return;
+    const liste = klasordeDegistir(DEPO.klasorOku(), dugme.dataset.anahtar);
+    DEPO.klasorYaz(liste);
+    if (acikSekme === "klasor") klasorCiz();
+    else kaydetDugmesi(dugme, liste.some((k) => k.anahtar === dugme.dataset.anahtar));
+  });
+  document.addEventListener("dreampath:sekme", (olay) => {
+    if (olay.detail === "klasor") klasorCiz();
   });
 
   // Rüya takvimi. Sekme her açıldığında güncel kayıtlarla yeniden çizilir.

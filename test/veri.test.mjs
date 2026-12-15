@@ -16,9 +16,9 @@ function sahteDepo(baslangic = {}) {
   };
 }
 
-const ADLAR = ["DEPO", "DUYGULAR", "duyguAdi", "gunAnahtari", "dumpaKayitEkle", "kayitTemalari", "YOK", "dumpFiltrele", "sayimlar", "gunlukSayilar", "ayIzgarasi", "aylikOzet"];
+const ADLAR = ["DEPO", "DUYGULAR", "duyguAdi", "gunAnahtari", "dumpaKayitEkle", "kayitTemalari", "YOK", "dumpFiltrele", "sayimlar", "gunlukSayilar", "ayIzgarasi", "aylikOzet", "eserAnahtari", "eserBul", "klasordeDegistir"];
 function yukle(depo) {
-  return new Function("localStorage", oku("js/temalar.js") + oku("js/veri.js") + `; return { ${ADLAR.join(", ")} };`)(depo);
+  return new Function("localStorage", oku("js/temalar.js") + oku("js/oneriler.js") + oku("js/veri.js") + `; return { ${ADLAR.join(", ")} };`)(depo);
 }
 
 let hata = 0;
@@ -119,6 +119,22 @@ kontrol(V.duyguAdi("kaygi") === "Kaygı" && V.duyguAdi("yok") === "" && V.duyguA
   kontrol(ozet[1].enSikDuygu === null && ozet[0].sayi === 0 && ozet[0].enSikTema === null, "duygusuz ve boş aylar");
   const yilDonumu = V.aylikOzet([], new Date(2027, 0, 10), 2);
   kontrol(yilDonumu[0].yil === 2026 && yilDonumu[0].ay === 11, "yıl dönümünde önceki ay Aralık 2026");
+}
+
+// Klasör
+{
+  const film = { ad: "It Follows", kim: "David Robert Mitchell" };
+  const anahtar = V.eserAnahtari("film", film);
+  const bulunan = V.eserBul(anahtar);
+  kontrol(bulunan && bulunan.tur === "film" && bulunan.eser.yil === 2014 && bulunan.temaId === "kovalanmak", "anahtardan eser ve teması bulunuyor");
+  kontrol(V.eserBul("film|Yok Böyle|Kimse") === null, "olmayan eser null");
+  let liste = V.klasordeDegistir([], anahtar, new Date(2026, 11, 16));
+  kontrol(liste.length === 1 && liste[0].anahtar === anahtar, "ekleniyor");
+  liste = V.klasordeDegistir(liste, "kitap|A|B");
+  kontrol(liste[0].anahtar === "kitap|A|B", "yeni eklenen başta");
+  kontrol(V.klasordeDegistir(liste, anahtar).length === 1, "ikinci kez basınca çıkıyor");
+  const depo = sahteDepo({ "dreampath:klasor": '[{"anahtar":"a","tarih":"x"},{"anahtar":5},null]' });
+  kontrol(yukle(depo).DEPO.klasorOku().length === 1, "bozuk klasör kayıtları atlanıyor");
 }
 
 console.log(hata ? `${hata} hata` : "Hepsi geçti.");

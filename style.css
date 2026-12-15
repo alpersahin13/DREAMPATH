@@ -260,6 +260,11 @@ mark {
 .eser-kim { display: block; font-size: 0.875rem; color: var(--soluk); }
 .eser-not { margin: 0.2rem 0 0; font-size: 0.925rem; }
 .eser-orijinal:empty, .eser-not:empty { display: none; }
+.eser-tema { display: block; font-size: 0.85rem; color: var(--soluk); }
+.eser-tema:empty { display: none; }
+.eser-kaydet { margin: 0.4rem 0 0; }
+.eser-kaydet[aria-pressed="true"] { color: var(--yazi); border-color: var(--yazi); }
+.klasor-grubu { margin-top: 1.5rem; }
 
 /* Dream Dump */
 .dump h2 { margin: 0 0 0.3rem; }

@@ -28,6 +28,10 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
       <span>Dump</span>
     </a>
+    <a href="#klasor" data-sekme="klasor">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.2h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>
+      <span>Klasör</span>
+    </a>
     <a href="#takvim" data-sekme="takvim">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
       <span>Takvim</span>
@@ -111,6 +115,15 @@
       </section>
     </div>
 
+    <div class="panel" data-panel="klasor" hidden>
+      <section aria-labelledby="klasor-baslik">
+        <h2 id="klasor-baslik">Klasörüm</h2>
+        <p class="kucuk">Önerilerde "Klasöre ekle"ye bastığın kitaplar, filmler, şarkılar ve oyunlar burada durur. Hepsi sadece bu tarayıcıda saklanır.</p>
+        <p id="klasor-bos" class="dump-bos">Klasörün boş. Bir rüya yazıp "Temaları bul"a bastıktan sonra beğendiğin önerinin altındaki "Klasöre ekle" düğmesine dokun.</p>
+        <div id="klasor-listesi"></div>
+      </section>
+    </div>
+
     <div class="panel" data-panel="takvim" hidden>
       <section aria-labelledby="takvim-baslik">
         <h2 id="takvim-baslik">Rüya takvimi</h2>
@@ -154,6 +167,8 @@
       <span class="eser-orijinal"></span>
       <span class="eser-kim"></span>
       <p class="eser-not"></p>
+      <span class="eser-tema"></span>
+      <button type="button" class="eser-kaydet ikincil" aria-pressed="false">Klasöre ekle</button>
       </div>
     </li>
   </template>
