@@ -21,7 +21,7 @@ Bu yüzden uygulamada "en yaygın rüya" gibi bir iddia kullanmayacağım.
 ## Bu notlardan çıkardığım kararlar
 
 1. Temaları içeriğe göre grupluyorum. Duygu bir tema değil, ayrı bir etiket: aynı uçma rüyası birinde sevinç, ötekinde korku yaratabilir.
-2. Duygu etiketlerini kullanıcı seçiyor, uygulama tahmin etmiyor. Etiketler Hall/Van de Castle'ın beş duygu kategorisi: öfke, kaygı, üzüntü, şaşkınlık, mutluluk.
+2. İlk sürümde duygu etiketi yok. İleride eklersem etiketi kullanıcı seçecek, uygulama tahmin etmeyecek. Etiketler Hall/Van de Castle'ın beş duygu kategorisi olacak: öfke, kaygı, üzüntü, şaşkınlık, mutluluk.
 3. Her temanın kaynağını yazıyorum. Araştırma listelerinde birebir karşılığı olmayanları "anlatı teması" diye işaretliyorum ve en yakın kategoriyi yanına ekliyorum.
 4. Uygulama rüya yorumlamayacak. Bu araştırmaların hiçbiri "şu rüya şu anlama gelir" demiyor.
 

@@ -1,6 +1,6 @@
 # DreamPath
 
-Gördüğün rüyayı DreamPath'e yazıp bir sonraki kitabını, filmini, şarkısını veya tatil rotasını bulmak isteyenler için rüyadaki temalara göre elle seçilmiş eserleri eşleşme mantığıyla birlikte öneren günlük.
+Gördüğün rüyayı DreamPath'e yazıp bir sonraki kitabını, filmini, şarkısını veya oyununu bulmak isteyenler için rüyadaki temalara göre elle seçilmiş eserleri eşleşme mantığıyla birlikte öneren günlük.
 
 **Canlı link:** henüz yayında değil.
 
@@ -8,7 +8,7 @@ Gördüğün rüyayı DreamPath'e yazıp bir sonraki kitabını, filmini, şark�
 
 1. Rüyanı yazıyorsun.
 2. Uygulama metindeki kelimeleri tema listesiyle eşleştiriyor.
-3. Eşleşen temaya bağlı kitap, film, şarkı ve tatil rotasını seninle eşleştiriyor.
+3. Eşleşen her tema için 3 kitap, 3 film, 3 şarkı ve 1 oyun gösteriyor.
 
 Önerileri ben seçeceğim, yapay zekâ modeli kullanılmayacak. Uygulama rüyaları yorumlamayacak, sadece benzer temaları işleyen eserleri gösterecek. Temaları nasıl seçtiğim [docs/tema-arastirmasi.md](docs/tema-arastirmasi.md) dosyasında.
 
