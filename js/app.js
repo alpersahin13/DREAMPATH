@@ -127,6 +127,15 @@
 
   function eserSatiri(eser) {
     const satir = eserKalibi.content.firstElementChild.cloneNode(true);
+    const kapak = satir.querySelector(".eser-kapak");
+    if (eser.kapak) {
+      kapak.src = eser.kapak;
+      kapak.alt = eser.ad + " kapağı";
+      // Görsel silinmiş ya da internet yoksa boş bir kutu kalmasın.
+      kapak.addEventListener("error", () => kapak.remove(), { once: true });
+    } else {
+      kapak.remove();
+    }
     satir.querySelector(".eser-ad").textContent = eser.ad;
     satir.querySelector(".eser-orijinal").textContent = eser.orijinal || "";
     satir.querySelector(".eser-kim").textContent = `${eser.kim}, ${eser.yil}`;
