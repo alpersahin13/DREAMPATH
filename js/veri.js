@@ -70,6 +70,12 @@ function gunAnahtari(tarih) {
   return `${t.getFullYear()}-${ay}-${gun}`;
 }
 
+// Uzun rüyayı listede göstermek için kısaltır.
+function ozetle(metin, uzunluk = 140) {
+  const tek = metin.replace(/\s+/g, " ").trim();
+  return tek.length > uzunluk ? tek.slice(0, uzunluk).trimEnd() + "…" : tek;
+}
+
 function kayitTemalari(kayit) {
   return Array.isArray(kayit.temalar) ? kayit.temalar.filter((id) => typeof id === "string") : [];
 }
@@ -221,4 +227,131 @@ function eserBul(anahtar) {
 function klasordeDegistir(liste, anahtar, simdi = new Date()) {
   if (liste.some((k) => k.anahtar === anahtar)) return liste.filter((k) => k.anahtar !== anahtar);
   return [{ anahtar, tarih: simdi.toISOString() }, ...liste];
+}
+
+// Rüya evreni yerleşimi. Her tema bir yıldız; aynı rüyada birlikte geçen temalar
+// birbirine çekilir, diğerleri birbirini iter. Rastgelelik yok: aynı kayıtlar hep
+// aynı haritayı verir, yeni rüya eklenince evren yerinden oynamadan büyür.
+// Dönen: { temalar: [{ id, x, y, sayi, r }], kenarlar: [{ a, b, w }], ruyalar: [{ id, x, y, temalar }] }
+
+function yildizYaricapi(sayi) {
+  return 6 + 3.2 * Math.sqrt(sayi);
+}
+
+// Kimlikten 0-1 arası sabit bir sayı; rüya noktalarının konumunu dağıtmak için.
+function sabitSayi(metin) {
+  let h = 2166136261;
+  for (const harf of metin) h = Math.imul(h ^ harf.codePointAt(0), 16777619);
+  return ((h >>> 0) % 10000) / 10000;
+}
+
+function evrenDuzeni(kayitlar, genislik = 400, yukseklik = 400) {
+  const sayi = new Map();
+  const kenar = new Map();
+  for (const k of kayitlar) {
+    const temalar = [...new Set(kayitTemalari(k))].filter((id) => TEMALAR.some((t) => t.id === id));
+    for (const id of temalar) sayi.set(id, (sayi.get(id) || 0) + 1);
+    for (let i = 0; i < temalar.length; i++) {
+      for (let j = i + 1; j < temalar.length; j++) {
+        const [a, b] = [temalar[i], temalar[j]].sort();
+        kenar.set(`${a}|${b}`, (kenar.get(`${a}|${b}`) || 0) + 1);
+      }
+    }
+  }
+
+  const ortaX = genislik / 2;
+  const ortaY = yukseklik / 2;
+  const yanPay = 52;  // iki satıra bölünen yıldız adının yarısı yanlara sığsın
+  const altPay = 34;  // yıldız adı alta sığsın
+  const temalar = TEMALAR.map((t, sira) => ({ id: t.id, sira })).filter((t) => sayi.has(t.id)).map((t) => {
+    const aci = (t.sira / TEMALAR.length) * Math.PI * 2 - Math.PI / 2;
+    return {
+      id: t.id,
+      x: ortaX + Math.cos(aci) * genislik * 0.3,
+      y: ortaY + Math.sin(aci) * yukseklik * 0.3,
+      sayi: sayi.get(t.id),
+      r: yildizYaricapi(sayi.get(t.id)),
+    };
+  });
+  const kenarlar = [...kenar].map(([anahtar, w]) => {
+    const [a, b] = anahtar.split("|");
+    return { a, b, w };
+  });
+
+  if (temalar.length === 1) {
+    temalar[0].x = ortaX;
+    temalar[0].y = ortaY;
+  }
+  const bul = new Map(temalar.map((t) => [t.id, t]));
+
+  for (let adim = 0; adim < 300 && temalar.length > 1; adim++) {
+    const soguma = 1 - adim / 300;
+    const itki = temalar.map(() => ({ x: 0, y: 0 }));
+    for (let i = 0; i < temalar.length; i++) {
+      for (let j = i + 1; j < temalar.length; j++) {
+        const a = temalar[i];
+        const b = temalar[j];
+        let dx = b.x - a.x;
+        let dy = b.y - a.y;
+        let d = Math.hypot(dx, dy);
+        if (d < 0.01) { dx = 0.01 * (j - i); dy = 0.01; d = Math.hypot(dx, dy); }
+        const asgari = a.r + b.r + 46; // iki yıldız ve adları birbirine değmesin
+        let f = 4200 / (d * d);
+        if (d < asgari) f += (asgari - d) * 0.5;
+        itki[i].x -= (dx / d) * f; itki[i].y -= (dy / d) * f;
+        itki[j].x += (dx / d) * f; itki[j].y += (dy / d) * f;
+      }
+    }
+    for (const { a, b, w } of kenarlar) {
+      const ta = bul.get(a);
+      const tb = bul.get(b);
+      const dx = tb.x - ta.x;
+      const dy = tb.y - ta.y;
+      const d = Math.max(Math.hypot(dx, dy), 0.01);
+      const f = (d - (ta.r + tb.r + 60)) * 0.02 * Math.min(w, 4);
+      const ia = temalar.indexOf(ta);
+      const ib = temalar.indexOf(tb);
+      itki[ia].x += (dx / d) * f; itki[ia].y += (dy / d) * f;
+      itki[ib].x -= (dx / d) * f; itki[ib].y -= (dy / d) * f;
+    }
+    temalar.forEach((t, i) => {
+      itki[i].x += (ortaX - t.x) * 0.006;
+      itki[i].y += (ortaY - t.y) * 0.006;
+      const adimBoyu = Math.min(Math.hypot(itki[i].x, itki[i].y), 12) * soguma;
+      const boy = Math.hypot(itki[i].x, itki[i].y) || 1;
+      t.x += (itki[i].x / boy) * adimBoyu;
+      t.y += (itki[i].y / boy) * adimBoyu;
+      t.x = Math.min(genislik - yanPay, Math.max(yanPay, t.x));
+      t.y = Math.min(yukseklik - altPay - t.r, Math.max(16 + t.r, t.y));
+    });
+  }
+
+  // Tek temalı rüyalar yıldızının çevresinde döner; çok temalılar temalarının ortasında durur.
+  const yorungeSirasi = new Map();
+  const ruyalar = [];
+  for (const k of kayitlar.slice().sort((a, b) => a.tarih.localeCompare(b.tarih))) {
+    const temaIdleri = kayitTemalari(k).filter((id) => bul.has(id));
+    if (temaIdleri.length === 0) continue;
+    const s = sabitSayi(k.id);
+    if (temaIdleri.length === 1) {
+      const t = bul.get(temaIdleri[0]);
+      const i = yorungeSirasi.get(t.id) || 0;
+      yorungeSirasi.set(t.id, i + 1);
+      const aci = i * 2.39996 + s; // altın açı: noktalar üst üste binmesin
+      const uzaklik = t.r + 7 + 4 * Math.floor(i / 7);
+      ruyalar.push({ id: k.id, x: t.x + Math.cos(aci) * uzaklik, y: t.y + Math.sin(aci) * uzaklik, temalar: temaIdleri });
+    } else {
+      const xs = temaIdleri.map((id) => bul.get(id).x);
+      const ys = temaIdleri.map((id) => bul.get(id).y);
+      const aci = s * Math.PI * 2;
+      ruyalar.push({
+        id: k.id,
+        x: xs.reduce((a, b) => a + b) / xs.length + Math.cos(aci) * 9,
+        y: ys.reduce((a, b) => a + b) / ys.length + Math.sin(aci) * 9,
+        temalar: temaIdleri,
+      });
+    }
+  }
+
+  return { temalar, kenarlar, ruyalar };
 }

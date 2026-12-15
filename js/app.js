@@ -75,11 +75,6 @@
     day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit",
   });
 
-  function ozetle(metin) {
-    const tek = metin.replace(/\s+/g, " ").trim();
-    return tek.length > 140 ? tek.slice(0, 140).trimEnd() + "…" : tek;
-  }
-
   function dumpSatiri(kayit) {
     const satir = dumpKalibi.content.firstElementChild.cloneNode(true);
     satir.dataset.id = kayit.id;
@@ -367,14 +362,21 @@
       DEPO.dumpYaz(DEPO.dumpOku().filter((k) => k.id !== kayit.id));
       dumpCiz();
     } else if (olay.target.closest(".dump-ac")) {
-      kutu.value = kayit.metin;
-      DEPO.taslakYaz(kayit.metin);
-      acikKayitId = kayit.id;
-      duyguyuSec(kayit.duygu);
-      sekmeyeGit("yaz");
-      ruyayiIsle(kayit.metin, false);
+      ruyayiDumptanAc(kayit.id);
     }
   });
+
+  // Kayıtlı bir rüyayı yazma bölümünde açar ve temalarını yeniden gösterir.
+  function ruyayiDumptanAc(id) {
+    const kayit = DEPO.dumpOku().find((k) => k.id === id);
+    if (!kayit) return;
+    kutu.value = kayit.metin;
+    DEPO.taslakYaz(kayit.metin);
+    acikKayitId = kayit.id;
+    duyguyuSec(kayit.duygu);
+    sekmeyeGit("yaz");
+    ruyayiIsle(kayit.metin, false);
+  }
 
   dumpTemizle.addEventListener("click", () => {
     if (!window.confirm("Dream Dump'taki bütün rüyalar silinsin mi? Bu geri alınamaz.")) return;
@@ -462,6 +464,24 @@
     if (olay.detail !== "takvim") return;
     document.getElementById("takvim-bos").hidden = DEPO.dumpOku().length > 0;
     takvim.ciz();
+  });
+
+  // Rüya evreni.
+  const evren = evrenKur(document.getElementById("evren"), {
+    kayitlariAl: () => DEPO.dumpOku(),
+    temaRuyalari: (id) => filtreyleDumpaGit({ tema: id }),
+    temaOnerileri: (id) => { sekmeyeGit("yaz"); temaSec(id); },
+    ruyaAc: ruyayiDumptanAc,
+  });
+  document.addEventListener("dreampath:sekme", (olay) => {
+    if (olay.detail !== "evren") return;
+    const tum = DEPO.dumpOku();
+    const haritada = evren.ciz();
+    const disarida = tum.length - haritada;
+    document.getElementById("evren-bos").hidden = haritada > 0;
+    const not = document.getElementById("evren-disarida");
+    not.hidden = !(haritada > 0 && disarida > 0);
+    not.textContent = `${disarida} rüyada tema bulunamadığı için haritada yok.`;
   });
 
   // Yazılan rüya sayfa yenilenince kaybolmasın.

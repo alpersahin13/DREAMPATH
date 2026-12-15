@@ -28,13 +28,17 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
       <span>Dump</span>
     </a>
-    <a href="#klasor" data-sekme="klasor">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.2h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>
-      <span>Klasör</span>
-    </a>
     <a href="#takvim" data-sekme="takvim">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
       <span>Takvim</span>
+    </a>
+    <a href="#evren" data-sekme="evren">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="1.8"/><circle cx="18" cy="6" r="1.8"/><circle cx="12" cy="17.5" r="2.6"/><path d="M7.4 8.6l3.4 6.6M16.9 7.6l-3.6 7.6M7.8 6.8l8.4-.6"/></svg>
+      <span>Evren</span>
+    </a>
+    <a href="#klasor" data-sekme="klasor">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.2h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>
+      <span>Klasör</span>
     </a>
   </nav>
 
@@ -140,6 +144,16 @@
         <div id="takvim" class="takvim"></div>
       </section>
     </div>
+
+    <div class="panel" data-panel="evren" hidden>
+      <section aria-labelledby="evren-baslik">
+        <h2 id="evren-baslik">Rüya evreni</h2>
+        <p class="kucuk">Her yıldız bir tema. Bir temada ne kadar çok rüya gördüysen yıldızı o kadar büyük. Aynı rüyada birlikte geçen temalar çizgiyle bağlanır; küçük noktalar tek tek rüyaların. Rüya kaydettikçe evren büyür. Ayrıntı için bir yıldıza ya da noktaya dokun.</p>
+        <p id="evren-bos" class="dump-bos" hidden>Evrenin henüz boş. Teması bulunan ilk rüyanı kaydettiğinde ilk yıldız burada görünecek.</p>
+        <p id="evren-disarida" class="kucuk" hidden></p>
+        <div id="evren" class="evren"></div>
+      </section>
+    </div>
   </main>
 
   <footer class="alt">
@@ -199,6 +213,7 @@
   <script src="js/veri.js" defer></script>
   <script src="js/takvim.js" defer></script>
   <script src="js/ses.js" defer></script>
+  <script src="js/evren.js" defer></script>
   <script src="js/app.js" defer></script>
 </body>
 </html>

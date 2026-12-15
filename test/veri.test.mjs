@@ -16,14 +16,14 @@ function sahteDepo(baslangic = {}) {
   };
 }
 
-const ADLAR = ["DEPO", "DUYGULAR", "duyguAdi", "gunAnahtari", "dumpaKayitEkle", "kayitTemalari", "YOK", "dumpFiltrele", "sayimlar", "gunlukSayilar", "ayIzgarasi", "aylikOzet", "eserAnahtari", "eserBul", "klasordeDegistir"];
+const ADLAR = ["DEPO", "DUYGULAR", "duyguAdi", "gunAnahtari", "dumpaKayitEkle", "kayitTemalari", "YOK", "dumpFiltrele", "sayimlar", "gunlukSayilar", "ayIzgarasi", "aylikOzet", "eserAnahtari", "eserBul", "klasordeDegistir", "evrenDuzeni", "ozetle"];
 function yukle(depo) {
   return new Function("localStorage", oku("js/temalar.js") + oku("js/oneriler.js") + oku("js/veri.js") + `; return { ${ADLAR.join(", ")} };`)(depo);
 }
 
 let hata = 0;
-function kontrol(kosul, ad) {
-  console.log((kosul ? "  ok   " : "  HATA ") + ad);
+function kontrol(kosul, ad, ek = "") {
+  console.log((kosul ? "  ok   " : "  HATA ") + ad + (kosul ? "" : " " + ek));
   if (!kosul) hata++;
 }
 
@@ -135,6 +135,30 @@ kontrol(V.duyguAdi("kaygi") === "Kaygı" && V.duyguAdi("yok") === "" && V.duyguA
   kontrol(V.klasordeDegistir(liste, anahtar).length === 1, "ikinci kez basınca çıkıyor");
   const depo = sahteDepo({ "dreampath:klasor": '[{"anahtar":"a","tarih":"x"},{"anahtar":5},null]' });
   kontrol(yukle(depo).DEPO.klasorOku().length === 1, "bozuk klasör kayıtları atlanıyor");
+}
+
+// Rüya evreni
+{
+  const k = (id, temalar, gun) => ({ id, metin: id, tarih: new Date(2026, 11, gun).toISOString(), temalar });
+  const liste = [k("a", ["kovalanmak", "dusmek"], 1), k("b", ["okul", "gec-kalmak", "sinav"], 2), k("c", ["yuzmek"], 3),
+    k("d", ["ucmak"], 4), k("e", ["ucmak"], 5), k("f", ["dusmek", "tekrar-denemek"], 6), k("g", [], 7), k("h", ["yok-boyle"], 8)];
+  const d = V.evrenDuzeni(liste, 360, 360);
+  kontrol(d.temalar.length === 8, "sadece rüyası olan temalar yıldız oluyor");
+  kontrol(d.ruyalar.length === 6, "teması olmayan ya da tanınmayan rüyalar haritada yok");
+  kontrol(d.kenarlar.length === 5, "aynı rüyadaki temalar arasında çizgi var");
+  kontrol(d.temalar.find((t) => t.id === "ucmak").sayi === 2 && d.temalar.find((t) => t.id === "ucmak").r > d.temalar.find((t) => t.id === "yuzmek").r,
+    "çok rüyası olan yıldız daha büyük");
+  kontrol(JSON.stringify(V.evrenDuzeni(liste, 360, 360)) === JSON.stringify(d), "aynı kayıtlar hep aynı haritayı veriyor");
+  const icinde = d.temalar.every((t) => t.x - t.r >= 0 && t.x + t.r <= 360 && t.y - t.r >= 0 && t.y + t.r <= 360) &&
+    d.ruyalar.every((r) => r.x >= 0 && r.x <= 360 && r.y >= 0 && r.y <= 360);
+  kontrol(icinde, "her şey çerçevenin içinde");
+  let enYakin = Infinity;
+  for (const a of d.temalar) for (const b of d.temalar) if (a !== b) enYakin = Math.min(enYakin, Math.hypot(a.x - b.x, a.y - b.y) - a.r - b.r);
+  kontrol(enYakin > 30, "yıldızlar birbirine değmiyor", enYakin);
+  const hepsi = V.evrenDuzeni([k("t", ["kovalanmak", "dusmek", "okul", "gec-kalmak", "yasayan-olu", "tekrar-denemek", "ucmak", "varlik-hissetmek", "sinav", "saldiri", "donup-kalmak", "olu-canli", "cocuk-olmak", "oldurulmek", "yuzmek"], 1)], 360, 360);
+  kontrol(hepsi.temalar.length === 15 && hepsi.temalar.every((t) => Number.isFinite(t.x) && Number.isFinite(t.y)), "15 tema birden sorun çıkarmıyor");
+  kontrol(V.evrenDuzeni([], 360, 360).temalar.length === 0, "boş liste boş harita");
+  kontrol(V.ozetle("a  b\n c") === "a b c" && V.ozetle("x".repeat(200), 10) === "x".repeat(10) + "…", "özet");
 }
 
 console.log(hata ? `${hata} hata` : "Hepsi geçti.");

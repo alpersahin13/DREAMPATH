@@ -23,6 +23,9 @@
   --yogun-2-yazi: #ffffff;
   --yogun-3-yazi: #ffffff;
 
+  /* Rüya evreninin gökyüzü. İkonla aynı lacivert ve ay sarısı. */
+  --gokyuzu: #1e2430;
+
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
@@ -47,6 +50,8 @@
     --yogun-1-yazi: #ffffff;
     --yogun-2-yazi: #0b0b0b;
     --yogun-3-yazi: #0b0b0b;
+
+    --gokyuzu: #0b0e14;
   }
 }
 
@@ -388,6 +393,36 @@ button.takvim-gun:hover { opacity: 1; box-shadow: 0 0 0 2px var(--yazi); }
 .ay-sayi { grid-area: sayi; text-align: right; font-variant-numeric: tabular-nums; color: var(--soluk); font-size: 0.875rem; }
 .ay-detay { grid-area: detay; font-size: 0.85rem; color: var(--soluk); }
 .ay-detay:empty { display: none; }
+
+/* Rüya evreni */
+.evren { margin-top: 1rem; }
+.evren[hidden] { display: none; }
+.evren-svg { display: block; width: 100%; max-width: 34rem; height: auto; margin: 0 auto; background: var(--gokyuzu); border-radius: 10px; }
+.evren-arka circle { fill: #e6e2d9; opacity: 0.35; }
+.evren-cizgiler line { stroke: #9fb9e6; stroke-linecap: round; opacity: 0.4; }
+.evren-cizgiler line.vurgulu { opacity: 0.95; }
+.evren-ruya .dokunma { fill: transparent; }
+.evren-ruya .nokta { fill: #e6e2d9; }
+.evren-yildiz .govde { fill: #f6d77a; }
+.evren-yildiz .hale { fill: #f6d77a; opacity: 0.12; }
+.evren-yildiz text { fill: #e6e2d9; font: 600 12px var(--sans); paint-order: stroke; stroke: var(--gokyuzu); stroke-width: 3.5px; stroke-linejoin: round; }
+.evren-svg [data-tur] { cursor: pointer; outline: none; }
+.evren-yildiz:hover .hale { opacity: 0.28; }
+.evren-yildiz:focus-visible .govde, .evren-yildiz[aria-pressed="true"] .govde { stroke: #ffffff; stroke-width: 2.5; }
+.evren-ruya:hover .nokta, .evren-ruya:focus-visible .nokta, .evren-ruya[aria-pressed="true"] .nokta { fill: #f6d77a; stroke: #ffffff; stroke-width: 1.5; }
+.evren-zaman { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; max-width: 34rem; margin: 0.75rem auto 0; }
+.evren-zaman[hidden] { display: none; }
+.evren-zaman button { margin: 0; min-width: 4.5rem; }
+.evren-zaman input[type="range"] { flex: 1; min-width: 8rem; accent-color: var(--yogun-2); }
+.evren-zaman-yazi { width: 100%; font-size: 0.85rem; color: var(--soluk); }
+.evren-ayrinti { max-width: 34rem; margin: 1rem auto 0; padding: 1rem; background: var(--kart); border: 1px solid var(--cizgi); border-radius: 8px; }
+.evren-ayrinti[hidden] { display: none; }
+.evren-ayrinti h3 { margin: 0 0 0.3rem; font-size: 1.15rem; }
+.evren-ayrinti p { margin: 0; }
+.evren-dugmeler { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+.evren-dugmeler button { margin: 0; }
+.evren-yazili { max-width: 34rem; margin: 1rem auto 0; font-size: 0.925rem; }
+.evren-yazili summary { cursor: pointer; font-weight: 600; }
 
 button.ikincil {
   background: transparent;
