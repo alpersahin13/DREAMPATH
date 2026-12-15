@@ -159,10 +159,6 @@ mark {
 .eser-not { margin: 0.2rem 0 0; font-size: 0.925rem; }
 .eser-orijinal:empty, .eser-not:empty { display: none; }
 
-/* Şarkıda kapak kare: albüm kapağı. */
-.eser-grubu[data-tur="sarki"] .eser-kapak { height: 3.75rem; }
-.eser-grubu[data-tur="sarki"] .eser { align-items: center; }
-
 /* Dream Dump */
 .dump { margin-top: 2.5rem; border-top: 1px solid var(--cizgi); padding-top: 1.25rem; }
 .dump h2 { margin: 0 0 0.3rem; font-size: 1.2rem; }
