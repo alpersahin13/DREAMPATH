@@ -22,8 +22,7 @@ for (const tema of TEMALAR) {
       if (!Number.isInteger(e.yil) || e.yil < 1800 || e.yil > 2026) hatalar.push(`${tema.id}.${tur}: "${e.ad}" yılı hatalı (${e.yil})`);
       if (tur === "sarki" && "not" in e) hatalar.push(`${tema.id}.sarki: "${e.ad}" şarkılarda not olmamalı`);
       if (tur !== "sarki" && typeof e.not !== "string") hatalar.push(`${tema.id}.${tur}: "${e.ad}" not alanı yok`);
-      if ("kapak" in e && !/^https:\/\/(covers\.openlibrary\.org|shared\.akamai\.steamstatic\.com|image\.tmdb\.org)\//.test(e.kapak)) hatalar.push(`${tema.id}.${tur}: "${e.ad}" kapak adresi beklenmeyen bir yerden: ${e.kapak}`);
-      if (tur === "sarki" && "kapak" in e) hatalar.push(`${tema.id}.sarki: "${e.ad}" şarkılarda kapak olmamalı`);
+      if ("kapak" in e && !/^https:\/\/(covers\.openlibrary\.org|shared\.akamai\.steamstatic\.com|image\.tmdb\.org|is\d-ssl\.mzstatic\.com)\//.test(e.kapak)) hatalar.push(`${tema.id}.${tur}: "${e.ad}" kapak adresi beklenmeyen bir yerden: ${e.kapak}`);
       if (e.orijinal === e.ad) hatalar.push(`${tema.id}.${tur}: "${e.ad}" orijinal adı aynıysa alan yazılmamalı`);
       const anahtar = `${tur}|${e.ad}|${e.kim}`;
       if (goruldu.has(anahtar)) hatalar.push(`"${e.ad}" iki temada: ${goruldu.get(anahtar)} ve ${tema.id}`);
