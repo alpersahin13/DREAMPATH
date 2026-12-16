@@ -1,4 +1,4 @@
-// Rüya evreni: kaydedilen rüyalar temalarına göre bir gökyüzü haritasında toplanır.
+// Dreamverse (rüya evreni): kaydedilen rüyalar temalarına göre bir gökyüzü haritasında toplanır.
 // Her tema bir yıldız; ne kadar çok rüyada geçtiyse o kadar büyük. Aynı rüyada
 // birlikte geçen temalar çizgiyle bağlanır. Küçük noktalar tek tek rüyalar.
 // Yerleşim js/veri.js'teki evrenDuzeni() ile hesaplanır; bu dosya çizer.
@@ -21,14 +21,75 @@ function adSatirlari(ad, enFazla = 14) {
   return kelimeler.length ? [ilk, kelimeler.join(" ")] : [ilk];
 }
 
-// Arka plandaki soluk yıldızlar. Her seferinde aynı yerde dursunlar diye sabit bir dizi.
+// Yıldızların ışıltısı ve bulutsular için degradeler. Bir kez tanımlanır.
+function evrenTanimlari() {
+  const defs = svgOge("defs");
+  const degrade = (id, duraklar, ek = {}) => {
+    const d = svgOge("radialGradient", { id, ...ek });
+    for (const [konum, renk, saydamlik] of duraklar) d.append(svgOge("stop", { offset: konum, "stop-color": renk, "stop-opacity": saydamlik }));
+    defs.append(d);
+  };
+  degrade("evren-govde", [["0%", "#fffaf0", 1], ["45%", "#f0d79a", 1], ["100%", "#c9a24f", 1]], { fx: "35%", fy: "35%" });
+  degrade("evren-isilti", [["0%", "#f0d79a", 0.55], ["35%", "#d9b96a", 0.18], ["100%", "#d9b96a", 0]]);
+  degrade("evren-bulutsu-altin", [["0%", "#d9b96a", 0.16], ["100%", "#d9b96a", 0]]);
+  degrade("evren-bulutsu-mavi", [["0%", "#5b7fc4", 0.22], ["100%", "#5b7fc4", 0]]);
+  degrade("evren-bulutsu-mor", [["0%", "#8a6bb8", 0.16], ["100%", "#8a6bb8", 0]]);
+  degrade("evren-kusak", [["0%", "#e9e3d3", 0.08], ["55%", "#e9e3d3", 0.04], ["100%", "#e9e3d3", 0]]);
+  const kuyruk = svgOge("linearGradient", { id: "evren-kayan-kuyruk", x1: "0", y1: "0", x2: "1", y2: "0" });
+  kuyruk.append(svgOge("stop", { offset: "0%", "stop-color": "#f4efe3", "stop-opacity": 0 }), svgOge("stop", { offset: "100%", "stop-color": "#f4efe3", "stop-opacity": 0.9 }));
+  defs.append(kuyruk);
+  return defs;
+}
+
+// Arka plan: bulutsular, Samanyolu gibi soluk bir kuşak, üç katman yıldız ve arada bir
+// kayan yıldız. Her seferinde aynı yerde dursunlar diye sabit bir sayı dizisiyle dağıtılır.
+// Harita büyüdükçe yıldız sayısı alana göre artar.
 function arkaPlanYildizlari(boyut) {
   const grup = svgOge("g", { class: "evren-arka", "aria-hidden": "true" });
   let tohum = 7;
   const sonraki = () => { tohum = (tohum * 16807) % 2147483647; return tohum / 2147483647; };
-  for (let i = 0; i < 70; i++) {
-    grup.append(svgOge("circle", { cx: (sonraki() * boyut).toFixed(1), cy: (sonraki() * boyut).toFixed(1), r: (0.4 + sonraki() * 0.8).toFixed(2) }));
+  const b = boyut;
+
+  for (const [renk, x, y, r] of [["mavi", 0.22, 0.28, 0.42], ["mor", 0.78, 0.7, 0.38], ["altin", 0.62, 0.22, 0.3]]) {
+    grup.append(svgOge("circle", { cx: (x * b).toFixed(1), cy: (y * b).toFixed(1), r: (r * b).toFixed(1), class: `evren-bulutsu ${renk}` }));
   }
+  // Köşeden köşeye uzanan soluk kuşak.
+  grup.append(svgOge("ellipse", {
+    cx: b / 2, cy: b / 2, rx: (b * 0.75).toFixed(1), ry: (b * 0.12).toFixed(1),
+    transform: `rotate(-28 ${b / 2} ${b / 2})`, class: "evren-kusak",
+  }));
+
+  const adet = Math.round(170 * (b / 360) ** 2);
+  for (let i = 0; i < adet; i++) {
+    const katman = sonraki();
+    // Yıldızların bir kısmı kuşağın içine düşsün, gökyüzü daha derin görünsün.
+    let x = sonraki() * b;
+    let y = sonraki() * b;
+    if (i % 3 === 0) {
+      const t = sonraki() * 1.5 - 0.25;
+      const sapma = (sonraki() - 0.5) * b * 0.2;
+      const aci = (-28 * Math.PI) / 180;
+      x = b / 2 + (t - 0.5) * b * 1.5 * Math.cos(aci) - sapma * Math.sin(aci);
+      y = b / 2 + (t - 0.5) * b * 1.5 * Math.sin(aci) + sapma * Math.cos(aci);
+      if (x < 0 || y < 0 || x > b || y > b) continue;
+    }
+    const sinif = katman < 0.7 ? "uzak" : katman < 0.95 ? "orta" : "yakin";
+    const r = sinif === "uzak" ? 0.3 + sonraki() * 0.4 : sinif === "orta" ? 0.7 + sonraki() * 0.5 : 1.2 + sonraki() * 0.6;
+    const renk = sonraki();
+    const yildiz = svgOge("circle", {
+      cx: x.toFixed(1), cy: y.toFixed(1), r: r.toFixed(2),
+      class: `${sinif}${renk < 0.12 ? " sicak" : renk < 0.24 ? " soguk" : ""}${sonraki() < 0.35 ? " pirilti" : ""}`,
+    });
+    // Işıldayanlar aynı anda yanıp sönmesin.
+    if (yildiz.classList.contains("pirilti")) {
+      yildiz.setAttribute("style", `animation-delay: -${(sonraki() * 6).toFixed(2)}s; animation-duration: ${(3 + sonraki() * 4).toFixed(2)}s`);
+    }
+    grup.append(yildiz);
+  }
+
+  const kayan = svgOge("g", { class: "evren-kayan" });
+  kayan.append(svgOge("line", { x1: (b * 0.12).toFixed(1), y1: (b * 0.1).toFixed(1), x2: (b * 0.3).toFixed(1), y2: (b * 0.2).toFixed(1), stroke: "url(#evren-kayan-kuyruk)" }));
+  grup.append(kayan);
   return grup;
 }
 
@@ -39,7 +100,18 @@ const kisaTarih = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "lon
 // temaOnerileri(id): o temanın önerilerini göster. ruyaAc(id): rüyayı aç.
 function evrenKur(kok, { kayitlariAl, temaRuyalari, temaOnerileri, ruyaAc }) {
   let boyut = evrenBoyutu(0);
-  const svg = svgOge("svg", { viewBox: `0 0 ${boyut} ${boyut}`, class: "evren-svg", role: "group", "aria-label": "Rüya evreni haritası" });
+  const svg = svgOge("svg", { viewBox: `0 0 ${boyut} ${boyut}`, class: "evren-svg", role: "group", "aria-label": "Dreamverse haritası" });
+  // Arka plan haritanın boyu değişmedikçe yeniden çizilmez; böylece her adımda
+  // ışıltı animasyonları baştan başlamaz. Değişen her şey "katman"ın içinde.
+  const katman = svgOge("g", { class: "evren-katman" });
+  let arkaBoyu = 0;
+  function arkaPlaniHazirla() {
+    if (arkaBoyu === boyut) return;
+    arkaBoyu = boyut;
+    svg.replaceChildren(evrenTanimlari(), arkaPlanYildizlari(boyut), katman);
+  }
+  // Bir önceki çizimde görünenler. Yeni gelen yıldız, çizgi ve nokta canlanarak belirir.
+  let oncekiler = new Set();
   const zaman = document.createElement("div");
   zaman.className = "evren-zaman";
   const oynat = document.createElement("button");
@@ -112,6 +184,20 @@ function evrenKur(kok, { kayitlariAl, temaRuyalari, temaOnerileri, ruyaAc }) {
     const gorunenIdler = new Set(kayitlar.map((k) => k.id));
     const konum = new Map(duzen.temalar.map((t) => [t.id, t]));
 
+    const simdikiler = new Set();
+    let gecikme = 0;
+    // Yeni öğe ilk kez görünüyorsa "yeni" sınıfı alır; sekme yeni açıldıysa öğeler
+    // sırayla, birbirinin ardından belirir.
+    const yeniMi = (anahtar, oge) => {
+      simdikiler.add(anahtar);
+      if (oncekiler.has(anahtar)) return;
+      oge.classList.add("yeni");
+      if (oncekiler.size === 0) {
+        oge.style.animationDelay = `${Math.min(gecikme, 1600)}ms`;
+        gecikme += 45;
+      }
+    };
+
     const cizgiler = svgOge("g", { class: "evren-cizgiler", "aria-hidden": "true" });
     for (const { a, b } of duzen.kenarlar) {
       const w = kenar.get([a, b].sort().join("|"));
@@ -119,11 +205,14 @@ function evrenKur(kok, { kayitlariAl, temaRuyalari, temaOnerileri, ruyaAc }) {
       const ta = konum.get(a);
       const tb = konum.get(b);
       const vurgulu = secili && secili.tur === "tema" && (secili.id === a || secili.id === b);
-      cizgiler.append(svgOge("line", {
-        x1: ta.x, y1: ta.y, x2: tb.x, y2: tb.y,
-        "stroke-width": (0.8 + Math.min(w, 5) * 0.7).toFixed(1),
-        class: vurgulu ? "vurgulu" : "",
-      }));
+      const kalinlik = 0.8 + Math.min(w, 5) * 0.7;
+      const yol = `M${ta.x.toFixed(1)} ${ta.y.toFixed(1)} L${tb.x.toFixed(1)} ${tb.y.toFixed(1)}`;
+      const cift = svgOge("g", { class: vurgulu ? "vurgulu" : "" });
+      // Altta geniş ve soluk bir ışık, üstte asıl çizgi.
+      cift.append(svgOge("path", { d: yol, "stroke-width": (kalinlik * 4).toFixed(1), class: "isik", pathLength: 1 }));
+      cift.append(svgOge("path", { d: yol, "stroke-width": kalinlik.toFixed(1), class: "cizgi", pathLength: 1 }));
+      yeniMi(`k|${a}|${b}`, cift);
+      cizgiler.append(cift);
     }
 
     const ruyaGrubu = svgOge("g", { class: "evren-ruyalar" });
@@ -133,8 +222,10 @@ function evrenKur(kok, { kayitlariAl, temaRuyalari, temaOnerileri, ruyaAc }) {
       const grup = svgOge("g", { class: "evren-ruya" });
       // Dokunması kolay olsun diye görünmez, daha büyük bir alan.
       grup.append(svgOge("circle", { cx: r.x, cy: r.y, r: 9, class: "dokunma" }));
+      grup.append(svgOge("circle", { cx: r.x, cy: r.y, r: 5, class: "nokta-isik" }));
       grup.append(svgOge("circle", { cx: r.x, cy: r.y, r: 2.6, class: "nokta" }));
       dugumYap(grup, `Rüya, ${kisaTarih.format(new Date(kayit.tarih))}: ${ozetle(kayit.metin, 60)}`, "ruya", r.id);
+      yeniMi(`r|${r.id}`, grup);
       ruyaGrubu.append(grup);
     }
 
@@ -145,7 +236,13 @@ function evrenKur(kok, { kayitlariAl, temaRuyalari, temaOnerileri, ruyaAc }) {
       const tema = TEMALAR.find((x) => x.id === t.id);
       const r = yildizYaricapi(adet);
       const grup = svgOge("g", { class: "evren-yildiz" });
+      grup.append(svgOge("circle", { cx: t.x, cy: t.y, r: r * 3.2, class: "isilti" }));
       grup.append(svgOge("circle", { cx: t.x, cy: t.y, r: r + 7, class: "hale" }));
+      // Birden çok rüyası olan yıldızın dört kollu bir parıltısı var; kollar rüya sayısıyla uzar.
+      if (adet > 1) {
+        const kol = (r * (1.8 + Math.min(adet, 8) * 0.18)).toFixed(1);
+        grup.append(svgOge("path", { d: `M${t.x - kol} ${t.y} H${t.x + Number(kol)} M${t.x} ${t.y - kol} V${t.y + Number(kol)}`, class: "kollar" }));
+      }
       grup.append(svgOge("circle", { cx: t.x, cy: t.y, r, class: "govde" }));
       const yazi = svgOge("text", { x: t.x, y: t.y + r + 14, "text-anchor": "middle" });
       adSatirlari(tema.ad).forEach((satir, i) => {
@@ -155,10 +252,13 @@ function evrenKur(kok, { kayitlariAl, temaRuyalari, temaOnerileri, ruyaAc }) {
       });
       grup.append(yazi);
       dugumYap(grup, `${tema.ad}, ${adet} rüya`, "tema", t.id);
+      yeniMi(`t|${t.id}`, grup);
       yildizGrubu.append(grup);
     }
 
-    svg.replaceChildren(arkaPlanYildizlari(boyut), cizgiler, ruyaGrubu, yildizGrubu);
+    arkaPlaniHazirla();
+    katman.replaceChildren(cizgiler, ruyaGrubu, yildizGrubu);
+    oncekiler = simdikiler;
 
     const sonKayit = kayitlar[kayitlar.length - 1];
     kaydiriciEtiket.textContent = sonKayit
@@ -267,7 +367,8 @@ function evrenKur(kok, { kayitlariAl, temaRuyalari, temaOnerileri, ruyaAc }) {
     if (Number(kaydirici.value) >= son) kaydirici.value = "1";
     oynat.textContent = "Durdur";
     haritayiCiz();
-    const bekleme = Math.max(120, Math.min(600, 4000 / son));
+    // Her adımda yeni yıldızın belirme animasyonu görünsün diye adımlar çok kısa değil.
+    const bekleme = Math.max(260, Math.min(700, 6000 / son));
     oynatici = setInterval(() => {
       kaydirici.value = String(Number(kaydirici.value) + 1);
       haritayiCiz();
@@ -286,6 +387,7 @@ function evrenKur(kok, { kayitlariAl, temaRuyalari, temaOnerileri, ruyaAc }) {
     const temaSayisi = new Set(tumKayitlar.flatMap(kayitTemalari)).size;
     boyut = evrenBoyutu(temaSayisi);
     svg.setAttribute("viewBox", `0 0 ${boyut} ${boyut}`);
+    oncekiler = new Set(); // sekme her açıldığında evren yeniden doğar
     duzen = evrenDuzeni(tumKayitlar, boyut, boyut);
     kaydirici.max = String(tumKayitlar.length);
     kaydirici.value = String(tumKayitlar.length);
