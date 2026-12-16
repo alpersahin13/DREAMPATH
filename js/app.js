@@ -354,6 +354,8 @@
     degisti: (metin) => { DEPO.taslakYaz(metin); silDugmesiniGuncelle(); },
   });
 
+  bulutKur(kutu);
+
   const dreamscape = dreamscapeKur({
     kok: document.getElementById("dreamscape"),
     kutu,
