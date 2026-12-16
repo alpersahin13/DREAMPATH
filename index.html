@@ -8,45 +8,65 @@
   <link rel="icon" href="icons/ikon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#0f1a2e">
+  <meta name="theme-color" content="#1a1650">
   <meta name="color-scheme" content="dark">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="DreamPath">
-  <link rel="preload" href="fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="ust">
-    <p id="bugun" class="ust-tarih"></p>
+    <svg class="ust-ay" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.2A9 9 0 1 0 20.8 15 7.2 7.2 0 0 1 15.5 3.2Z" fill="#f4f0ff"/></svg>
     <h1>DreamPath</h1>
   </header>
 
   <nav class="sekmeler" aria-label="Bölümler">
     <a href="#yaz" data-sekme="yaz">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="M14 6l4 4"/></svg>
       <span>Yaz</span>
     </a>
     <a href="#dump" data-sekme="dump">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg>
       <span>Dump</span>
     </a>
     <a href="#takvim" data-sekme="takvim">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>
       <span>Dreamlog</span>
     </a>
     <a href="#evren" data-sekme="evren">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="1.8"/><circle cx="18" cy="6" r="1.8"/><circle cx="12" cy="17.5" r="2.6"/><path d="M7.4 8.6l3.4 6.6M16.9 7.6l-3.6 7.6M7.8 6.8l8.4-.6"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="3.5" transform="rotate(-20 12 12)"/></svg>
       <span>Dreamverse</span>
     </a>
     <a href="#klasor" data-sekme="klasor">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.2h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg>
       <span>Archive</span>
     </a>
   </nav>
 
   <main>
     <div class="panel" data-panel="yaz">
+      <div class="gece">
+        <div class="gece-yazi">
+          <p id="bugun" class="gece-tarih"></p>
+          <h2>Bu gece ne gördün?</h2>
+        </div>
+        <svg class="gece-ay" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="54" fill="#cdb6ff" opacity="0.12"/>
+          <circle cx="60" cy="60" r="34" fill="#f4f0ff"/>
+          <circle cx="48" cy="52" r="6" fill="#e2d9ff"/><circle cx="70" cy="72" r="4" fill="#e2d9ff"/><circle cx="74" cy="48" r="3" fill="#e2d9ff"/>
+        </svg>
+        <svg class="gece-tepeler" viewBox="0 0 390 72" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 32 C70 2 130 18 190 10 C260 0 320 -10 390 8 L390 72 L0 72 Z" fill="#3a2f8a"/>
+          <path d="M0 54 C90 32 170 48 250 36 C310 28 350 32 390 40 L390 72 L0 72 Z" fill="#241c63"/>
+        </svg>
+        <svg class="gece-ev" viewBox="-8 -8 60 52" aria-hidden="true">
+          <circle cx="13.5" cy="26.5" r="12" fill="#ffd98a" opacity="0.12"/><circle cx="30.5" cy="26.5" r="12" fill="#ffd98a" opacity="0.12"/>
+          <path d="M0 40 L0 18 L22 0 L44 18 L44 40 Z" fill="#2c2370" stroke="#4b3fa6" stroke-width="1"/>
+          <path d="M-4 20 L22 -3 L48 20" fill="none" stroke="#4b3fa6" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="9" y="22" width="9" height="9" rx="1" fill="#ffd98a"/><rect x="26" y="22" width="9" height="9" rx="1" fill="#ffd98a"/>
+        </svg>
+      </div>
       <p class="giris">Gördüğün rüyayı yaz. Rüyandaki temaları bulup her biri için kitap, film, şarkı ve oyun önereyim.</p>
       <button type="button" id="yukle" class="ikincil" hidden>Telefona uygulama olarak ekle</button>
       <p id="ios-ipucu" class="kucuk" hidden>iPhone'da uygulama olarak eklemek için Safari'de Paylaş düğmesine, sonra "Ana Ekrana Ekle"ye dokun.</p>
@@ -55,7 +75,7 @@
         <div class="bulut">
           <svg class="bulut-sekil" aria-hidden="true" focusable="false"><path class="bulut-dolgu"/><path class="bulut-cizgi"/></svg>
           <textarea id="ruya" name="ruya" rows="7" maxlength="3000"
-            placeholder="Örneğin: Eski okulumdaydım, sınava geç kalmıştım. Koridorda biri beni kovalıyordu…"></textarea>
+            placeholder="Bulutun içine yaz. Neredeydin, kimler vardı, ne oldu? Örneğin: Eski okulumdaydım, sınava geç kalmıştım…"></textarea>
         </div>
         <div class="ses-satiri">
           <button type="button" id="ses-dugme" class="ikincil ses-dugme" aria-pressed="false" hidden>

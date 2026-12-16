@@ -19,9 +19,11 @@
   const temaListesi = document.getElementById("tema-listesi");
   const takimyildiz = document.getElementById("takimyildiz");
 
-  // Başlığın üstündeki tarih: atlas sayfasının künyesi gibi.
+  // "Bu gece ne gördün?" başlığının üstündeki tarih: "Salı, 16 Aralık".
+  const simdi = new Date();
   document.getElementById("bugun").textContent =
-    new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
+    simdi.toLocaleDateString("tr-TR", { weekday: "long" }) + ", " +
+    simdi.toLocaleDateString("tr-TR", { day: "numeric", month: "long" });
   const temaKalibi = document.getElementById("tema-kalibi");
   const eserKalibi = document.getElementById("eser-kalibi");
   const dumpListesi = document.getElementById("dump-listesi");
@@ -174,8 +176,8 @@
     dumpCiz();
   });
 
-  // Formdaki duygu seçenekleri. İlki "seçmedim"; duygu seçmek zorunlu değil.
-  for (const { id, ad } of [{ id: "", ad: "Seçmedim" }, ...DUYGULAR]) {
+  // Formdaki duygu seçenekleri. Sonuncusu "seçmedim" ve baştan seçili; duygu seçmek zorunlu değil.
+  for (const { id, ad } of [...DUYGULAR, { id: "", ad: "Seçmedim" }]) {
     const etiket = document.createElement("label");
     etiket.className = "secenek";
     const dugme = document.createElement("input");

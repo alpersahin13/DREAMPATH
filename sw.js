@@ -2,7 +2,7 @@
 // Önce ağdan dener, olmazsa saklanan kopyayı verir. Böylece yeni sürüm hemen gelir.
 // Kapak resimleri ve Dreamscape çizimleri başka sitelerden geldiği için saklanmaz;
 // internetsizken görünmezler.
-const SURUM = "dreampath-v10";
+const SURUM = "dreampath-v11";
 const DOSYALAR = [
   "./",
   "index.html",
@@ -22,12 +22,8 @@ const DOSYALAR = [
   "icons/ikon-192.png",
   "icons/ikon-512.png",
   "icons/apple-touch-icon.png",
-  "fonts/cormorant-garamond-latin.woff2",
-  "fonts/cormorant-garamond-latin-ext.woff2",
-  "fonts/cormorant-garamond-italic-latin.woff2",
-  "fonts/cormorant-garamond-italic-latin-ext.woff2",
-  "fonts/source-sans-3-latin.woff2",
-  "fonts/source-sans-3-latin-ext.woff2",
+  "fonts/nunito-latin.woff2",
+  "fonts/nunito-latin-ext.woff2",
 ];
 
 self.addEventListener("install", (olay) => {
