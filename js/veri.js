@@ -245,6 +245,12 @@ function sabitSayi(metin) {
   return ((h >>> 0) % 10000) / 10000;
 }
 
+// Haritanın kenar uzunluğu. 15 temaya kadar 360. Daha çok temada yıldızlar birbirine
+// değmesin diye alan tema sayısının kareköküyle büyür: 30 temada 510, 56 temada 700.
+function evrenBoyutu(temaSayisi) {
+  return Math.max(360, Math.round((360 * Math.sqrt(temaSayisi / 15)) / 10) * 10);
+}
+
 function evrenDuzeni(kayitlar, genislik = 400, yukseklik = 400) {
   const sayi = new Map();
   const kenar = new Map();

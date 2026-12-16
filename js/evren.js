@@ -4,7 +4,6 @@
 // Yerleşim js/veri.js'teki evrenDuzeni() ile hesaplanır; bu dosya çizer.
 
 const SVG_AD = "http://www.w3.org/2000/svg";
-const EVREN_BOYUT = 360;
 
 function svgOge(etiket, ozellikler = {}) {
   const oge = document.createElementNS(SVG_AD, etiket);
@@ -23,12 +22,12 @@ function adSatirlari(ad, enFazla = 14) {
 }
 
 // Arka plandaki soluk yıldızlar. Her seferinde aynı yerde dursunlar diye sabit bir dizi.
-function arkaPlanYildizlari() {
+function arkaPlanYildizlari(boyut) {
   const grup = svgOge("g", { class: "evren-arka", "aria-hidden": "true" });
   let tohum = 7;
   const sonraki = () => { tohum = (tohum * 16807) % 2147483647; return tohum / 2147483647; };
   for (let i = 0; i < 70; i++) {
-    grup.append(svgOge("circle", { cx: (sonraki() * EVREN_BOYUT).toFixed(1), cy: (sonraki() * EVREN_BOYUT).toFixed(1), r: (0.4 + sonraki() * 0.8).toFixed(2) }));
+    grup.append(svgOge("circle", { cx: (sonraki() * boyut).toFixed(1), cy: (sonraki() * boyut).toFixed(1), r: (0.4 + sonraki() * 0.8).toFixed(2) }));
   }
   return grup;
 }
@@ -39,7 +38,8 @@ const kisaTarih = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "lon
 // kayitlariAl(): güncel rüyalar. temaRuyalari(id): Dump'ı o temayla aç.
 // temaOnerileri(id): o temanın önerilerini göster. ruyaAc(id): rüyayı aç.
 function evrenKur(kok, { kayitlariAl, temaRuyalari, temaOnerileri, ruyaAc }) {
-  const svg = svgOge("svg", { viewBox: `0 0 ${EVREN_BOYUT} ${EVREN_BOYUT}`, class: "evren-svg", role: "group", "aria-label": "Rüya evreni haritası" });
+  let boyut = evrenBoyutu(0);
+  const svg = svgOge("svg", { viewBox: `0 0 ${boyut} ${boyut}`, class: "evren-svg", role: "group", "aria-label": "Rüya evreni haritası" });
   const zaman = document.createElement("div");
   zaman.className = "evren-zaman";
   const oynat = document.createElement("button");
@@ -158,7 +158,7 @@ function evrenKur(kok, { kayitlariAl, temaRuyalari, temaOnerileri, ruyaAc }) {
       yildizGrubu.append(grup);
     }
 
-    svg.replaceChildren(arkaPlanYildizlari(), cizgiler, ruyaGrubu, yildizGrubu);
+    svg.replaceChildren(arkaPlanYildizlari(boyut), cizgiler, ruyaGrubu, yildizGrubu);
 
     const sonKayit = kayitlar[kayitlar.length - 1];
     kaydiriciEtiket.textContent = sonKayit
@@ -283,7 +283,10 @@ function evrenKur(kok, { kayitlariAl, temaRuyalari, temaOnerileri, ruyaAc }) {
       .sort((a, b) => a.tarih.localeCompare(b.tarih));
     kok.hidden = tumKayitlar.length === 0;
     if (tumKayitlar.length === 0) return 0;
-    duzen = evrenDuzeni(tumKayitlar, EVREN_BOYUT, EVREN_BOYUT);
+    const temaSayisi = new Set(tumKayitlar.flatMap(kayitTemalari)).size;
+    boyut = evrenBoyutu(temaSayisi);
+    svg.setAttribute("viewBox", `0 0 ${boyut} ${boyut}`);
+    duzen = evrenDuzeni(tumKayitlar, boyut, boyut);
     kaydirici.max = String(tumKayitlar.length);
     kaydirici.value = String(tumKayitlar.length);
     zaman.hidden = tumKayitlar.length < 2;
