@@ -18,9 +18,13 @@ Uygulamanın altında beş sekme var:
 
 - **Yaz:** Rüyanı yazıyorsun ya da "Sesle yaz"a basıp anlatıyorsun. İstersen rüyada en çok ne hissettiğini seçiyorsun: öfke, kaygı, üzüntü, şaşkınlık ya da mutluluk. Bunlar Hall/Van de Castle kodlama sisteminin beş duygu kategorisi. Duyguyu uygulama tahmin etmiyor, sen seçiyorsun.
 - **Dump:** "Temaları bul"a bastığın her rüya burada birikiyor. Tarihe, temaya ve duyguya göre süzebiliyorsun.
-- **Takvim:** Hangi günlerde rüya kaydettiğini gösteriyor. Renk koyulaştıkça o gün daha çok rüya var. Altında son altı ayın rüya sayısı, en sık teması ve en sık duygusu var.
+- **Takvim:** Hangi günlerde rüya kaydettiğini gösteriyor. Renk parladıkça o gün daha çok rüya var. Altında son altı ayın rüya sayısı, en sık teması ve en sık duygusu var.
 - **Evren:** Her tema bir yıldız. Bir temada ne kadar çok rüya gördüysen yıldızı o kadar büyük. Aynı rüyada geçen temalar çizgiyle bağlanıyor. Zaman çubuğuyla evrenin ilk rüyadan bugüne nasıl oluştuğunu oynatabiliyorsun.
 - **Klasör:** Önerilerde "Klasöre ekle"ye bastığın kitaplar, filmler, şarkılar ve oyunlar.
+
+## Görünüm
+
+Sayfa eski bir yıldız atlası gibi tasarlandı: gece mavisi zemin, altın çizgiler. Sonuçta bulunan temalar küçük bir yıldız haritasında birbirine bağlanıyor, her tema da atlastaki bir levha gibi ayrı bir kartta duruyor. Yazı tipleri Cormorant Garamond ve Source Sans 3. İkisi de `fonts/` klasöründe, yani Google'a istek gitmiyor ve internetsizken de aynı görünüyor.
 
 ## Gizlilik
 
@@ -55,4 +59,4 @@ node test/veri.test.mjs
 
 ## Lisans
 
-MIT. Ayrıntı için [LICENSE](LICENSE).
+MIT. Ayrıntı için [LICENSE](LICENSE). Yazı tipleri SIL Open Font License 1.1 ile dağıtılıyor; lisans metinleri `fonts/` klasöründe.
