@@ -7,7 +7,7 @@ Gördüğün rüyayı DreamPath'e yazıp bir sonraki kitabını, filmini, şark�
 ## DreamPath Nasıl çalışıyor?
 
 1. Rüyanı yazıyorsun.
-2. Uygulama metindeki kelimeleri tema listesiyle eşleştiriyor.
+2. Uygulama metindeki kelimeleri 56 temalık listeyle eşleştiriyor. Temalar, rüya araştırmalarında kullanılan Tipik Rüyalar Anketi'nin bütün maddeleri.
 3. Eşleşen her tema için 3 kitap, 3 film, 3 şarkı ve 1 oyun gösteriyor.
 
 Önerileri ben seçeceğim, yapay zekâ modeli kullanılmayacak. Uygulama rüyaları yorumlamayacak, sadece benzer temaları işleyen eserleri gösterecek. Temaları nasıl seçtiğim [docs/tema-arastirmasi.md](docs/tema-arastirmasi.md) dosyasında.

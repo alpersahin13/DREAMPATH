@@ -25,31 +25,76 @@ Bu yüzden uygulamada "en yaygın rüya" gibi bir iddia kullanmayacağım.
 3. Her temanın kaynağını yazıyorum. Araştırma listelerinde birebir karşılığı olmayanları "anlatı teması" diye işaretliyorum ve en yakın kategoriyi yanına ekliyorum.
 4. Uygulama rüya yorumlamayacak. Bu araştırmaların hiçbiri "şu rüya şu anlama gelir" demiyor.
 
-## İlk sürümün 15 teması
+## Uygulamadaki 56 tema
 
-Ölçüt: Nielsen ve ark. (2003) Tablo 1'de bu temayı hayatında en az bir kez gördüğünü söyleyen öğrencilerin oranı. Cinsel deneyimler (%76,5) katalog dışında olduğu için atlandı. "Düşmenin eşiğinde olmak" (%57,7) düşmek temasının içinde. Diğer kaynaklar (Reddit, olumlu rüyalar) aynı şeyi ölçmediği için bu sıralamaya katılmadı.
+İlk sürümde 15 tema vardı. Teslim süresi uzayınca Tipik Rüyalar Anketi'nin (TDQ) bütün maddelerini ekledim, yani 56 tema. Sıra, Nielsen ve ark. (2003) Tablo 1'de bu temayı hayatında en az bir kez gördüğünü söyleyen öğrencilerin oranına göre. Eşit yüzdede madde numarası küçük olan önce.
 
-| Sıra | Tema | Katalog no | TDQ maddesi | Hiç gördüm diyenler |
+T56 ("bir tür kötü güçle ya da şeytanla karşılaşmak") ankete 2003 çalışmasından sonra eklendi. Yüzdesini bulamadım, o yüzden uygulamada yüzde yerine "sonradan eklenen madde" yazıyor ve listenin sonunda duruyor.
+
+TDQ'da ayrı olan bazı maddeler birbirine yakın: düşmek (T12) ile düşmenin eşiğinde olmak (T37), kilitli kalmak (T8) ile bağlı kalmak (T15), UFO (T46) ile uzaylılar (T47). Her biri ayrı tema oldu, çünkü anket de onları ayrı soruyor.
+
+| Sıra | Tema | TDQ maddesi | Hiç gördüm diyenler | Eklendiği sürüm |
 |---|---|---|---|---|
-| 1 | Kovalanmak | 1 | T1 | %81,5 |
-| 2 | Düşmek | 7 | T12 | %73,8 |
-| 3 | Okul ve öğretmenler | 23 | T31 | %67,1 |
-| 4 | Geç kalmak, treni kaçırmak | 14 | T6 | %59,5 |
-| 5 | Yaşayan birini ölü görmek | 40 | T36 | %54,1 |
-| 6 | Bir şeyi tekrar tekrar deneyip başaramamak | 15 | T3 | %53,5 |
-| 7 | Uçmak | 8 | T11 | %48,3 |
-| 8 | Odada bir varlık hissetmek | 58 | T29 | %48,3 |
-| 9 | Sınavda başarısız olmak | 24 | T38 | %45,0 |
-| 10 | Saldırıya uğramak | 2 | T2 | %42,4 |
-| 11 | Korkudan donup kalmak | 9 | T4 | %40,7 |
-| 12 | Ölmüş birini canlı görmek | 39 | T35 | %38,4 |
-| 13 | Yeniden çocuk olmak | 36 | T50 | %36,7 |
-| 14 | Öldürülmek | 3 | T27 | %34,5 |
-| 15 | Yüzmek | 49 | T7 | %34,3 |
+| 1 | Kovalanmak | T1 | %81,5 | ilk |
+| 2 | Cinsel deneyimler | T32 | %76,5 | 56 tema |
+| 3 | Düşmek | T12 | %73,8 | ilk |
+| 4 | Okul ve öğretmenler | T31 | %67,1 | ilk |
+| 5 | Geç kalmak | T6 | %59,5 | ilk |
+| 6 | Düşmek üzere olmak | T37 | %57,7 | 56 tema |
+| 7 | Yaşayan birini ölü görmek | T36 | %54,1 | ilk |
+| 8 | Tekrar tekrar denemek | T3 | %53,5 | ilk |
+| 9 | Uçmak | T11 | %48,3 | ilk |
+| 10 | Odada bir varlık hissetmek | T29 | %48,3 | ilk |
+| 11 | Sınavda başarısız olmak | T38 | %45,0 | ilk |
+| 12 | Saldırıya uğramak | T2 | %42,4 | ilk |
+| 13 | Korkudan donup kalmak | T4 | %40,7 | ilk |
+| 14 | Ölmüş birini canlı görmek | T35 | %38,4 | ilk |
+| 15 | Yeniden çocuk olmak | T50 | %36,7 | ilk |
+| 16 | Öldürülmek | T27 | %34,5 | ilk |
+| 17 | Yüzmek | T7 | %34,3 | ilk |
+| 18 | Böcekler ve örümcekler | T24 | %33,8 | 56 tema |
+| 19 | Çıplak kalmak | T14 | %32,6 | 56 tema |
+| 20 | Uygunsuz giyinmek | T13 | %32,5 | 56 tema |
+| 21 | Yeni bir oda keşfetmek | T53 | %32,3 | 56 tema |
+| 22 | Aracın kontrolünü kaybetmek | T33 | %32,0 | 56 tema |
+| 23 | Lezzetli yemek | T5 | %30,7 | 56 tema |
+| 24 | Yangın | T34 | %27,3 | 56 tema |
+| 25 | Uyku felci | T44 | %27,2 | 56 tema |
+| 26 | Para bulmak | T10 | %25,7 | 56 tema |
+| 27 | Büyülü güçler | T20 | %24,9 | 56 tema |
+| 28 | Üstün zekâ | T16 | %24,4 | 56 tema |
+| 29 | Birini öldürmek | T42 | %24,3 | 56 tema |
+| 30 | Nefes alamamak | T39 | %24,2 | 56 tema |
+| 31 | Kilitli kalmak | T8 | %24,0 | 56 tema |
+| 32 | Kendini ölü görmek | T28 | %23,8 | 56 tema |
+| 33 | Çok yakında bir yüz | T45 | %23,5 | 56 tema |
+| 34 | Yılanlar | T9 | %22,1 | 56 tema |
+| 35 | Bağlı kalmak | T15 | %21,4 | 56 tema |
+| 36 | Aklını yitirmiş insanlar | T43 | %20,0 | 56 tema |
+| 37 | Tuvalet bulamamak | T30 | %19,2 | 56 tema |
+| 38 | Dişlerin dökülmesi | T18 | %18,8 | 56 tema |
+| 39 | Fırtına ve kasırga | T22 | %17,7 | 56 tema |
+| 40 | Sinemada olmak | T41 | %16,9 | 56 tema |
+| 41 | Yarı insan yarı hayvan | T17 | %16,8 | 56 tema |
+| 42 | Aynada kendini görmek | T19 | %15,9 | 56 tema |
+| 43 | Vahşi hayvanlar | T40 | %15,9 | 56 tema |
+| 44 | Uçak düşmesi | T54 | %12,8 | 56 tema |
+| 45 | Sel ve dev dalgalar | T21 | %12,4 | 56 tema |
+| 46 | Melek görmek | T51 | %12,4 | 56 tema |
+| 47 | Başka bir gezegende olmak | T48 | %12,3 | 56 tema |
+| 48 | Karşı cins olmak | T25 | %11,9 | 56 tema |
+| 49 | Tanrı'yı görmek | T52 | %11,2 | 56 tema |
+| 50 | Deprem | T23 | %10,8 | 56 tema |
+| 51 | Uzaylılar | T47 | %9,5 | 56 tema |
+| 52 | Hayvan olmak | T49 | %8,0 | 56 tema |
+| 53 | UFO görmek | T46 | %7,7 | 56 tema |
+| 54 | Kürtaj | T55 | %5,1 | 56 tema |
+| 55 | Bir nesne olmak | T26 | %3,5 | 56 tema |
+| 56 | Kötü bir güç | T56 | yok (sonradan eklenen madde) | 56 tema |
 
-Sıradakiler: böcekler ve örümcekler (%33,8), çıplak kalmak (%32,6), uygunsuz giyinmek (%32,5), evde yeni bir oda keşfetmek (%32,3), aracın kontrolünü kaybetmek (%32,0).
+## İlk taslak katalog
 
-## Tema kataloğu (taslak, onay bekliyor)
+Temaları seçmeden önce hazırladığım geniş liste. Uygulamada sadece TDQ maddeleri var. Bu listedeki R, O, H ve A kaynaklı temalar (kaybolmak, düğün, zaman yolculuğu gibi) uygulamada yok.
 
 Kaynak sütunu: T = TDQ madde numarası (Nielsen 2012 ekindeki sıra), R = Reddit çalışmasındaki tema, O = olumlu rüya çalışması, H = Hall/Van de Castle kategorisi, A = anlatı teması (araştırma listelerinde birebir madde değil).
 
@@ -122,8 +167,77 @@ Kaynak sütunu: T = TDQ madde numarası (Nielsen 2012 ekindeki sıra), R = Reddi
 | 65 | Gündelik hayat ve mekân | Evde yeni bir oda keşfetmek | T53 |
 | 66 | Gündelik hayat ve mekân | Sinemada olmak | T41 |
 
-### Bilerek dışarıda bıraktıklarım
+### İlk sürümde dışarıda bıraktıklarım
 
-- Cinsel deneyimler (T32): ekip ve sunum ortamına uygun değil. Schredl bu kategoriyi belirsiz bulup çıkarılmasını önermiş.
-- Kürtaj (T55) ve birini öldürmek (T42): ağır, öneriyle eşleştirmesi riskli.
-- "Deliler" (T43): maddenin kendi ifadesi damgalayıcı.
+İlk sürümde aşağıdaki dört maddeyi bilerek almamıştım. 56 temaya geçerken anketin hepsini koymaya karar verdim, şimdi hepsi uygulamada:
+
+- Cinsel deneyimler (T32): sunum ortamına uygun olmayabilir diye çıkarmıştım. Schredl bu kategoriyi belirsiz bulup çıkarılmasını önermiş.
+- Kürtaj (T55) ve birini öldürmek (T42): ağır konular, öneriyle eşleştirmesi riskli diye çıkarmıştım.
+- "Deliler" (T43): maddenin kendi ifadesi damgalayıcı. Uygulamada adı "Aklını yitirmiş insanlar".## Uygulamadaki 56 tema
+
+İlk sürümde 15 tema vardı. Teslim süresi uzayınca Tipik Rüyalar Anketi'nin (TDQ) bütün maddelerini ekledim, yani 56 tema. Sıra, Nielsen ve ark. (2003) Tablo 1'de bu temayı hayatında en az bir kez gördüğünü söyleyen öğrencilerin oranına göre. Eşit yüzdede madde numarası küçük olan önce.
+
+T56 ("bir tür kötü güçle ya da şeytanla karşılaşmak") ankete 2003 çalışmasından sonra eklendi. Yüzdesini bulamadım, o yüzden uygulamada yüzde yerine "sonradan eklenen madde" yazıyor ve listenin sonunda duruyor.
+
+TDQ'da ayrı olan bazı maddeler birbirine yakın: düşmek (T12) ile düşmenin eşiğinde olmak (T37), kilitli kalmak (T8) ile bağlı kalmak (T15), UFO (T46) ile uzaylılar (T47). Her biri ayrı tema oldu, çünkü anket de onları ayrı soruyor.
+
+| Sıra | Tema | TDQ maddesi | Hiç gördüm diyenler | Eklendiği sürüm |
+|---|---|---|---|---|
+| 1 | Kovalanmak | T1 | %81,5 | ilk |
+| 2 | Cinsel deneyimler | T32 | %76,5 | 56 tema |
+| 3 | Düşmek | T12 | %73,8 | ilk |
+| 4 | Okul ve öğretmenler | T31 | %67,1 | ilk |
+| 5 | Geç kalmak | T6 | %59,5 | ilk |
+| 6 | Düşmek üzere olmak | T37 | %57,7 | 56 tema |
+| 7 | Yaşayan birini ölü görmek | T36 | %54,1 | ilk |
+| 8 | Tekrar tekrar denemek | T3 | %53,5 | ilk |
+| 9 | Uçmak | T11 | %48,3 | ilk |
+| 10 | Odada bir varlık hissetmek | T29 | %48,3 | ilk |
+| 11 | Sınavda başarısız olmak | T38 | %45,0 | ilk |
+| 12 | Saldırıya uğramak | T2 | %42,4 | ilk |
+| 13 | Korkudan donup kalmak | T4 | %40,7 | ilk |
+| 14 | Ölmüş birini canlı görmek | T35 | %38,4 | ilk |
+| 15 | Yeniden çocuk olmak | T50 | %36,7 | ilk |
+| 16 | Öldürülmek | T27 | %34,5 | ilk |
+| 17 | Yüzmek | T7 | %34,3 | ilk |
+| 18 | Böcekler ve örümcekler | T24 | %33,8 | 56 tema |
+| 19 | Çıplak kalmak | T14 | %32,6 | 56 tema |
+| 20 | Uygunsuz giyinmek | T13 | %32,5 | 56 tema |
+| 21 | Yeni bir oda keşfetmek | T53 | %32,3 | 56 tema |
+| 22 | Aracın kontrolünü kaybetmek | T33 | %32,0 | 56 tema |
+| 23 | Lezzetli yemek | T5 | %30,7 | 56 tema |
+| 24 | Yangın | T34 | %27,3 | 56 tema |
+| 25 | Uyku felci | T44 | %27,2 | 56 tema |
+| 26 | Para bulmak | T10 | %25,7 | 56 tema |
+| 27 | Büyülü güçler | T20 | %24,9 | 56 tema |
+| 28 | Üstün zekâ | T16 | %24,4 | 56 tema |
+| 29 | Birini öldürmek | T42 | %24,3 | 56 tema |
+| 30 | Nefes alamamak | T39 | %24,2 | 56 tema |
+| 31 | Kilitli kalmak | T8 | %24,0 | 56 tema |
+| 32 | Kendini ölü görmek | T28 | %23,8 | 56 tema |
+| 33 | Çok yakında bir yüz | T45 | %23,5 | 56 tema |
+| 34 | Yılanlar | T9 | %22,1 | 56 tema |
+| 35 | Bağlı kalmak | T15 | %21,4 | 56 tema |
+| 36 | Aklını yitirmiş insanlar | T43 | %20,0 | 56 tema |
+| 37 | Tuvalet bulamamak | T30 | %19,2 | 56 tema |
+| 38 | Dişlerin dökülmesi | T18 | %18,8 | 56 tema |
+| 39 | Fırtına ve kasırga | T22 | %17,7 | 56 tema |
+| 40 | Sinemada olmak | T41 | %16,9 | 56 tema |
+| 41 | Yarı insan yarı hayvan | T17 | %16,8 | 56 tema |
+| 42 | Aynada kendini görmek | T19 | %15,9 | 56 tema |
+| 43 | Vahşi hayvanlar | T40 | %15,9 | 56 tema |
+| 44 | Uçak düşmesi | T54 | %12,8 | 56 tema |
+| 45 | Sel ve dev dalgalar | T21 | %12,4 | 56 tema |
+| 46 | Melek görmek | T51 | %12,4 | 56 tema |
+| 47 | Başka bir gezegende olmak | T48 | %12,3 | 56 tema |
+| 48 | Karşı cins olmak | T25 | %11,9 | 56 tema |
+| 49 | Tanrı'yı görmek | T52 | %11,2 | 56 tema |
+| 50 | Deprem | T23 | %10,8 | 56 tema |
+| 51 | Uzaylılar | T47 | %9,5 | 56 tema |
+| 52 | Hayvan olmak | T49 | %8,0 | 56 tema |
+| 53 | UFO görmek | T46 | %7,7 | 56 tema |
+| 54 | Kürtaj | T55 | %5,1 | 56 tema |
+| 55 | Bir nesne olmak | T26 | %3,5 | 56 tema |
+| 56 | Kötü bir güç | T56 | yok (sonradan eklenen madde) | 56 tema |
+
+
