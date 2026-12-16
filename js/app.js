@@ -541,6 +541,7 @@
   const evren = evrenKur(document.getElementById("evren-kutusu"), {
     kayitlariAl: () => DEPO.dumpOku(),
     temaRuyalari: (id) => filtreyleDumpaGit({ tema: id }),
+    duyguRuyalari: (id) => filtreyleDumpaGit({ duygu: id }),
     temaOnerileri: (id) => { sekmeyeGit("yaz"); temaSec(id); },
     ruyaAc: ruyayiDumptanAc,
   });

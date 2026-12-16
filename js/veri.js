@@ -251,9 +251,20 @@ function evrenBoyutu(temaSayisi) {
   return Math.max(360, Math.round((360 * Math.sqrt(temaSayisi / 15)) / 10) * 10);
 }
 
-function evrenDuzeni(kayitlar, genislik = 400, yukseklik = 400) {
+// Duygu gezegeninin yarıçapı: tema yıldızından küçük, rüya sayısıyla yavaş büyür.
+function duyguYaricapi(sayi) {
+  return 5 + 1.6 * Math.sqrt(sayi);
+}
+
+// Haritanın yerleşimi. Temalar yıldız, seçilen duygular gezegen olur; ikisi aynı kuvvet
+// düzeninde yerleşir. Aynı rüyadaki temalar birbirini, bir temayla bir duygu da o duyguyla
+// birlikte seçildikleri rüya sayısınca birbirini çeker. Her şey birbirini iter.
+// olcek: harita geniş ekran için büyütüldüyse kaç kat; itme ve çizgi boyları da o kadar büyür.
+function evrenDuzeni(kayitlar, genislik = 400, yukseklik = 400, olcek = 1) {
   const sayi = new Map();
   const kenar = new Map();
+  const duyguSayisi = new Map();
+  const duyguKenar = new Map();
   for (const k of kayitlar) {
     const temalar = [...new Set(kayitTemalari(k))].filter((id) => TEMALAR.some((t) => t.id === id));
     for (const id of temalar) sayi.set(id, (sayi.get(id) || 0) + 1);
@@ -262,6 +273,10 @@ function evrenDuzeni(kayitlar, genislik = 400, yukseklik = 400) {
         const [a, b] = [temalar[i], temalar[j]].sort();
         kenar.set(`${a}|${b}`, (kenar.get(`${a}|${b}`) || 0) + 1);
       }
+    }
+    if (temalar.length && DUYGULAR.some((d) => d.id === k.duygu)) {
+      duyguSayisi.set(k.duygu, (duyguSayisi.get(k.duygu) || 0) + 1);
+      for (const id of temalar) duyguKenar.set(`${id}|${k.duygu}`, (duyguKenar.get(`${id}|${k.duygu}`) || 0) + 1);
     }
   }
 
@@ -279,48 +294,68 @@ function evrenDuzeni(kayitlar, genislik = 400, yukseklik = 400) {
       r: yildizYaricapi(sayi.get(t.id)),
     };
   });
+  // Duygular dış çemberden başlar, temalarına doğru çekilir.
+  const duygular = DUYGULAR.map((d, sira) => ({ id: d.id, sira })).filter((d) => duyguSayisi.has(d.id)).map((d) => {
+    const aci = (d.sira / DUYGULAR.length) * Math.PI * 2 + Math.PI / 5;
+    return {
+      id: d.id,
+      x: ortaX + Math.cos(aci) * genislik * 0.4,
+      y: ortaY + Math.sin(aci) * yukseklik * 0.4,
+      sayi: duyguSayisi.get(d.id),
+      r: duyguYaricapi(duyguSayisi.get(d.id)),
+    };
+  });
   const kenarlar = [...kenar].map(([anahtar, w]) => {
     const [a, b] = anahtar.split("|");
     return { a, b, w };
+  });
+  const duyguKenarlari = [...duyguKenar].map(([anahtar, w]) => {
+    const [tema, duygu] = anahtar.split("|");
+    return { tema, duygu, w };
   });
 
   if (temalar.length === 1) {
     temalar[0].x = ortaX;
     temalar[0].y = ortaY;
   }
+  const dugumler = [...temalar, ...duygular];
   const bul = new Map(temalar.map((t) => [t.id, t]));
+  const duyguBul = new Map(duygular.map((d) => [d.id, d]));
+  const yaylar = [
+    ...kenarlar.map(({ a, b, w }) => ({ a: bul.get(a), b: bul.get(b), w, boy: 60, guc: 0.02 })),
+    ...duyguKenarlari.map(({ tema, duygu, w }) => ({ a: bul.get(tema), b: duyguBul.get(duygu), w, boy: 70, guc: 0.012 })),
+  ];
+  const sira = new Map(dugumler.map((d, i) => [d, i]));
 
-  for (let adim = 0; adim < 300 && temalar.length > 1; adim++) {
+  for (let adim = 0; adim < 300 && dugumler.length > 1; adim++) {
     const soguma = 1 - adim / 300;
-    const itki = temalar.map(() => ({ x: 0, y: 0 }));
-    for (let i = 0; i < temalar.length; i++) {
-      for (let j = i + 1; j < temalar.length; j++) {
-        const a = temalar[i];
-        const b = temalar[j];
+    const itki = dugumler.map(() => ({ x: 0, y: 0 }));
+    for (let i = 0; i < dugumler.length; i++) {
+      for (let j = i + 1; j < dugumler.length; j++) {
+        const a = dugumler[i];
+        const b = dugumler[j];
         let dx = b.x - a.x;
         let dy = b.y - a.y;
         let d = Math.hypot(dx, dy);
         if (d < 0.01) { dx = 0.01 * (j - i); dy = 0.01; d = Math.hypot(dx, dy); }
         const asgari = a.r + b.r + 46; // iki yıldız ve adları birbirine değmesin
-        let f = 4200 / (d * d);
+        let f = (4200 * olcek * olcek) / (d * d);
         if (d < asgari) f += (asgari - d) * 0.5;
         itki[i].x -= (dx / d) * f; itki[i].y -= (dy / d) * f;
         itki[j].x += (dx / d) * f; itki[j].y += (dy / d) * f;
       }
     }
-    for (const { a, b, w } of kenarlar) {
-      const ta = bul.get(a);
-      const tb = bul.get(b);
-      const dx = tb.x - ta.x;
-      const dy = tb.y - ta.y;
+    for (const { a, b, w, boy, guc } of yaylar) {
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
       const d = Math.max(Math.hypot(dx, dy), 0.01);
-      const f = (d - (ta.r + tb.r + 60)) * 0.02 * Math.min(w, 4);
-      const ia = temalar.indexOf(ta);
-      const ib = temalar.indexOf(tb);
+      const f = (d - (a.r + b.r + boy * olcek)) * guc * Math.min(w, 4);
+      const ia = sira.get(a);
+      const ib = sira.get(b);
       itki[ia].x += (dx / d) * f; itki[ia].y += (dy / d) * f;
       itki[ib].x -= (dx / d) * f; itki[ib].y -= (dy / d) * f;
     }
-    temalar.forEach((t, i) => {
+    dugumler.forEach((t, i) => {
       itki[i].x += (ortaX - t.x) * 0.006;
       itki[i].y += (ortaY - t.y) * 0.006;
       const adimBoyu = Math.min(Math.hypot(itki[i].x, itki[i].y), 12) * soguma;
@@ -359,7 +394,7 @@ function evrenDuzeni(kayitlar, genislik = 400, yukseklik = 400) {
     }
   }
 
-  return { temalar, kenarlar, ruyalar };
+  return { temalar, kenarlar, ruyalar, duygular, duyguKenarlari };
 }
 
 // Sonuç ekranındaki küçük yıldız haritası: bu rüyada bulunan 1-3 tema.

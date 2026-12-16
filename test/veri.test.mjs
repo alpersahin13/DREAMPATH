@@ -167,6 +167,20 @@ kontrol(V.duyguAdi("kaygi") === "Kaygı" && V.duyguAdi("yok") === "" && V.duyguA
     kontrol(dd.temalar.length === n && m > 30, `${n} temada da yıldızlar birbirine değmiyor`, m);
   }
   kontrol(V.evrenDuzeni([], 360, 360).temalar.length === 0, "boş liste boş harita");
+  const dk = (id, temalar, duygu) => ({ ...k(id, temalar, 1), duygu });
+  const dd = V.evrenDuzeni([dk("a", ["dusmek", "ucmak"], "kaygi"), dk("b", ["dusmek"], "kaygi"), dk("c", ["yuzmek"], "mutluluk"), dk("d", ["okul"], "uydurma"), dk("e", [], "ofke")], 360, 360);
+  kontrol(dd.duygular.map((d) => d.id).join(",") === "kaygi,mutluluk", "sadece teması olan rüyalarda seçilen gerçek duygular gezegen oluyor", dd.duygular.map((d) => d.id));
+  kontrol(dd.duygular.find((d) => d.id === "kaygi").sayi === 2, "duygu gezegeni kaç rüyada seçildiğini biliyor");
+  const dusmekKaygi = dd.duyguKenarlari.find((e) => e.tema === "dusmek" && e.duygu === "kaygi");
+  kontrol(dusmekKaygi && dusmekKaygi.w === 2 && dd.duyguKenarlari.length === 3, "tema ile duygu arasındaki bağ sayılıyor");
+  const hepsiIcinde = [...dd.temalar, ...dd.duygular].every((n) => n.x - n.r >= 0 && n.x + n.r <= 360 && n.y - n.r >= 0 && n.y + n.r <= 360);
+  kontrol(hepsiIcinde, "gezegenler de çerçevenin içinde");
+  let gm = Infinity;
+  const hepsiD = [...dd.temalar, ...dd.duygular];
+  for (const a of hepsiD) for (const b of hepsiD) if (a !== b) gm = Math.min(gm, Math.hypot(a.x - b.x, a.y - b.y) - a.r - b.r);
+  kontrol(gm > 30, "gezegenler yıldızlara değmiyor", gm);
+  const genis = V.evrenDuzeni(liste, 520, 520, 1.45);
+  kontrol(genis.temalar.every((t) => t.x - t.r >= 0 && t.x + t.r <= 520), "geniş ekran ölçeğinde de çerçevenin içinde");
   kontrol(V.ozetle("a  b\n c") === "a b c" && V.ozetle("x".repeat(200), 10) === "x".repeat(10) + "…", "özet");
 }
 

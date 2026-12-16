@@ -542,9 +542,9 @@ button.ay-satiri:hover { background: rgba(21, 35, 60, 0.8); }
 .evren-svg {
   display: block;
   width: 100%;
-  max-width: 34rem;
   height: auto;
   margin: 0 auto;
+  touch-action: manipulation;
   background: var(--gokyuzu);
   border: 1px solid var(--altin);
   box-shadow: 0 0 0 3px var(--zemin), 0 0 0 4px var(--cizgi);
@@ -564,8 +564,25 @@ button.ay-satiri:hover { background: rgba(21, 35, 60, 0.8); }
 .evren-cizgiler path { fill: none; stroke: var(--altin); stroke-linecap: round; }
 .evren-cizgiler .cizgi { opacity: 0.45; }
 .evren-cizgiler .isik { opacity: 0.07; }
-.evren-cizgiler .vurgulu .cizgi { opacity: 0.95; }
-.evren-cizgiler .vurgulu .isik { opacity: 0.2; }
+.evren-cizgiler .agirlik { fill: var(--yazi); stroke: none; font: 700 11px var(--sans); opacity: 0; paint-order: stroke; }
+.evren-duygu-baglari path { fill: none; stroke: #9887ef; stroke-dasharray: 3 4; stroke-linecap: round; opacity: 0.4; }
+.evren-duygu .dokunma, .evren-ruya .dokunma { fill: transparent; }
+.evren-duygu .govde { fill: url(#evren-duygu-govde); }
+.evren-duygu .isilti { fill: url(#evren-duygu-isilti); pointer-events: none; }
+.evren-duygu .halka { fill: none; stroke: #b9acf5; stroke-width: 1.2; opacity: 0.8; pointer-events: none; }
+.evren-duygu text { fill: var(--soluk); font: italic 600 12px var(--sans); paint-order: stroke; stroke: var(--gokyuzu); stroke-width: 3.5px; stroke-linejoin: round; }
+.evren-duygu:focus-visible .govde, .evren-duygu[aria-pressed="true"] .govde { stroke: #ffffff; stroke-width: 2; }
+.evren-svg.duygusuz .evren-duygular, .evren-svg.duygusuz .evren-duygu-baglari { display: none; }
+.evren-svg.ruyasiz .evren-ruyalar { display: none; }
+
+/* Odak: bir öğenin üzerine gelince ya da seçince o ve komşuları kalır, gerisi solar. */
+.evren-katman [data-anahtar], .evren-katman [data-uclar] { transition: opacity 0.25s; }
+.evren-katman.odakli [data-anahtar]:not(.odak):not(.komsu) { opacity: 0.18; }
+.evren-katman.odakli [data-uclar]:not(.komsu) { opacity: 0.06; }
+.evren-katman.odakli .evren-cizgiler .komsu .cizgi { opacity: 0.95; }
+.evren-katman.odakli .evren-cizgiler .komsu .isik { opacity: 0.22; }
+.evren-katman.odakli .evren-cizgiler .komsu .agirlik { opacity: 1; }
+.evren-katman.odakli .evren-duygu-baglari .komsu { opacity: 0.9; }
 .evren-ruya .dokunma { fill: transparent; }
 .evren-ruya .nokta { fill: var(--yazi); }
 .evren-ruya .nokta-isik { fill: var(--yazi); opacity: 0.12; }
@@ -587,13 +604,16 @@ button.ay-satiri:hover { background: rgba(21, 35, 60, 0.8); }
   .evren-yildiz .kollar { transform-box: fill-box; transform-origin: center; animation: evren-kollar 7s ease-in-out infinite; }
   .evren-yildiz.yeni { transform-box: fill-box; transform-origin: center; animation: evren-dogus 0.9s cubic-bezier(0.2, 0.9, 0.25, 1.25) both; }
   .evren-cizgiler .yeni path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: evren-ciz 1.1s ease-out forwards; animation-delay: inherit; }
-  .evren-ruya.yeni { animation: evren-belir 0.7s ease-out both; }
+  .evren-ruya.yeni, .evren-duygu-baglari .yeni { animation: evren-belir 0.7s ease-out both; }
+  .evren-duygu.yeni { transform-box: fill-box; transform-origin: center; animation: evren-dogus 0.9s cubic-bezier(0.2, 0.9, 0.25, 1.25) both; }
+  .evren-duygu .halka { transform-box: fill-box; transform-origin: center; animation: evren-yorunge 9s ease-in-out infinite; }
 }
 @keyframes evren-pirilti { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
 @keyframes evren-nabiz { 0%, 100% { transform: scale(1); opacity: 0.35; } 50% { transform: scale(1.12); opacity: 0.6; } }
 @keyframes evren-kollar { 0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.35; } 50% { transform: scale(1.1) rotate(8deg); opacity: 0.7; } }
 @keyframes evren-dogus { 0% { transform: scale(0); opacity: 0; } 60% { opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
 @keyframes evren-ciz { to { stroke-dashoffset: 0; } }
+@keyframes evren-yorunge { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(10deg); } }
 @keyframes evren-belir { from { opacity: 0; } to { opacity: 1; } }
 @keyframes evren-kayan {
   0% { opacity: 0; transform: translate(0, 0); }
@@ -601,18 +621,56 @@ button.ay-satiri:hover { background: rgba(21, 35, 60, 0.8); }
   7% { opacity: 0; transform: translate(45%, 25%); }
   100% { opacity: 0; transform: translate(45%, 25%); }
 }
-.evren-zaman { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; max-width: 34rem; margin: 1rem auto 0; }
+/* Araç çubuğu, özet, yakınlaştırma ve gösterge */
+.evren-arac { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin-bottom: 0.9rem; }
+.evren-secim { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0; padding: 0; border: 0; }
+.evren-secim legend { float: left; margin-right: 0.35rem; font-size: 0.85rem; color: var(--soluk); }
+.evren-secim label { position: relative; cursor: pointer; }
+.evren-secim input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.evren-secim span {
+  display: inline-flex; align-items: center; min-height: 2.25rem; padding: 0.2rem 0.8rem;
+  border: 1px solid var(--cizgi-acik); border-radius: 999px; font-size: 0.875rem; color: var(--yazi);
+}
+.evren-secim input:checked + span { border-color: var(--altin); background: rgba(217, 185, 106, 0.16); color: var(--altin-acik); }
+.evren-secim input[type="checkbox"]:not(:checked) + span { color: var(--soluk); text-decoration: line-through; }
+.evren-secim input:focus-visible + span { outline: 2px solid var(--altin-acik); outline-offset: 2px; }
+.evren-istatistik { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem; }
+.evren-istatistik[hidden] { display: none; }
+.evren-istatistik div { padding: 0.35rem 0.75rem; border: 1px solid var(--cizgi); background: rgba(21, 35, 60, 0.55); }
+.evren-istatistik dt { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soluk); }
+.evren-istatistik dd { margin: 0; font: 600 1rem var(--sans); color: var(--yazi); }
+.evren-sahne { position: relative; }
+.evren-sahne[hidden] { display: none; }
+.evren-sahne.yakin .evren-svg { touch-action: none; cursor: grab; }
+.evren-yakinlik { display: flex; justify-content: flex-end; gap: 0.35rem; margin-top: 0.6rem; }
+.evren-yakinlik button { margin: 0; min-width: 2.75rem; }
+.evren-yakinlik button:disabled { opacity: 0.4; cursor: default; }
+.evren-lejant { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.4rem 1rem; margin: 1.1rem 0 0; padding: 0; list-style: none; font-size: 0.85rem; color: var(--soluk); }
+.evren-lejant[hidden] { display: none; }
+.evren-lejant li { display: flex; align-items: center; gap: 0.5rem; }
+.lejant-ornek { flex: none; }
+.lj-yildiz { fill: #f0d79a; }
+.lj-gezegen { fill: #b9acf5; }
+.lj-halka { fill: none; stroke: #b9acf5; stroke-width: 1.1; }
+.lj-ruya { fill: var(--yazi); }
+.lj-bag { fill: none; stroke: var(--altin); stroke-width: 2; opacity: 0.8; }
+.lj-duygu-bag { fill: none; stroke: #9887ef; stroke-width: 1.4; stroke-dasharray: 3 3; }
+.evren-ayrinti { position: relative; }
+.evren-ayrinti-tur { margin: 0 !important; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soluk); }
+.evren-kapat { position: absolute; top: 0.4rem; right: 0.4rem; margin: 0; min-height: 2.5rem; min-width: 2.5rem; padding: 0; background: transparent; color: var(--yazi); font-size: 1.4rem; line-height: 1; }
+.evren-kapat:hover { background: rgba(217, 185, 106, 0.12); }
+.evren-zaman { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; margin: 1rem auto 0; }
 .evren-zaman[hidden] { display: none; }
 .evren-zaman button { margin: 0; min-width: 4.5rem; }
 .evren-zaman input[type="range"] { flex: 1; min-width: 8rem; accent-color: var(--altin); }
 .evren-zaman-yazi { width: 100%; font-size: 0.85rem; color: var(--soluk); }
-.evren-ayrinti { max-width: 34rem; margin: 1rem auto 0; padding: 1rem 1.1rem; background: rgba(21, 35, 60, 0.7); border: 1px solid var(--altin); }
+.evren-ayrinti { margin: 1rem auto 0; padding: 1rem 1.1rem; background: rgba(21, 35, 60, 0.7); border: 1px solid var(--altin); }
 .evren-ayrinti[hidden] { display: none; }
 .evren-ayrinti h3 { margin: 0 0 0.3rem; font-size: 1.6rem; font-style: italic; color: var(--altin); }
 .evren-ayrinti p { margin: 0; }
 .evren-dugmeler { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
 .evren-dugmeler button { margin: 0; }
-.evren-yazili { max-width: 34rem; margin: 1rem auto 0; font-size: 0.925rem; }
+.evren-yazili { margin: 1rem auto 0; font-size: 0.925rem; }
 .evren-yazili summary { cursor: pointer; font-weight: 600; }
 
 button.ikincil {
