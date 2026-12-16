@@ -251,26 +251,60 @@
     return satir;
   }
 
-  // Levha numaraları Roma rakamıyla: 1 → I, 56 → LVI.
-  function roma(sayi) {
-    const basamaklar = [[50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]];
-    let yazi = "";
-    for (const [deger, harf] of basamaklar) {
-      while (sayi >= deger) { yazi += harf; sayi -= deger; }
+  // Sekme listesi: bir seferde bir panel açık. Ok tuşları, Home ve End sekmeler
+  // arasında dolaşır (WAI-ARIA sekme kalıbı). sec(i) dışarıdan da çağrılabilir.
+  function sekmeleriBagla(dugmeler, paneller) {
+    function sec(i, odakla = false) {
+      dugmeler.forEach((d, j) => {
+        d.setAttribute("aria-selected", String(i === j));
+        d.tabIndex = i === j ? 0 : -1;
+        paneller[j].hidden = i !== j;
+      });
+      if (odakla) dugmeler[i].focus();
     }
-    return yazi;
+    dugmeler.forEach((d, i) => {
+      d.addEventListener("click", () => sec(i));
+      d.addEventListener("keydown", (olay) => {
+        const n = dugmeler.length;
+        const hedef = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: n - 1 }[olay.key];
+        if (hedef === undefined) return;
+        olay.preventDefault();
+        sec((hedef + n) % n, true);
+      });
+    });
+    sec(0);
+    return sec;
   }
 
-  // Bir tema kartı, atlastaki bir levha gibi. sira: [kaçıncı, kaç tane].
+  function sekmeDugmesi(kimlik, panelKimligi) {
+    const d = document.createElement("button");
+    d.type = "button";
+    d.id = kimlik;
+    d.setAttribute("role", "tab");
+    d.setAttribute("aria-controls", panelKimligi);
+    return d;
+  }
+
+  // Tür kutucuklarındaki simgeler (24x24, çizgi).
+  const TUR_SIMGELERI = {
+    kitap: [["path", { d: "M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1V5Z" }], ["path", { d: "M12 6v14" }]],
+    film: [["rect", { x: 3, y: 6, width: 18, height: 13, rx: 2 }], ["path", { d: "M3 10h18M8 6l2 4M14 6l2 4" }]],
+    sarki: [["path", { d: "M9 18V5l11-2v13" }], ["circle", { cx: 6.5, cy: 18, r: 2.5 }], ["circle", { cx: 17.5, cy: 16, r: 2.5 }]],
+    oyun: [["rect", { x: 2, y: 7, width: 20, height: 11, rx: 5 }], ["path", { d: "M7 11v3M5.5 12.5h3M16 12h.01M18 14h.01" }]],
+  };
+  const TUR_ADLARI = { kitap: "Kitap", film: "Film", sarki: "Şarkı", oyun: "Oyun" };
+
+  // Bir tema kartı: ad, anketteki yüzdesi, açıklama, sonra tür kutucukları.
+  // Kutucuğa dokununca o türün önerileri altta listelenir.
   // eslesenler boşsa (tema elle seçildiyse) kelime satırı gizlenir.
-  function temaKarti(tema, eslesenler, sira) {
+  function temaKarti(tema, eslesenler) {
     const kart = temaKalibi.content.firstElementChild.cloneNode(true);
-    kart.querySelector(".tema-levha").textContent = `Levha ${roma(sira[0])} / ${roma(sira[1])}`;
+    kart.id = "tema-" + tema.id;
     // T56 2003 anketinde yoktu, sonradan eklendi. O yüzden yüzdesi yok.
     const k = tema.kaynak;
     kart.querySelector(".tema-kaynak").textContent = !k ? ""
-      : k.yuzde == null ? `TDQ ${k.tdq} · sonradan eklenen madde, yüzdesi yok`
-      : `TDQ ${k.tdq} · en az bir kez görenler %${k.yuzde.toLocaleString("tr-TR")}`;
+      : k.yuzde == null ? `Ankete sonradan eklenen madde, yüzdesi yok (TDQ ${k.tdq})`
+      : `Ankette bu rüyayı en az bir kez görenler: %${k.yuzde.toLocaleString("tr-TR")} (TDQ ${k.tdq})`;
     kart.querySelector(".tema-ad").textContent = tema.ad;
     kart.querySelector(".tema-aciklama").textContent = tema.aciklama;
 
@@ -279,17 +313,56 @@
       kelimeler.length ? "Eşleşen kelimeler: " + kelimeler.join(", ") : "";
 
     const oneriler = ONERILER[tema.id] || {};
+    const secici = document.createElement("div");
+    secici.className = "tur-secici";
+    secici.setAttribute("role", "tablist");
+    secici.setAttribute("aria-label", tema.ad + " için öneri türü");
+    const dugmeler = [];
+    const gruplar = [];
     for (const tur of TUR_SIRASI) {
       const grup = kart.querySelector(`.eser-grubu[data-tur="${tur}"]`);
       const liste = oneriler[tur] || [];
       if (liste.length === 0) { grup.remove(); continue; }
       grup.querySelector("ul").append(...liste.map((eser) => eserSatiri(eser, tur)));
+      grup.id = `oneri-${tema.id}-${tur}`;
+      grup.setAttribute("role", "tabpanel");
+      const dugme = sekmeDugmesi(`oneri-${tema.id}-${tur}-dugme`, grup.id);
+      grup.setAttribute("aria-labelledby", dugme.id);
+      const simge = svgOge("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" });
+      for (const [ad, nitelikler] of TUR_SIMGELERI[tur]) simge.append(svgOge(ad, nitelikler));
+      dugme.append(simge, document.createTextNode(`${TUR_ADLARI[tur]} · ${liste.length}`));
+      secici.append(dugme);
+      dugmeler.push(dugme);
+      gruplar.push(grup);
+    }
+    if (dugmeler.length) {
+      kart.querySelector(".eserler").before(secici);
+      sekmeleriBagla(dugmeler, gruplar);
     }
     return kart;
   }
 
+  // Birden çok tema bulunduysa üstte tema sekmeleri; her seferinde bir tema kartı görünür.
+  function temaSekmeleri(kartlar, temalar) {
+    const liste = document.createElement("div");
+    liste.className = "tema-sekmeleri";
+    liste.setAttribute("role", "tablist");
+    liste.setAttribute("aria-label", "Rüyandaki temalar");
+    const dugmeler = kartlar.map((kart, i) => {
+      kart.setAttribute("role", "tabpanel");
+      const dugme = sekmeDugmesi(kart.id + "-dugme", kart.id);
+      kart.setAttribute("aria-labelledby", dugme.id);
+      dugme.textContent = temalar[i].ad;
+      return dugme;
+    });
+    liste.append(...dugmeler);
+    sekmeleriBagla(dugmeler, kartlar);
+    return liste;
+  }
+
   function temizle() {
     durum.textContent = "";
+    durum.classList.remove("baslik");
     vurgulu.replaceChildren();
     vurguluBlok.hidden = true;
     temaListesi.replaceChildren();
@@ -325,6 +398,7 @@
     durum.textContent = sonuclar.length === 1
       ? "Rüyanda bir tema buldum."
       : `Rüyanda ${sonuclar.length} tema buldum.`;
+    durum.classList.add("baslik");
 
     const araliklar = sonuclar
       .flatMap((s) => s.eslesenler)
@@ -335,7 +409,9 @@
     takimyildiz.append(takimyildizCiz(sonuclar.map((s) => s.tema)));
     takimyildiz.hidden = false;
 
-    temaListesi.append(...sonuclar.map((s, i) => temaKarti(s.tema, s.eslesenler, [i + 1, sonuclar.length])));
+    const kartlar = sonuclar.map((s) => temaKarti(s.tema, s.eslesenler));
+    if (kartlar.length > 1) temaListesi.append(temaSekmeleri(kartlar, sonuclar.map((s) => s.tema)));
+    temaListesi.append(...kartlar);
     sonucuGoster();
   }
 
@@ -344,7 +420,7 @@
     if (!tema) return;
     temizle();
     durum.textContent = "Seçtiğin tema:";
-    temaListesi.append(temaKarti(tema, [], [TEMALAR.indexOf(tema) + 1, TEMALAR.length]));
+    temaListesi.append(temaKarti(tema, []));
     sonucuGoster();
   }
 
