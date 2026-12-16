@@ -25,7 +25,7 @@ Uygulamanın altında beş sekme var:
 
 ## Görünüm
 
-Sayfa eski bir yıldız atlası gibi tasarlandı: gece mavisi zemin, altın çizgiler. Sonuçta bulunan temalar küçük bir yıldız haritasında birbirine bağlanıyor, her tema da atlastaki bir levha gibi ayrı bir kartta duruyor. Yazı tipleri Cormorant Garamond ve Source Sans 3. İkisi de `fonts/` klasöründe, yani Google'a istek gitmiyor ve internetsizken de aynı görünüyor.
+Tasarımın adı "Lila ay": gece moru zemin, lila düğmeler, yuvarlak köşeli kartlar. Yaz sekmesinin başında bir ay, tepeler ve ışığı yanan bir ev var; altında "Bu gece ne gördün?" diye soruyor. Sonuçta bulunan temalar küçük bir yıldız haritasında birbirine bağlanıyor. Birden çok tema varsa üstte her tema için bir sekme var, bir seferde bir tema görünüyor. Her temada Kitap, Film, Şarkı ve Oyun kutucukları var; hangisine dokunursan o türün önerileri altta listeleniyor. Üç tasarım taslağı arasından bunu seçtim. Yazı tipi Nunito, `fonts/` klasöründe; yani Google'a istek gitmiyor ve internetsizken de aynı görünüyor.
 
 ## Dreamscape nasıl çiziyor?
 
