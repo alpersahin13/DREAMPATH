@@ -255,6 +255,11 @@ button:hover { background: var(--altin-acik); }
 .ses-dugme svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 button.ikincil.ses-dugme[aria-pressed="true"], button.ikincil.ses-dugme[aria-pressed="true"]:hover { background: var(--altin); color: var(--dugme-yazi); border-color: var(--altin); }
 .ses-durum { margin: 0; }
+#ruya-sil { margin: 0; min-height: 2.75rem; }
+#ruya-sil[hidden] { display: none; }
+.sil-durum { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; margin: 0.75rem 0 0; }
+.sil-durum[hidden] { display: none; }
+.sil-durum button { margin: 0; }
 .ses-durum:empty { display: none; }
 
 /* Duygu seçimi: radyo düğmeleri, dokunması kolay olsun diye hap biçiminde. */

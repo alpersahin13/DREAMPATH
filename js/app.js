@@ -368,7 +368,59 @@
     dugme: document.getElementById("ses-dugme"),
     durum: document.getElementById("ses-durum"),
     gorunurler: [document.getElementById("ses-notu")],
-    degisti: (metin) => DEPO.taslakYaz(metin),
+    degisti: (metin) => { DEPO.taslakYaz(metin); silDugmesiniGuncelle(); },
+  });
+
+  // "Tamamını sil": rüya kutusunu, sonuçları temizler.
+  // Dream Dump'a kaydedilmiş rüyalara dokunmaz. Yanlışlıkla basılırsa birkaç saniye
+  // "Geri al" ile metin geri gelir.
+  const silDugme = document.getElementById("ruya-sil");
+  const silDurum = document.getElementById("sil-durum");
+  const silYazi = document.getElementById("sil-yazi");
+  let silinen = null;
+  let silZamani = null;
+
+  function silDugmesiniGuncelle() {
+    silDugme.hidden = !kutu.value;
+  }
+
+  function silDurumunuKapat() {
+    clearTimeout(silZamani);
+    silDurum.hidden = true;
+    silinen = null;
+  }
+
+  silDugme.addEventListener("click", () => {
+    sesliYazma.durdur();
+    const metin = kutu.value;
+    if (!metin) return;
+    silinen = { metin, duygu: seciliDuygu(), kayitId: acikKayitId };
+    kutu.value = "";
+    DEPO.taslakYaz("");
+    acikKayitId = null;
+    duyguyuSec(null);
+    temizle();
+    sonuc.hidden = true;
+    silDugmesiniGuncelle();
+    const dumpta = DEPO.dumpOku().some((k) => k.metin === metin.normalize("NFC"));
+    silYazi.textContent = dumpta
+      ? "Rüya yazısı silindi. Dream Dump'a kaydedilen hâli orada duruyor."
+      : "Rüya yazısı silindi.";
+    silDurum.hidden = false;
+    clearTimeout(silZamani);
+    silZamani = setTimeout(silDurumunuKapat, 10000);
+    kutu.focus();
+  });
+
+  document.getElementById("sil-geri").addEventListener("click", () => {
+    if (!silinen) return;
+    kutu.value = silinen.metin;
+    DEPO.taslakYaz(silinen.metin);
+    acikKayitId = silinen.kayitId;
+    duyguyuSec(silinen.duygu);
+    silDurumunuKapat();
+    silDugmesiniGuncelle();
+    kutu.focus();
   });
 
   form.addEventListener("submit", (olay) => {
@@ -513,7 +565,12 @@
 
   // Yazılan rüya sayfa yenilenince kaybolmasın.
   kutu.value = DEPO.taslakOku();
-  kutu.addEventListener("input", () => DEPO.taslakYaz(kutu.value));
+  silDugmesiniGuncelle();
+  kutu.addEventListener("input", () => {
+    DEPO.taslakYaz(kutu.value);
+    silDugmesiniGuncelle();
+    if (kutu.value) silDurumunuKapat();
+  });
   dumpCiz();
   sekmeyiGoster(hashtenSekme());
 

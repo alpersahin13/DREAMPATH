@@ -59,8 +59,13 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
             <span>Sesle yaz</span>
           </button>
+          <button type="button" id="ruya-sil" class="ikincil" hidden>Tamamını sil</button>
           <span id="ses-durum" class="kucuk ses-durum" role="status" aria-live="polite"></span>
         </div>
+        <p id="sil-durum" class="kucuk sil-durum" role="status" aria-live="polite" hidden>
+          <span id="sil-yazi"></span>
+          <button type="button" id="sil-geri" class="ikincil">Geri al</button>
+        </p>
         <p class="kucuk">Yazdığın rüya sadece bu tarayıcıda saklanır.</p>
         <p id="ses-notu" class="kucuk" hidden>Sesle yazarken konuşman, yazıya çevrilmesi için tarayıcının konuşma tanıma hizmetine gider (Chrome'da Google'a, Safari'de Apple'a). Çıkan metin yine sadece bu tarayıcıda saklanır.</p>
         <fieldset class="duygu-secimi">
