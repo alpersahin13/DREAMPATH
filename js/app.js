@@ -17,6 +17,10 @@
   const vurguluBlok = document.getElementById("vurgulu-blok");
   const vurgulu = document.getElementById("vurgulu");
   const temaListesi = document.getElementById("tema-listesi");
+
+  // Başlığın üstündeki tarih: atlas sayfasının künyesi gibi.
+  document.getElementById("bugun").textContent =
+    new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
   const tumTemalar = document.getElementById("tum-temalar");
   const temaDugmeleri = document.getElementById("tema-dugmeleri");
   const temaKalibi = document.getElementById("tema-kalibi");

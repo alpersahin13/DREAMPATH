@@ -8,14 +8,17 @@
   <link rel="icon" href="icons/ikon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#14171e" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0f1a2e">
+  <meta name="color-scheme" content="dark">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="DreamPath">
+  <link rel="preload" href="fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="ust">
+    <p id="bugun" class="ust-tarih"></p>
     <h1>DreamPath</h1>
   </header>
 
@@ -139,7 +142,7 @@
     <div class="panel" data-panel="takvim" hidden>
       <section aria-labelledby="takvim-baslik">
         <h2 id="takvim-baslik">Rüya takvimi</h2>
-        <p class="kucuk">Rüya kaydettiğin günler renkli. Renk koyulaştıkça o gün daha çok rüya kaydetmişsin. Renkli bir güne dokununca o günün rüyaları Dream Dump'ta açılır.</p>
+        <p class="kucuk">Rüya kaydettiğin günler renkli. Renk parladıkça o gün daha çok rüya kaydetmişsin. Renkli bir güne dokununca o günün rüyaları Dream Dump'ta açılır.</p>
         <p id="takvim-bos" class="dump-bos" hidden>Henüz kayıtlı bir rüyan yok. "Temaları bul"a bastığın rüyalar burada günlerine göre işaretlenecek.</p>
         <div id="takvim-kutusu" class="takvim"></div>
       </section>

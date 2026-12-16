@@ -1,7 +1,7 @@
 // Uygulamanın dosyalarını telefonda saklar; internet yokken de açılsın diye.
 // Önce ağdan dener, olmazsa saklanan kopyayı verir. Böylece yeni sürüm hemen gelir.
 // Kapak resimleri başka sitelerden geldiği için saklanmaz; internetsizken görünmezler.
-const SURUM = "dreampath-v6";
+const SURUM = "dreampath-v7";
 const DOSYALAR = [
   "./",
   "index.html",
@@ -19,6 +19,12 @@ const DOSYALAR = [
   "icons/ikon-192.png",
   "icons/ikon-512.png",
   "icons/apple-touch-icon.png",
+  "fonts/cormorant-garamond-latin.woff2",
+  "fonts/cormorant-garamond-latin-ext.woff2",
+  "fonts/cormorant-garamond-italic-latin.woff2",
+  "fonts/cormorant-garamond-italic-latin-ext.woff2",
+  "fonts/source-sans-3-latin.woff2",
+  "fonts/source-sans-3-latin-ext.woff2",
 ];
 
 self.addEventListener("install", (olay) => {
