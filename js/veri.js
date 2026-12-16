@@ -355,3 +355,28 @@ function evrenDuzeni(kayitlar, genislik = 400, yukseklik = 400) {
 
   return { temalar, kenarlar, ruyalar };
 }
+
+// Sonuç ekranındaki küçük yıldız haritası: bu rüyada bulunan 1-3 tema.
+// Konumlar sabit bir kalıptan gelir, temanın kimliğine göre biraz kayar;
+// aynı rüya hep aynı resmi verir. İlk tema (en çok eşleşen) en büyük yıldız.
+const TAKIMYILDIZ_KALIPLARI = [
+  [[0.5, 0.5]],
+  [[0.3, 0.38], [0.7, 0.64]],
+  [[0.24, 0.32], [0.53, 0.66], [0.79, 0.38]],
+];
+
+function takimyildizDuzeni(temaIdleri, genislik = 340, yukseklik = 150) {
+  const idler = [...new Set(temaIdleri)].slice(0, 3);
+  if (idler.length === 0) return [];
+  const kalip = TAKIMYILDIZ_KALIPLARI[idler.length - 1];
+  return idler.map((id, i) => {
+    const s = sabitSayi(id);
+    const kayma = (s - 0.5) * 0.08;
+    return {
+      id,
+      x: Math.round((kalip[i][0] + kayma) * genislik),
+      y: Math.round((kalip[i][1] - kayma) * yukseklik),
+      r: i === 0 ? 7.5 : 5.5,
+    };
+  });
+}

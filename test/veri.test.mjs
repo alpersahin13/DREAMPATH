@@ -16,7 +16,7 @@ function sahteDepo(baslangic = {}) {
   };
 }
 
-const ADLAR = ["DEPO", "DUYGULAR", "duyguAdi", "gunAnahtari", "dumpaKayitEkle", "kayitTemalari", "YOK", "dumpFiltrele", "sayimlar", "gunlukSayilar", "ayIzgarasi", "aylikOzet", "eserAnahtari", "eserBul", "klasordeDegistir", "evrenDuzeni", "ozetle"];
+const ADLAR = ["DEPO", "DUYGULAR", "duyguAdi", "gunAnahtari", "dumpaKayitEkle", "kayitTemalari", "YOK", "dumpFiltrele", "sayimlar", "gunlukSayilar", "ayIzgarasi", "aylikOzet", "eserAnahtari", "eserBul", "klasordeDegistir", "evrenDuzeni", "ozetle", "takimyildizDuzeni"];
 function yukle(depo) {
   return new Function("localStorage", oku("js/temalar.js") + oku("js/oneriler.js") + oku("js/veri.js") + `; return { ${ADLAR.join(", ")} };`)(depo);
 }
@@ -159,6 +159,18 @@ kontrol(V.duyguAdi("kaygi") === "Kaygı" && V.duyguAdi("yok") === "" && V.duyguA
   kontrol(hepsi.temalar.length === 15 && hepsi.temalar.every((t) => Number.isFinite(t.x) && Number.isFinite(t.y)), "15 tema birden sorun çıkarmıyor");
   kontrol(V.evrenDuzeni([], 360, 360).temalar.length === 0, "boş liste boş harita");
   kontrol(V.ozetle("a  b\n c") === "a b c" && V.ozetle("x".repeat(200), 10) === "x".repeat(10) + "…", "özet");
+}
+
+// Sonuçtaki küçük yıldız haritası
+{
+  const d = V.takimyildizDuzeni(["ucmak", "dusmek", "yuzmek"], 340, 150);
+  kontrol(d.length === 3 && d[0].r > d[1].r, "üç tema üç yıldız, ilki en büyük");
+  kontrol(d.every((y) => y.x - y.r >= 0 && y.x + y.r <= 340 && y.y - y.r >= 0 && y.y + y.r <= 150), "yıldızlar çerçevenin içinde");
+  kontrol(JSON.stringify(V.takimyildizDuzeni(["ucmak", "dusmek", "yuzmek"])) === JSON.stringify(V.takimyildizDuzeni(["ucmak", "dusmek", "yuzmek"])), "aynı temalar aynı resim");
+  kontrol(V.takimyildizDuzeni([]).length === 0 && V.takimyildizDuzeni(["okul", "okul"]).length === 1, "boş liste boş, tekrar eden tema bir kez");
+  kontrol(V.takimyildizDuzeni(["a", "b", "c", "d"]).length === 3, "en fazla üç yıldız");
+  const tek = V.takimyildizDuzeni(["sinav"], 340, 150)[0];
+  kontrol(Math.abs(tek.x - 170) < 20 && Math.abs(tek.y - 75) < 20, "tek tema ortada");
 }
 
 console.log(hata ? `${hata} hata` : "Hepsi geçti.");

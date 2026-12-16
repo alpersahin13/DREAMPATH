@@ -17,6 +17,7 @@
   const vurguluBlok = document.getElementById("vurgulu-blok");
   const vurgulu = document.getElementById("vurgulu");
   const temaListesi = document.getElementById("tema-listesi");
+  const takimyildiz = document.getElementById("takimyildiz");
 
   // Başlığın üstündeki tarih: atlas sayfasının künyesi gibi.
   document.getElementById("bugun").textContent =
@@ -250,9 +251,16 @@
     return satir;
   }
 
-  // Bir tema kartı. eslesenler boşsa (tema elle seçildiyse) kelime satırı gizlenir.
-  function temaKarti(tema, eslesenler) {
+  const ROMA = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV"];
+
+  // Bir tema kartı, atlastaki bir levha gibi. sira: [kaçıncı, kaç tane].
+  // eslesenler boşsa (tema elle seçildiyse) kelime satırı gizlenir.
+  function temaKarti(tema, eslesenler, sira) {
     const kart = temaKalibi.content.firstElementChild.cloneNode(true);
+    kart.querySelector(".tema-levha").textContent = `Levha ${ROMA[sira[0] - 1]} / ${ROMA[sira[1] - 1]}`;
+    kart.querySelector(".tema-kaynak").textContent = tema.kaynak
+      ? `TDQ ${tema.kaynak.tdq} · en az bir kez görenler %${tema.kaynak.yuzde.toLocaleString("tr-TR")}`
+      : "";
     kart.querySelector(".tema-ad").textContent = tema.ad;
     kart.querySelector(".tema-aciklama").textContent = tema.aciklama;
 
@@ -275,6 +283,8 @@
     vurgulu.replaceChildren();
     vurguluBlok.hidden = true;
     temaListesi.replaceChildren();
+    takimyildiz.replaceChildren();
+    takimyildiz.hidden = true;
   }
 
   function sonucuGoster() {
@@ -313,7 +323,10 @@
     vurgulu.append(vurguluMetin(metin, araliklar));
     vurguluBlok.hidden = false;
 
-    temaListesi.append(...sonuclar.map((s) => temaKarti(s.tema, s.eslesenler)));
+    takimyildiz.append(takimyildizCiz(sonuclar.map((s) => s.tema)));
+    takimyildiz.hidden = false;
+
+    temaListesi.append(...sonuclar.map((s, i) => temaKarti(s.tema, s.eslesenler, [i + 1, sonuclar.length])));
     sonucuGoster();
   }
 
@@ -322,7 +335,7 @@
     if (!tema) return;
     temizle();
     durum.textContent = "Seçtiğin tema:";
-    temaListesi.append(temaKarti(tema, []));
+    temaListesi.append(temaKarti(tema, [], [TEMALAR.indexOf(tema) + 1, TEMALAR.length]));
     sonucuGoster();
   }
 

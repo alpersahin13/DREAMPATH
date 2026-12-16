@@ -295,3 +295,56 @@ function evrenKur(kok, { kayitlariAl, temaRuyalari, temaOnerileri, ruyaAc }) {
 
   return { ciz };
 }
+
+// Sonuç ekranındaki küçük yıldız haritası. temalar: [{ id, ad }], en çok eşleşen önce.
+function takimyildizCiz(temalar, genislik = 340, yukseklik = 150) {
+  const duzen = takimyildizDuzeni(temalar.map((t) => t.id), genislik, yukseklik);
+  const adlar = duzen.map((y) => temalar.find((t) => t.id === y.id).ad);
+  const svg = svgOge("svg", {
+    viewBox: `0 0 ${genislik} ${yukseklik}`,
+    class: "takimyildiz-svg",
+    role: "img",
+    "aria-label": "Bu rüyada bulunan temalar: " + adlar.join(", "),
+  });
+
+  // Atlas çizgileri: iç içe iki çember ve iki eksen.
+  const izgara = svgOge("g", { class: "takimyildiz-izgara", "aria-hidden": "true" });
+  const ox = genislik / 2, oy = yukseklik / 2;
+  izgara.append(
+    svgOge("circle", { cx: ox, cy: oy, r: yukseklik * 0.47 }),
+    svgOge("circle", { cx: ox, cy: oy, r: yukseklik * 0.31 }),
+    svgOge("line", { x1: ox - yukseklik * 0.6, y1: oy, x2: ox + yukseklik * 0.6, y2: oy }),
+    svgOge("line", { x1: ox, y1: 0, x2: ox, y2: yukseklik }),
+  );
+  svg.append(izgara);
+
+  const cizgiler = svgOge("g", { class: "takimyildiz-cizgi", "aria-hidden": "true" });
+  for (let i = 1; i < duzen.length; i++) {
+    cizgiler.append(svgOge("line", { x1: duzen[i - 1].x, y1: duzen[i - 1].y, x2: duzen[i].x, y2: duzen[i].y }));
+  }
+  svg.append(cizgiler);
+
+  duzen.forEach((y, i) => {
+    const grup = svgOge("g", { class: "takimyildiz-yildiz", "aria-hidden": "true" });
+    if (i === 0) grup.append(svgOge("circle", { cx: y.x, cy: y.y, r: y.r * 2, class: "hale" }));
+    grup.append(svgOge("circle", { cx: y.x, cy: y.y, r: y.r, class: "govde" }));
+
+    const satirlar = adSatirlari(adlar[i], 16);
+    const ustte = y.y < yukseklik / 2;
+    const yazi = svgOge("text", {
+      "text-anchor": y.x < genislik / 3 ? "start" : y.x > (genislik * 2) / 3 ? "end" : "middle",
+    });
+    const kenar = y.x < genislik / 3 ? -y.r : y.x > (genislik * 2) / 3 ? y.r : 0;
+    satirlar.forEach((satir, s) => {
+      const tspan = svgOge("tspan", {
+        x: y.x + kenar,
+        y: ustte ? y.y - y.r - 8 - 17 * (satirlar.length - 1 - s) : y.y + y.r + 18 + 17 * s,
+      });
+      tspan.textContent = satir;
+      yazi.append(tspan);
+    });
+    grup.append(yazi);
+    svg.append(grup);
+  });
+  return svg;
+}
