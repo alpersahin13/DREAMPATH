@@ -1,7 +1,7 @@
 // Uygulamanın dosyalarını telefonda saklar; internet yokken de açılsın diye.
 // Önce ağdan dener, olmazsa saklanan kopyayı verir. Böylece yeni sürüm hemen gelir.
 // Kapak resimleri başka sitelerden geldiği için saklanmaz; internetsizken görünmezler.
-const SURUM = "dreampath-v7";
+const SURUM = "dreampath-v8";
 const DOSYALAR = [
   "./",
   "index.html",
