@@ -1,7 +1,8 @@
 // Uygulamanın dosyalarını telefonda saklar; internet yokken de açılsın diye.
 // Önce ağdan dener, olmazsa saklanan kopyayı verir. Böylece yeni sürüm hemen gelir.
-// Kapak resimleri başka sitelerden geldiği için saklanmaz; internetsizken görünmezler.
-const SURUM = "dreampath-v8";
+// Kapak resimleri ve Dreamscape çizimleri başka sitelerden geldiği için saklanmaz;
+// internetsizken görünmezler.
+const SURUM = "dreampath-v9";
 const DOSYALAR = [
   "./",
   "index.html",
@@ -13,6 +14,7 @@ const DOSYALAR = [
   "js/takvim.js",
   "js/ses.js",
   "js/evren.js",
+  "js/dreamscape.js",
   "js/app.js",
   "manifest.webmanifest",
   "icons/ikon.svg",

@@ -85,6 +85,29 @@
         <div id="tema-listesi"></div>
       </section>
 
+      <section id="dreamscape" class="dreamscape" aria-labelledby="dreamscape-baslik">
+        <h2 id="dreamscape-baslik">Dreamscape</h2>
+        <p class="kucuk">Yazdığın rüyayı bir resme dönüştür. Önce çizim tarzını seç.</p>
+        <fieldset class="stil-secimi">
+          <legend>Çizim tarzı</legend>
+          <div id="stil-secenekleri" class="secenekler"></div>
+        </fieldset>
+        <button type="button" id="dreamscape-ciz">Resmini çiz</button>
+        <p id="dreamscape-durum" class="kucuk dreamscape-durum" role="status" aria-live="polite"></p>
+        <figure id="dreamscape-sahne" class="dreamscape-sahne" hidden>
+          <img id="dreamscape-resim" alt="" width="768" height="768">
+        </figure>
+        <div id="dreamscape-araclar" class="dreamscape-araclar" hidden>
+          <button type="button" id="dreamscape-yeniden" class="ikincil">Yeniden çiz</button>
+          <a id="dreamscape-ac" class="dugme-baglanti" href="#" target="_blank" rel="noopener">Resmi büyük aç</a>
+        </div>
+        <details id="dreamscape-tarif-blok" class="dreamscape-tarif" hidden>
+          <summary>Çizime giden tarif</summary>
+          <p id="dreamscape-tarif" lang="en"></p>
+        </details>
+        <p class="kucuk">Resmi bir yapay zekâ modeli çiziyor (<a href="https://pollinations.ai">Pollinations.ai</a>). "Resmini çiz"e bastığında rüyan gönderilmez. Rüyandaki temalardan ve tanıdık kelimelerden kurulan İngilizce bir tarif gider, onu "Çizime giden tarif"te görebilirsin. Ücretsiz serviste aynı ağdan 45 saniyede bir resim çizilebiliyor ve resmin köşesine servisin adı yazılıyor.</p>
+      </section>
+
       <details id="tum-temalar" class="tum-temalar">
         <summary>56 temanın hepsine bak</summary>
         <p class="kucuk">Rüyan bir temayla eşleşmediyse ya da başka bir temayı merak ediyorsan buradan seçebilirsin.</p>
@@ -169,7 +192,7 @@
     <p>Temalar, rüya araştırmalarında kullanılan Tipik Rüyalar Anketi'nden
       (Nielsen ve ark., 2003, <i>Dreaming</i> 13(4)) seçildi.
       <a href="https://github.com/alpersahin13/DREAMPATH/blob/main/docs/tema-arastirmasi.md">Kaynaklar ve seçim yöntemi</a></p>
-    <p>Kitap kapakları <a href="https://openlibrary.org">Open Library</a>'den, film afişleri <a href="https://www.themoviedb.org">TMDB</a>'den ve oyun görselleri Steam'den yükleniyor. Bu sitelere sadece görsel isteği gider, rüyan gitmez.</p>
+    <p>Kitap kapakları <a href="https://openlibrary.org">Open Library</a>'den, film afişleri <a href="https://www.themoviedb.org">TMDB</a>'den ve oyun görselleri Steam'den yükleniyor. Bu sitelere sadece görsel isteği gider, rüyan gitmez. Dreamscape resimleri Pollinations.ai'de çiziliyor, oraya rüyan değil İngilizce tarifi gidiyor.</p>
     <p>Bu ürün TMDB API'sini kullanır, ancak TMDB tarafından onaylanmamış ya da sertifikalandırılmamıştır.</p>
     <p>DreamPath rüya yorumu yapmaz. Rüyandaki temalara bakıp sana okuyacak, izleyecek, dinleyecek bir şey önerir.</p>
     <p><a href="https://github.com/alpersahin13/DREAMPATH">GitHub</a></p>
@@ -225,6 +248,7 @@
   <script src="js/takvim.js" defer></script>
   <script src="js/ses.js" defer></script>
   <script src="js/evren.js" defer></script>
+  <script src="js/dreamscape.js" defer></script>
   <script src="js/app.js" defer></script>
 </body>
 </html>

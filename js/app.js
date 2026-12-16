@@ -371,7 +371,13 @@
     degisti: (metin) => { DEPO.taslakYaz(metin); silDugmesiniGuncelle(); },
   });
 
-  // "Tamamını sil": rüya kutusunu, sonuçları temizler.
+  const dreamscape = dreamscapeKur({
+    kok: document.getElementById("dreamscape"),
+    kutu,
+    duyguAl: () => seciliDuygu(),
+  });
+
+  // "Tamamını sil": rüya kutusunu, sonuçları ve Dreamscape resmini temizler.
   // Dream Dump'a kaydedilmiş rüyalara dokunmaz. Yanlışlıkla basılırsa birkaç saniye
   // "Geri al" ile metin geri gelir.
   const silDugme = document.getElementById("ruya-sil");
@@ -401,6 +407,7 @@
     duyguyuSec(null);
     temizle();
     sonuc.hidden = true;
+    dreamscape.temizle();
     silDugmesiniGuncelle();
     const dumpta = DEPO.dumpOku().some((k) => k.metin === metin.normalize("NFC"));
     silYazi.textContent = dumpta
