@@ -223,7 +223,7 @@
 
   function kaydetDugmesi(dugme, klasorde) {
     dugme.setAttribute("aria-pressed", String(klasorde));
-    dugme.textContent = klasorde ? "Klasörde, çıkar" : "Klasöre ekle";
+    dugme.textContent = klasorde ? "Arşivde, çıkar" : "Arşive ekle";
   }
 
   // temaId verilirse (klasör sayfasında) eserin hangi temanın önerisi olduğu da yazılır.
@@ -448,7 +448,7 @@
     }
   });
 
-  // Klasör: kaydedilen eserler türlerine göre gruplanır, en son eklenen başta.
+  // Dream Archive: kaydedilen eserler türlerine göre gruplanır, en son eklenen başta.
   const klasorListesi = document.getElementById("klasor-listesi");
   const TUR_BASLIKLARI = { kitap: "Kitaplar", film: "Filmler", sarki: "Şarkılar", oyun: "Oyunlar" };
 
@@ -482,7 +482,7 @@
     if (olay.detail === "klasor") klasorCiz();
   });
 
-  // Rüya takvimi. Sekme her açıldığında güncel kayıtlarla yeniden çizilir.
+  // Dreamlog (rüya takvimi). Sekme her açıldığında güncel kayıtlarla yeniden çizilir.
   const takvim = takvimKur(document.getElementById("takvim-kutusu"), {
     kayitlariAl: () => DEPO.dumpOku(),
     gunSecildi: (gun) => filtreyleDumpaGit({ bas: gun, son: gun }),
@@ -493,7 +493,7 @@
     takvim.ciz();
   });
 
-  // Rüya evreni.
+  // Dreamverse (rüya evreni).
   const evren = evrenKur(document.getElementById("evren-kutusu"), {
     kayitlariAl: () => DEPO.dumpOku(),
     temaRuyalari: (id) => filtreyleDumpaGit({ tema: id }),

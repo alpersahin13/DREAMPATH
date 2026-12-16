@@ -33,15 +33,15 @@
     </a>
     <a href="#takvim" data-sekme="takvim">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
-      <span>Takvim</span>
+      <span>Dreamlog</span>
     </a>
     <a href="#evren" data-sekme="evren">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="1.8"/><circle cx="18" cy="6" r="1.8"/><circle cx="12" cy="17.5" r="2.6"/><path d="M7.4 8.6l3.4 6.6M16.9 7.6l-3.6 7.6M7.8 6.8l8.4-.6"/></svg>
-      <span>Evren</span>
+      <span>Dreamverse</span>
     </a>
     <a href="#klasor" data-sekme="klasor">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.2h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>
-      <span>Klasör</span>
+      <span>Archive</span>
     </a>
   </nav>
 
@@ -133,16 +133,16 @@
 
     <div class="panel" data-panel="klasor" hidden>
       <section aria-labelledby="klasor-baslik">
-        <h2 id="klasor-baslik">Klasörüm</h2>
-        <p class="kucuk">Önerilerde "Klasöre ekle"ye bastığın kitaplar, filmler, şarkılar ve oyunlar burada durur. Hepsi sadece bu tarayıcıda saklanır.</p>
-        <p id="klasor-bos" class="dump-bos">Klasörün boş. Bir rüya yazıp "Temaları bul"a bastıktan sonra beğendiğin önerinin altındaki "Klasöre ekle" düğmesine dokun.</p>
+        <h2 id="klasor-baslik">Dream Archive</h2>
+        <p class="kucuk">Önerilerde "Arşive ekle"ye bastığın kitaplar, filmler, şarkılar ve oyunlar burada durur. Hepsi sadece bu tarayıcıda saklanır.</p>
+        <p id="klasor-bos" class="dump-bos">Arşivin boş. Bir rüya yazıp "Temaları bul"a bastıktan sonra beğendiğin önerinin altındaki "Arşive ekle" düğmesine dokun.</p>
         <div id="klasor-listesi"></div>
       </section>
     </div>
 
     <div class="panel" data-panel="takvim" hidden>
       <section aria-labelledby="takvim-baslik">
-        <h2 id="takvim-baslik">Rüya takvimi</h2>
+        <h2 id="takvim-baslik">Dreamlog</h2>
         <p class="kucuk">Rüya kaydettiğin günler renkli. Renk parladıkça o gün daha çok rüya kaydetmişsin. Renkli bir güne dokununca o günün rüyaları Dream Dump'ta açılır.</p>
         <p id="takvim-bos" class="dump-bos" hidden>Henüz kayıtlı bir rüyan yok. "Temaları bul"a bastığın rüyalar burada günlerine göre işaretlenecek.</p>
         <div id="takvim-kutusu" class="takvim"></div>
@@ -151,9 +151,9 @@
 
     <div class="panel" data-panel="evren" hidden>
       <section aria-labelledby="evren-baslik">
-        <h2 id="evren-baslik">Rüya evreni</h2>
-        <p class="kucuk">Her yıldız bir tema. Bir temada ne kadar çok rüya gördüysen yıldızı o kadar büyük. Aynı rüyada birlikte geçen temalar çizgiyle bağlanır; küçük noktalar tek tek rüyaların. Rüya kaydettikçe evren büyür. Ayrıntı için bir yıldıza ya da noktaya dokun.</p>
-        <p id="evren-bos" class="dump-bos" hidden>Evrenin henüz boş. Teması bulunan ilk rüyanı kaydettiğinde ilk yıldız burada görünecek.</p>
+        <h2 id="evren-baslik">Dreamverse</h2>
+        <p class="kucuk">Her yıldız bir tema. Bir temada ne kadar çok rüya gördüysen yıldızı o kadar büyük. Aynı rüyada birlikte geçen temalar çizgiyle bağlanır; küçük noktalar tek tek rüyaların. Rüya kaydettikçe Dreamverse büyür. Ayrıntı için bir yıldıza ya da noktaya dokun.</p>
+        <p id="evren-bos" class="dump-bos" hidden>Dreamverse henüz boş. Teması bulunan ilk rüyanı kaydettiğinde ilk yıldız burada görünecek.</p>
         <p id="evren-disarida" class="kucuk" hidden></p>
         <div id="evren-kutusu" class="evren"></div>
       </section>
@@ -196,7 +196,7 @@
       <span class="eser-kim"></span>
       <p class="eser-not"></p>
       <span class="eser-tema"></span>
-      <button type="button" class="eser-kaydet ikincil" aria-pressed="false">Klasöre ekle</button>
+      <button type="button" class="eser-kaydet ikincil" aria-pressed="false">Arşive ekle</button>
       </div>
     </li>
   </template>
