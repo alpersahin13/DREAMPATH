@@ -22,8 +22,6 @@
   // Başlığın üstündeki tarih: atlas sayfasının künyesi gibi.
   document.getElementById("bugun").textContent =
     new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
-  const tumTemalar = document.getElementById("tum-temalar");
-  const temaDugmeleri = document.getElementById("tema-dugmeleri");
   const temaKalibi = document.getElementById("tema-kalibi");
   const eserKalibi = document.getElementById("eser-kalibi");
   const dumpListesi = document.getElementById("dump-listesi");
@@ -317,8 +315,7 @@
     if (kaydet) dumpaEkle(metin, sonuclar.map((s) => s.tema.id));
 
     if (sonuclar.length === 0) {
-      durum.textContent = "Bu rüyada tanıdığım bir tema bulamadım. Aşağıdaki listeden bir tema seçebilirsin.";
-      tumTemalar.open = true;
+      durum.textContent = "Bu rüyada tanıdığım bir tema bulamadım. Biraz daha ayrıntı yazmayı dene: nerede olduğunu, kimlerin olduğunu, neler olduğunu.";
       sonucuGoster();
       return;
     }
@@ -348,20 +345,6 @@
     temaListesi.append(temaKarti(tema, [], [TEMALAR.indexOf(tema) + 1, TEMALAR.length]));
     sonucuGoster();
   }
-
-  // Bütün temaların düğmeleri
-  for (const tema of TEMALAR) {
-    const dugme = document.createElement("button");
-    dugme.type = "button";
-    dugme.textContent = tema.ad;
-    dugme.dataset.tema = tema.id;
-    temaDugmeleri.append(dugme);
-  }
-
-  temaDugmeleri.addEventListener("click", (olay) => {
-    const dugme = olay.target.closest("button[data-tema]");
-    if (dugme) temaSec(dugme.dataset.tema);
-  });
 
   const sesliYazma = sesliYazmaKur({
     kutu,
