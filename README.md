@@ -16,11 +16,11 @@ Gördüğün rüyayı DreamPath'e yazıp bir sonraki kitabını, filmini, şark�
 
 Uygulamanın altında beş sekme var:
 
-- **Yaz:** Rüyanı yazıyorsun ya da "Sesle yaz"a basıp anlatıyorsun. İstersen rüyada en çok ne hissettiğini seçiyorsun: öfke, kaygı, üzüntü, şaşkınlık ya da mutluluk. Bunlar Hall/Van de Castle kodlama sisteminin beş duygu kategorisi. Duyguyu uygulama tahmin etmiyor, sen seçiyorsun. "Tamamını sil" yazdığın metni, seçtiğin duyguyu ve sonuçları bir kerede siliyor; yanlışlıkla bastıysan "Geri al" ile geri geliyor. Daha önce "Temaları bul"a bastıysan rüyanın kaydı Dump'ta kalıyor, oradan ayrıca silebilirsin.
+- **Yaz:** Rüyanı bulut biçimli kutuya yazıyorsun ya da "Sesle yaz"a basıp anlatıyorsun. İstersen rüyada en çok ne hissettiğini seçiyorsun: öfke, kaygı, üzüntü, şaşkınlık ya da mutluluk. Bunlar Hall/Van de Castle kodlama sisteminin beş duygu kategorisi. Duyguyu uygulama tahmin etmiyor, sen seçiyorsun. "Tamamını sil" yazdığın metni, seçtiğin duyguyu ve sonuçları bir kerede siliyor; yanlışlıkla bastıysan "Geri al" ile geri geliyor. Daha önce "Temaları bul"a bastıysan rüyanın kaydı Dump'ta kalıyor, oradan ayrıca silebilirsin. Sonuçta sadece rüyanla eşleşen temalar görünüyor; 56 temanın listesi uygulamada yok, merak edersen [docs/tema-arastirmasi.md](docs/tema-arastirmasi.md) dosyasında.
 - **Dreamscape (Yaz sekmesinin altında):** Rüyanı resme çeviriyor. Önce tarzı seçiyorsun: suluboya, kurşun kalem eskizi, sürrealist yağlı boya ya da minimal çizgi illüstrasyonu.
 - **Dump:** "Temaları bul"a bastığın her rüya burada birikiyor. Tarihe, temaya ve duyguya göre süzebiliyorsun.
 - **Dreamlog:** Hangi günlerde rüya kaydettiğini gösteriyor. Renk parladıkça o gün daha çok rüya var. Altında son altı ayın rüya sayısı, en sık teması ve en sık duygusu var.
-- **Dreamverse:** Her tema bir yıldız. Bir temada ne kadar çok rüya gördüysen yıldızı o kadar büyük. Aynı rüyada geçen temalar çizgiyle bağlanıyor. Arkada katman katman yıldızlar, bulutsular ve ara sıra kayan bir yıldız var; yeni eklenen yıldızlar parlayarak beliriyor. Zaman çubuğuyla haritanın ilk rüyadan bugüne nasıl oluştuğunu oynatabiliyorsun.
+- **Dreamverse:** Her tema altın bir yıldız. Bir temada ne kadar çok rüya gördüysen yıldızı o kadar büyük. Rüyalarda seçtiğin duygular mor, halkalı gezegenler. Aynı rüyada geçen temalar altın çizgiyle, bir temayla o rüyalarda seçtiğin duygu kesik çizgiyle bağlanıyor. Bir yıldızın üzerine gelince ya da dokununca bağlı olduğu her şey öne çıkıyor, gerisi soluyor; çizgilerin üstünde kaç rüyada birlikte geçtikleri yazıyor. Haritayı son 30 gün, 90 gün ya da 6 ayla sınırlayabiliyor, duyguları ve rüya noktalarını gizleyebiliyor, yakınlaştırıp sürükleyebiliyorsun. Üstte rüya, tema, duygu ve bağ sayısı, en çok temayla bağlı tema ve ilk rüyanın tarihi var. Bu fikirlerin bir kısmını Leah Vogel'in Dreama projesinin bilgi grafiğinden aldım (https://leahv-studio.github.io/dream-journal-kg/); çizim ve kod DreamPath'in kendi. Arkada katman katman yıldızlar, bulutsular ve ara sıra kayan bir yıldız var; yeni eklenen yıldızlar parlayarak beliriyor. Zaman çubuğuyla haritanın ilk rüyadan bugüne nasıl oluştuğunu oynatabiliyorsun.
 - **Dream Archive (sekmede Archive):** Önerilerde "Arşive ekle"ye bastığın kitaplar, filmler, şarkılar ve oyunlar.
 
 ## Görünüm
@@ -68,6 +68,7 @@ node test/eslestir.test.mjs
 node test/oneriler.test.mjs
 node test/veri.test.mjs
 node test/dreamscape.test.mjs
+node test/bulut.test.mjs
 ```
 
 ## Lisans
