@@ -251,16 +251,26 @@
     return satir;
   }
 
-  const ROMA = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV"];
+  // Levha numaraları Roma rakamıyla: 1 → I, 56 → LVI.
+  function roma(sayi) {
+    const basamaklar = [[50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]];
+    let yazi = "";
+    for (const [deger, harf] of basamaklar) {
+      while (sayi >= deger) { yazi += harf; sayi -= deger; }
+    }
+    return yazi;
+  }
 
   // Bir tema kartı, atlastaki bir levha gibi. sira: [kaçıncı, kaç tane].
   // eslesenler boşsa (tema elle seçildiyse) kelime satırı gizlenir.
   function temaKarti(tema, eslesenler, sira) {
     const kart = temaKalibi.content.firstElementChild.cloneNode(true);
-    kart.querySelector(".tema-levha").textContent = `Levha ${ROMA[sira[0] - 1]} / ${ROMA[sira[1] - 1]}`;
-    kart.querySelector(".tema-kaynak").textContent = tema.kaynak
-      ? `TDQ ${tema.kaynak.tdq} · en az bir kez görenler %${tema.kaynak.yuzde.toLocaleString("tr-TR")}`
-      : "";
+    kart.querySelector(".tema-levha").textContent = `Levha ${roma(sira[0])} / ${roma(sira[1])}`;
+    // T56 2003 anketinde yoktu, sonradan eklendi. O yüzden yüzdesi yok.
+    const k = tema.kaynak;
+    kart.querySelector(".tema-kaynak").textContent = !k ? ""
+      : k.yuzde == null ? `TDQ ${k.tdq} · sonradan eklenen madde, yüzdesi yok`
+      : `TDQ ${k.tdq} · en az bir kez görenler %${k.yuzde.toLocaleString("tr-TR")}`;
     kart.querySelector(".tema-ad").textContent = tema.ad;
     kart.querySelector(".tema-aciklama").textContent = tema.aciklama;
 
@@ -339,7 +349,7 @@
     sonucuGoster();
   }
 
-  // 15 temanın düğmeleri
+  // Bütün temaların düğmeleri
   for (const tema of TEMALAR) {
     const dugme = document.createElement("button");
     dugme.type = "button";
