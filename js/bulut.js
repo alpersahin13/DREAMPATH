@@ -50,8 +50,12 @@ function bulutYolu(genislik, yukseklik, pay = BULUT_PAYI) {
     yer += boy * oran;
     const son = nokta(yer);
     const kiris = Math.hypot(son.x - bas.x, son.y - bas.y);
-    // Altta yarıçap kirişten büyük: kabarcık değil, hafif bir dalga.
-    const r = bas.kenar === "alt" && son.kenar === "alt" ? kiris * 0.9 : kiris / 2;
+    // Altta yarıçap kirişten büyük: kabarcık değil, hafif bir dalga. Köşeyi dönen uzun
+    // bir yay yarım daire olursa kutunun çok dışına taşar; onun yüksekliği yan payla sınırlı.
+    const yariKiris = kiris / 2;
+    const yukseklik = bas.kenar !== son.kenar ? Math.min(yariKiris, pay.yan * 1.1) : yariKiris;
+    const r = bas.kenar === "alt" && son.kenar === "alt" ? kiris * 0.9
+      : (yukseklik * yukseklik + yariKiris * yariKiris) / (2 * yukseklik);
     parcalar.push(`A${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${son.x.toFixed(1)} ${son.y.toFixed(1)}`);
   }
   parcalar.push("Z");
