@@ -23,7 +23,11 @@ yaz(Object.keys(D.TEMA_SAHNELERI).every((id) => D.TEMALAR.some((t) => t.id === i
 console.log("\nTarif");
 const metin = "Evde hiç görmediğim bir oda buldum. Odada bir yılan vardı, sonra bütün dişlerim döküldü.";
 const tarif = D.dreamscapeTarifi(metin, "suluboya", "kaygi");
-yaz(tarif.startsWith("Watercolor painting"), "tarif seçilen tarzla başlıyor", tarif);
+yaz(tarif.startsWith("Loose watercolor painting, soft wet washes and paint bleeding on textured white paper, of a dream: "), "tarif seçilen tarzla başlıyor, sahne tarzın içinde", tarif);
+yaz(tarif.includes("cold-press paper") && tarif.indexOf("cold-press") > tarif.indexOf("Mood:"), "tarzın ayrıntıları tarifin sonunda da var", tarif);
+const dortTarz = D.DREAMSCAPE_STILLERI.map((s) => D.dreamscapeTarifi(metin, s.id));
+yaz(new Set(dortTarz.map((t) => t.slice(0, 30))).size === 4 && new Set(dortTarz.map((t) => t.slice(-200))).size === 4, "dört tarzın tarifi hem başta hem sonda farklı", dortTarz.map((t) => t.slice(0, 30)).join(" | "));
+yaz(D.dreamscapeTarifi(metin, "kursun-kalem").includes("no color") && D.dreamscapeTarifi(metin, "minimal").includes("no color"), "tek renkli tarzlarda renk açıkça yasak");
 yaz(tarif.includes("hidden room") && tarif.includes("snake") && tarif.includes("teeth"), "eşleşen üç temanın sahnesi tarifte", tarif);
 yaz(tarif.includes("anxious"), "seçilen duygu tarifte", tarif);
 yaz(!/[çğıöşüÇĞİÖŞÜ]/.test(tarif) && !tarif.includes("Evde") && !tarif.includes("yılan"), "rüya metni tarife girmiyor, sadece İngilizce", tarif);
@@ -35,14 +39,14 @@ yaz(nesne("Evet, odak noktam kardeşimdi, gölgede oturduk, kurtarıldım, ayna 
 yaz(nesne("babaannemle ucakla denize gittik, kopek vardi") === "a grandmother, an airplane, the sea, a dog", "Türkçe karaktersiz metin", nesne("babaannemle ucakla denize gittik, kopek vardi"));
 yaz(D.dreamscapeTarifi("Kırmızı bir araba", "suluboya").includes("Colors: red"), "renkler ayrı cümlede");
 yaz(!D.dreamscapeTarifi("Kırmızı bir araba", "kursun-kalem").includes("Colors"), "kurşun kalemde renk istenmiyor");
-yaz(D.dreamscapeTarifi("Hiçbir şey hatırlamıyorum", "minimal").includes("quiet dreamlike scene"), "tanıdık kelime yoksa genel bir sahne");
+yaz(D.dreamscapeTarifi("Hiçbir şey hatırlamıyorum", "minimal").startsWith("Minimalist flat vector line art, a few clean bold black outlines, coloring book page, plain white background, of a dream: a quiet scene"), "tanıdık kelime yoksa genel bir sahne");
 yaz(D.dreamscapeTarifi("<img src=x onerror=alert(1)> bir kedi", "suluboya").includes("a cat") && !D.dreamscapeTarifi("<img src=x onerror=alert(1)>", "suluboya").includes("<"), "HTML etiketi tarife girmiyor");
 
 console.log("\nOlaylar");
 const sahne = (m) => D.dreamscapeTarifi(m, "suluboya");
 const olay = (m) => D.ruyaOlaylari(m).olaylar.join("; ");
 yaz(olay("Eski okulumdaydım, okul yıkılıyordu.") === "a school collapsing into rubble", "olay aynı cümledeki isme bağlanıyor: okul yıkılıyordu", olay("Eski okulumdaydım, okul yıkılıyordu."));
-yaz(sahne("Eski okulumdaydım, okul yıkılıyordu.").includes("A dream scene: a school collapsing") && !sahne("Eski okulumdaydım, okul yıkılıyordu.").includes("desks"), "olay tarifin başında, okulun sıralı sınıf sahnesi çıkıyor", sahne("Eski okulumdaydım, okul yıkılıyordu."));
+yaz(sahne("Eski okulumdaydım, okul yıkılıyordu.").includes("of a dream: a school collapsing") && !sahne("Eski okulumdaydım, okul yıkılıyordu.").includes("desks"), "olay tarifin başında, okulun sıralı sınıf sahnesi çıkıyor", sahne("Eski okulumdaydım, okul yıkılıyordu."));
 yaz(olay("Eski okulumdaydim, okul yikiliyordu.") === "a school collapsing into rubble", "Türkçe karaktersiz metinde de", olay("Eski okulumdaydim, okul yikiliyordu."));
 yaz(olay("Uçuyordum, sonra denize düştüm.") === "a person flying through the air; a person falling through the air", "birinci şahıs: olay kişinin başına geliyor", olay("Uçuyordum, sonra denize düştüm."));
 yaz(olay("Okulda biri ağlıyordu.") === "someone crying", "canlı olaylar okula bağlanmıyor", olay("Okulda biri ağlıyordu."));

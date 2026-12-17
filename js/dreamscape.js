@@ -8,15 +8,26 @@
 // yüklenmeli: D(), TEMALAR, eslestir(), ruyaEslestir(), kelimelereAyir(), ingilizceKelimeler()
 // ve DUYGULAR orada tanımlı.
 
+// Tarz tarifte iki yerde geçiyor: en başta, sahneyle aynı cümlede ("Graphite pencil sketch, …,
+// of a dream: …") ve sonda ayrıntılarıyla. Ücretsiz model tarifin başına en çok bakıyor: tarz
+// ayrı bir cümleyken sahnenin uzun anlatımı onu bastırıyordu, dört tarzda da hemen hemen aynı
+// fotoğraf gibi resim çıkıyordu. Başlangıç sözleri aynı rüyayla tek tek denenerek seçildi.
+//   bas : tarifin ilk sözü, "of a dream" ile sahneye bağlanır
+//   son : tarzın ayrıntıları ve tarza uymayan şeyler ("not a photo")
+//   renksiz: renk istenmez, tek renkli tarz
 const DREAMSCAPE_STILLERI = [
   { id: "suluboya", ad: D("Suluboya", "Watercolour"),
-    en: "Watercolor painting, soft translucent washes of pigment, visible paper texture, colors bleeding into each other, loose brushwork" },
-  { id: "kursun-kalem", ad: D("Kurşun kalem eskizi", "Pencil sketch"),
-    en: "Graphite pencil sketch on paper, monochrome grey, cross-hatching, visible pencil strokes, sketchbook drawing", renksiz: true },
+    bas: "Loose watercolor painting, soft wet washes and paint bleeding on textured white paper",
+    son: "Watercolor on textured cold-press paper: soft transparent washes, wet-on-wet blooms, pigment bleeding at the edges, white paper showing through, faint pencil underdrawing, unfinished edges. Traditional watercolor, not a photo, not 3D, not digital art." },
+  { id: "kursun-kalem", ad: D("Kurşun kalem eskizi", "Pencil sketch"), renksiz: true,
+    bas: "Graphite pencil sketch, black and white hand drawing on white sketchbook paper",
+    son: "Black and white graphite drawing on sketchbook paper: hand-drawn pencil lines, cross-hatching for shadows, smudges, construction lines, grey tones only. Monochrome, no color at all, not a photo, not a painting." },
   { id: "surrealist", ad: D("Sürrealist yağlı boya", "Surrealist oil painting"),
-    en: "Surrealist oil painting on canvas, thick visible brushstrokes, impossible dreamlike perspective, melting and floating forms, in the spirit of 1930s surrealism" },
-  { id: "minimal", ad: D("Minimal çizgi illüstrasyonu", "Minimal line drawing"),
-    en: "Minimal line illustration, thin continuous black lines on a plain off-white background, lots of empty space, no shading, no color", renksiz: true },
+    bas: "Surrealist oil painting in the style of Salvador Dalí and René Magritte",
+    son: "Oil on canvas: thick visible brushstrokes, a vast empty plain under a strange sky, long hard shadows, melting and floating impossible objects, uncanny scale, painted canvas texture. Not a photo, not 3D." },
+  { id: "minimal", ad: D("Minimal çizgi illüstrasyonu", "Minimal line drawing"), renksiz: true,
+    bas: "Minimalist flat vector line art, a few clean bold black outlines, coloring book page, plain white background",
+    son: "Only black outlines on white: very few details, simple flat shapes, lots of empty white space. No shading, no fill, no texture, no color, no gradients, not a photograph." },
 ];
 
 // Her temanın resimde nasıl görüneceği. Anahtarlar js/temalar.js'deki id'ler.
@@ -390,22 +401,24 @@ function dreamscapeTarifi(metin, stilId, duygu = null) {
     .map((s) => TEMA_SAHNELERI[s.tema.id]).filter(Boolean).slice(0, 3);
   const nesneler = ruyaNesneleri(temiz).filter((n) => !isimler.has(n));
   const renkler = ruyaNesneleri(temiz, 3, DREAMSCAPE_RENKLER);
-  const parcalar = [stil.en + "."];
+  const parcalar = [];
+  const giris = `${stil.bas}, of a dream`;
   if (olaylar.length) {
-    parcalar.push(`A dream scene: ${olaylar.join("; ")}.`);
+    parcalar.push(`${giris}: ${olaylar.join("; ")}.`);
     if (sahneler.length) parcalar.push(`In the background: ${sahneler.join("; ")}.`);
     if (nesneler.length) parcalar.push(`Also in the dream: ${nesneler.join(", ")}.`);
   } else if (sahneler.length) {
-    parcalar.push(`A dream scene: ${sahneler.join("; ")}.`);
+    parcalar.push(`${giris}: ${sahneler.join("; ")}.`);
     if (nesneler.length) parcalar.push(`Also in the dream: ${nesneler.join(", ")}.`);
   } else if (nesneler.length) {
-    parcalar.push(`A dream scene with ${nesneler.join(", ")}.`);
+    parcalar.push(`${giris} with ${nesneler.join(", ")}.`);
   } else {
-    parcalar.push("A quiet dreamlike scene under a night sky, floating shapes.");
+    parcalar.push(`${giris}: a quiet scene under a night sky, floating shapes.`);
   }
   // Kurşun kalem ve çizgi tarzı tek renk; renk istemek tarzı bozar.
   if (renkler.length && !stil.renksiz) parcalar.push(`Colors: ${renkler.join(", ")}.`);
   parcalar.push(`Mood: ${DUYGU_HAVASI[duygu] || "mysterious and dreamlike"}.`);
+  parcalar.push(stil.son);
   parcalar.push("No text, no letters, no words.");
   return parcalar.join(" ");
 }

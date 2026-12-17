@@ -2,7 +2,7 @@
 // Önce ağdan dener, olmazsa saklanan kopyayı verir. Böylece yeni sürüm hemen gelir.
 // Kapak resimleri ve Dreamscape çizimleri başka sitelerden geldiği için saklanmaz;
 // internetsizken görünmezler.
-const SURUM = "dreampath-v12";
+const SURUM = "dreampath-v13";
 const DOSYALAR = [
   "./",
   "index.html",
