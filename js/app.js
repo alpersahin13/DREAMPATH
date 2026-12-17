@@ -387,7 +387,7 @@
       return;
     }
 
-    const sonuclar = eslestir(metin);
+    const sonuclar = ruyaEslestir(metin);
     if (kaydet) dumpaEkle(metin, sonuclar.map((s) => s.tema.id));
 
     if (sonuclar.length === 0) {

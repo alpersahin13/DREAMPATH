@@ -11,6 +11,7 @@ const DOSYALAR = [
   "js/temalar.js",
   "js/temalar-en.js",
   "js/eslestir.js",
+  "js/eslestir-en.js",
   "js/oneriler.js",
   "js/oneriler-en.js",
   "js/veri.js",
