@@ -2,14 +2,17 @@
 // Önce ağdan dener, olmazsa saklanan kopyayı verir. Böylece yeni sürüm hemen gelir.
 // Kapak resimleri ve Dreamscape çizimleri başka sitelerden geldiği için saklanmaz;
 // internetsizken görünmezler.
-const SURUM = "dreampath-v11";
+const SURUM = "dreampath-v12";
 const DOSYALAR = [
   "./",
   "index.html",
   "style.css",
+  "js/dil.js",
   "js/temalar.js",
+  "js/temalar-en.js",
   "js/eslestir.js",
   "js/oneriler.js",
+  "js/oneriler-en.js",
   "js/veri.js",
   "js/takvim.js",
   "js/ses.js",

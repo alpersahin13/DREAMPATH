@@ -1,10 +1,12 @@
 // Rüya takvimi: hangi günlerde rüya kaydedildiğini ve aylara göre değişimi gösterir.
 // Hesaplar js/veri.js'te; bu dosya sadece sayfaya çizer. Yazılar textContent ile girer.
 
-const AY_ADLARI = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz",
-  "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
-const GUN_ADLARI = [["Pzt", "Pazartesi"], ["Sal", "Salı"], ["Çar", "Çarşamba"], ["Per", "Perşembe"],
-  ["Cum", "Cuma"], ["Cmt", "Cumartesi"], ["Paz", "Pazar"]];
+const AY_ADLARI = D(["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz",
+  "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"], ["January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December"]);
+const GUN_ADLARI = D([["Pzt", "Pazartesi"], ["Sal", "Salı"], ["Çar", "Çarşamba"], ["Per", "Perşembe"],
+  ["Cum", "Cuma"], ["Cmt", "Cumartesi"], ["Paz", "Pazar"]], [["Mon", "Monday"], ["Tue", "Tuesday"],
+  ["Wed", "Wednesday"], ["Thu", "Thursday"], ["Fri", "Friday"], ["Sat", "Saturday"], ["Sun", "Sunday"]]);
 
 function ogeYap(etiket, sinif, yazi) {
   const oge = document.createElement(etiket);
@@ -33,8 +35,8 @@ function takvimKur(kok, { kayitlariAl, gunSecildi }) {
   const onceki = ogeYap("button", "ikincil", "‹");
   const sonraki = ogeYap("button", "ikincil", "›");
   onceki.type = sonraki.type = "button";
-  onceki.setAttribute("aria-label", "Önceki ay");
-  sonraki.setAttribute("aria-label", "Sonraki ay");
+  onceki.setAttribute("aria-label", D("Önceki ay", "Previous month"));
+  sonraki.setAttribute("aria-label", D("Sonraki ay", "Next month"));
   const baslik = ogeYap("h3", "takvim-baslik");
   baslik.setAttribute("aria-live", "polite");
   ust.append(onceki, baslik, sonraki);
@@ -42,7 +44,7 @@ function takvimKur(kok, { kayitlariAl, gunSecildi }) {
   const tablo = ogeYap("table", "takvim-tablo");
   const ozet = ogeYap("p", "takvim-ozet");
   const lejant = ogeYap("div", "takvim-lejant");
-  lejant.append(ogeYap("span", "", "Rüya sayısı:"));
+  lejant.append(ogeYap("span", "", D("Rüya sayısı:", "Dreams:")));
   for (const [seviye, yazi] of [[1, "1"], [2, "2"], [3, "3+"]]) {
     const parca = ogeYap("span", "lejant-parca");
     const kutu = ogeYap("span", `lejant-kutu yogunluk-${seviye}`);
@@ -51,8 +53,9 @@ function takvimKur(kok, { kayitlariAl, gunSecildi }) {
     lejant.append(parca);
   }
 
-  const aylarBaslik = ogeYap("h3", "aylar-baslik", "Son 6 ay");
-  const aylarAciklama = ogeYap("p", "kucuk", "Her ay kaç rüya kaydettiğin, o ay en sık hangi temayı gördüğün ve en sık hangi duyguyu seçtiğin. Bir aya dokununca takvim o aya gider.");
+  const aylarBaslik = ogeYap("h3", "aylar-baslik", D("Son 6 ay", "Last 6 months"));
+  const aylarAciklama = ogeYap("p", "kucuk", D("Her ay kaç rüya kaydettiğin, o ay en sık hangi temayı gördüğün ve en sık hangi duyguyu seçtiğin. Bir aya dokununca takvim o aya gider.",
+    "How many dreams you saved each month, the theme you saw most and the feeling you picked most. Tap a month to move the calendar there."));
   const aylar = ogeYap("ol", "aylar");
 
   kok.replaceChildren(ust, tablo, lejant, ozet, aylarBaslik, aylarAciklama, aylar);
@@ -91,12 +94,12 @@ function takvimKur(kok, { kayitlariAl, gunSecildi }) {
         const hucre = ogeYap("td");
         if (gun) {
           const sayi = sayilar.get(gun) || 0;
-          const etiket = `${gunYazisi(gun)}: ${sayi ? sayi + " rüya" : "rüya yok"}`;
+          const etiket = `${gunYazisi(gun)}: ${sayi ? ruyaSay(sayi) : D("rüya yok", "no dreams")}`;
           const icerik = sayi ? ogeYap("button", `takvim-gun yogunluk-${yogunluk(sayi)}`) : ogeYap("span", "takvim-gun");
           if (sayi) {
             icerik.type = "button";
             icerik.dataset.gun = gun;
-            icerik.title = etiket + ". Rüyaları görmek için dokun.";
+            icerik.title = etiket + D(". Rüyaları görmek için dokun.", ". Tap to see the dreams.");
           }
           icerik.setAttribute("aria-label", etiket);
           if (gun === bugunAnahtari) {
@@ -116,10 +119,11 @@ function takvimKur(kok, { kayitlariAl, gunSecildi }) {
   }
 
   function ayOzetYazisi(o) {
-    if (!o.sayi) return `${AY_ADLARI[o.ay]} ${o.yil}: kayıtlı rüya yok.`;
-    const parcalar = [`${AY_ADLARI[o.ay]} ${o.yil}: ${o.sayi} rüya, ${o.gunSayisi} farklı gün.`];
-    if (o.enSikTema) parcalar.push(`En sık tema: ${TEMALAR.find((t) => t.id === o.enSikTema.id).ad} (${o.enSikTema.sayi}).`);
-    if (o.enSikDuygu) parcalar.push(`En sık duygu: ${duyguAdi(o.enSikDuygu.id)} (${o.enSikDuygu.sayi}).`);
+    if (!o.sayi) return `${AY_ADLARI[o.ay]} ${o.yil}: ` + D("kayıtlı rüya yok.", "no saved dreams.");
+    const parcalar = [`${AY_ADLARI[o.ay]} ${o.yil}: ${ruyaSay(o.sayi)}, ` +
+      D(`${o.gunSayisi} farklı gün.`, o.gunSayisi === 1 ? "on 1 day." : `on ${o.gunSayisi} different days.`)];
+    if (o.enSikTema) parcalar.push(D("En sık tema: ", "Most frequent theme: ") + `${TEMALAR.find((t) => t.id === o.enSikTema.id).ad} (${o.enSikTema.sayi}).`);
+    if (o.enSikDuygu) parcalar.push(D("En sık duygu: ", "Most frequent feeling: ") + `${duyguAdi(o.enSikDuygu.id)} (${o.enSikDuygu.sayi}).`);
     return parcalar.join(" ");
   }
 
@@ -140,11 +144,11 @@ function takvimKur(kok, { kayitlariAl, gunSecildi }) {
       cubuk.style.width = `${(o.sayi / enCok) * 100}%`;
       cubukKutu.append(cubuk);
       cubukKutu.setAttribute("aria-hidden", "true");
-      const sayi = ogeYap("span", "ay-sayi", o.sayi ? `${o.sayi} rüya` : "rüya yok");
+      const sayi = ogeYap("span", "ay-sayi", o.sayi ? ruyaSay(o.sayi) : D("rüya yok", "no dreams"));
       const ayrinti = [];
       if (o.enSikTema) ayrinti.push(TEMALAR.find((t) => t.id === o.enSikTema.id).ad);
       if (o.enSikDuygu) ayrinti.push(duyguAdi(o.enSikDuygu.id));
-      const detay = ogeYap("span", "ay-detay", ayrinti.length ? "En sık: " + ayrinti.join(" · ") : "");
+      const detay = ogeYap("span", "ay-detay", ayrinti.length ? D("En sık: ", "Most frequent: ") + ayrinti.join(" · ") : "");
       dugme.append(ad, cubukKutu, sayi, detay);
       satir.append(dugme);
       return satir;

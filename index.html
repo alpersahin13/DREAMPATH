@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>DreamPath</title>
-  <meta name="description" content="Gördüğün rüyayı yaz, rüyandaki temalara uyan kitap, film, şarkı ve oyunları gör.">
+  <meta name="description" content="Gördüğün rüyayı yaz, rüyandaki temalara uyan kitap, film, şarkı ve oyunları gör." data-en-content="Write down your dream and get books, films, songs and games that match its themes.">
   <link rel="icon" href="icons/ikon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
@@ -19,28 +19,32 @@
   <header class="ust">
     <svg class="ust-ay" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.2A9 9 0 1 0 20.8 15 7.2 7.2 0 0 1 15.5 3.2Z" fill="#f4f0ff"/></svg>
     <h1>DreamPath</h1>
+    <div class="dil-secici" role="group" aria-label="Dil" data-en-aria-label="Language">
+      <button type="button" data-dil="tr" lang="tr" aria-label="Türkçe">TR</button>
+      <button type="button" data-dil="en" lang="en" aria-label="English">ENG</button>
+    </div>
   </header>
 
-  <nav class="sekmeler" aria-label="Bölümler">
+  <nav class="sekmeler" aria-label="Bölümler" data-en-aria-label="Sections">
     <a href="#yaz" data-sekme="yaz">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="M14 6l4 4"/></svg>
-      <span>Yaz</span>
+      <span data-en="Write">Yaz</span>
     </a>
     <a href="#dump" data-sekme="dump">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg>
-      <span>Dump</span>
+      <span data-en="Dump">Rüyalar</span>
     </a>
     <a href="#takvim" data-sekme="takvim">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>
-      <span>Dreamlog</span>
+      <span data-en="Dreamlog">Takvim</span>
     </a>
     <a href="#evren" data-sekme="evren">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="3.5" transform="rotate(-20 12 12)"/></svg>
-      <span>Dreamverse</span>
+      <span data-en="Dreamverse">Evren</span>
     </a>
     <a href="#klasor" data-sekme="klasor">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg>
-      <span>Archive</span>
+      <span data-en="Archive">Arşiv</span>
     </a>
   </nav>
 
@@ -49,7 +53,7 @@
       <div class="gece">
         <div class="gece-yazi">
           <p id="bugun" class="gece-tarih"></p>
-          <h2>Bu gece ne gördün?</h2>
+          <h2 data-en="What did you see tonight?">Bu gece ne gördün?</h2>
         </div>
         <svg class="gece-ay" viewBox="0 0 120 120" aria-hidden="true">
           <circle cx="60" cy="60" r="54" fill="#cdb6ff" opacity="0.12"/>
@@ -67,80 +71,81 @@
           <rect x="9" y="22" width="9" height="9" rx="1" fill="#ffd98a"/><rect x="26" y="22" width="9" height="9" rx="1" fill="#ffd98a"/>
         </svg>
       </div>
-      <p class="giris">Gördüğün rüyayı yaz. Rüyandaki temaları bulup her biri için kitap, film, şarkı ve oyun önereyim.</p>
-      <button type="button" id="yukle" class="ikincil" hidden>Telefona uygulama olarak ekle</button>
-      <p id="ios-ipucu" class="kucuk" hidden>iPhone'da uygulama olarak eklemek için Safari'de Paylaş düğmesine, sonra "Ana Ekrana Ekle"ye dokun.</p>
+      <p class="giris" data-en="Write down the dream you had. I'll find the themes in it and suggest a book, film, song and game for each one.">Gördüğün rüyayı yaz. Rüyandaki temaları bulup her biri için kitap, film, şarkı ve oyun önereyim.</p>
+      <button type="button" id="yukle" class="ikincil" hidden data-en="Add to your phone as an app">Telefona uygulama olarak ekle</button>
+      <p id="ios-ipucu" class="kucuk" hidden data-en="To add it as an app on iPhone, tap the Share button in Safari, then &quot;Add to Home Screen&quot;.">iPhone'da uygulama olarak eklemek için Safari'de Paylaş düğmesine, sonra "Ana Ekrana Ekle"ye dokun.</p>
       <form id="ruya-formu" class="ruya-formu" novalidate>
-        <label for="ruya">Rüyan</label>
+        <label for="ruya" data-en="Your dream">Rüyan</label>
         <div class="bulut">
           <svg class="bulut-sekil" aria-hidden="true" focusable="false"><path class="bulut-dolgu"/><path class="bulut-cizgi"/></svg>
           <textarea id="ruya" name="ruya" rows="7" maxlength="3000"
+            data-en-placeholder="Write inside the cloud. Where were you, who was there, what happened? For example: I was back at my old school and I was late for an exam…"
             placeholder="Bulutun içine yaz. Neredeydin, kimler vardı, ne oldu? Örneğin: Eski okulumdaydım, sınava geç kalmıştım…"></textarea>
         </div>
         <div class="ses-satiri">
           <button type="button" id="ses-dugme" class="ikincil ses-dugme" aria-pressed="false" hidden>
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
-            <span>Sesle yaz</span>
+            <span data-en="Dictate">Sesle yaz</span>
           </button>
-          <button type="button" id="ruya-sil" class="ikincil" hidden>Tamamını sil</button>
+          <button type="button" id="ruya-sil" class="ikincil" hidden data-en="Clear all">Tamamını sil</button>
           <span id="ses-durum" class="kucuk ses-durum" role="status" aria-live="polite"></span>
         </div>
         <p id="sil-durum" class="kucuk sil-durum" role="status" aria-live="polite" hidden>
           <span id="sil-yazi"></span>
-          <button type="button" id="sil-geri" class="ikincil">Geri al</button>
+          <button type="button" id="sil-geri" class="ikincil" data-en="Undo">Geri al</button>
         </p>
-        <p class="kucuk">Yazdığın rüya sadece bu tarayıcıda saklanır.</p>
-        <p id="ses-notu" class="kucuk" hidden>Sesle yazarken konuşman, yazıya çevrilmesi için tarayıcının konuşma tanıma hizmetine gider (Chrome'da Google'a, Safari'de Apple'a). Çıkan metin yine sadece bu tarayıcıda saklanır.</p>
+        <p class="kucuk" data-en="Your dream is stored only in this browser.">Yazdığın rüya sadece bu tarayıcıda saklanır.</p>
+        <p id="ses-notu" class="kucuk" hidden data-en="When you dictate, your speech goes to the browser's speech recognition service to be turned into text (Google in Chrome, Apple in Safari). The text itself is still stored only in this browser.">Sesle yazarken konuşman, yazıya çevrilmesi için tarayıcının konuşma tanıma hizmetine gider (Chrome'da Google'a, Safari'de Apple'a). Çıkan metin yine sadece bu tarayıcıda saklanır.</p>
         <fieldset class="duygu-secimi">
-          <legend>Rüyada en çok ne hissettin? <span class="kucuk">İstersen boş bırak.</span></legend>
+          <legend><span data-en="What did you feel most in the dream?">Rüyada en çok ne hissettin?</span> <span class="kucuk" data-en="You can leave it empty.">İstersen boş bırak.</span></legend>
           <div id="duygu-secenekleri" class="secenekler"></div>
         </fieldset>
-        <button type="submit">Temaları bul</button>
+        <button type="submit" data-en="Find themes">Temaları bul</button>
       </form>
 
       <section id="sonuc" class="sonuc" aria-live="polite" hidden>
         <p id="durum" class="durum"></p>
         <div id="takimyildiz" class="takimyildiz" hidden></div>
         <div id="vurgulu-blok" hidden>
-          <h2 class="ara-baslik">Rüyanda bulduğum kelimeler</h2>
+          <h2 class="ara-baslik" data-en="Words I found in your dream">Rüyanda bulduğum kelimeler</h2>
           <p id="vurgulu" class="vurgulu"></p>
         </div>
         <div id="tema-listesi"></div>
       </section>
 
       <section id="dreamscape" class="dreamscape" aria-labelledby="dreamscape-baslik">
-        <h2 id="dreamscape-baslik">Dreamscape</h2>
-        <p class="kucuk">Yazdığın rüyayı bir resme dönüştür. Önce çizim tarzını seç.</p>
+        <h2 id="dreamscape-baslik" data-en="Dreamscape">Rüya Resmi</h2>
+        <p class="kucuk" data-en="Turn your dream into a picture. Pick a drawing style first.">Yazdığın rüyayı bir resme dönüştür. Önce çizim tarzını seç.</p>
         <fieldset class="stil-secimi">
-          <legend>Çizim tarzı</legend>
+          <legend data-en="Drawing style">Çizim tarzı</legend>
           <div id="stil-secenekleri" class="secenekler"></div>
         </fieldset>
-        <button type="button" id="dreamscape-ciz">Resmini çiz</button>
+        <button type="button" id="dreamscape-ciz" data-en="Draw it">Resmini çiz</button>
         <p id="dreamscape-durum" class="kucuk dreamscape-durum" role="status" aria-live="polite"></p>
         <figure id="dreamscape-sahne" class="dreamscape-sahne" hidden>
           <img id="dreamscape-resim" alt="" width="768" height="768">
         </figure>
         <div id="dreamscape-araclar" class="dreamscape-araclar" hidden>
-          <button type="button" id="dreamscape-yeniden" class="ikincil">Yeniden çiz</button>
-          <a id="dreamscape-ac" class="dugme-baglanti" href="#" target="_blank" rel="noopener">Resmi büyük aç</a>
+          <button type="button" id="dreamscape-yeniden" class="ikincil" data-en="Redraw">Yeniden çiz</button>
+          <a id="dreamscape-ac" class="dugme-baglanti" href="#" target="_blank" rel="noopener" data-en="Open full size">Resmi büyük aç</a>
         </div>
         <details id="dreamscape-tarif-blok" class="dreamscape-tarif" hidden>
-          <summary>Çizime giden tarif</summary>
+          <summary data-en="Prompt sent for the drawing">Çizime giden tarif</summary>
           <p id="dreamscape-tarif" lang="en"></p>
         </details>
-        <p class="kucuk">Resmi bir yapay zekâ modeli çiziyor (<a href="https://pollinations.ai">Pollinations.ai</a>). "Resmini çiz"e bastığında rüyan gönderilmez. Rüyandaki temalardan ve tanıdık kelimelerden kurulan İngilizce bir tarif gider, onu "Çizime giden tarif"te görebilirsin. Ücretsiz serviste aynı ağdan 45 saniyede bir resim çizilebiliyor ve resmin köşesine servisin adı yazılıyor.</p>
+        <p class="kucuk"><span data-en="The picture is drawn by an AI model (">Resmi bir yapay zekâ modeli çiziyor (</span><a href="https://pollinations.ai">Pollinations.ai</a><span data-en="). Your dream is not sent when you press &quot;Draw it&quot;. What goes is an English prompt built from the themes, places, things and events I recognise in it; you can read it under &quot;Prompt sent for the drawing&quot;. The free service draws one picture every 45 seconds per network and puts its name in the corner.">). "Resmini çiz"e bastığında rüyan gönderilmez. Rüyandaki temalardan, yerlerden, nesnelerden ve olaylardan kurulan İngilizce bir tarif gider, onu "Çizime giden tarif"te görebilirsin. Ücretsiz serviste aynı ağdan 45 saniyede bir resim çizilebiliyor ve resmin köşesine servisin adı yazılıyor.</span></p>
       </section>
 
       <section class="mesaj" aria-labelledby="mesaj-baslik">
-        <h2 id="mesaj-baslik">Bir fikrin ya da eksik gördüğün bir şey mi var?</h2>
-        <p class="kucuk">İsim ya da e-posta sormuyorum. Buraya yazdığın mesaj, yukarıya yazdığın rüyadan ayrı gider. Rüyan bu mesajla gönderilmez.</p>
+        <h2 id="mesaj-baslik" data-en="Have an idea, or something you think is missing?">Bir fikrin ya da eksik gördüğün bir şey mi var?</h2>
+        <p class="kucuk" data-en="I don't ask for a name or email. The message you write here is sent on its own, separate from your dream. Your dream is not sent with it.">İsim ya da e-posta sormuyorum. Buraya yazdığın mesaj, yukarıya yazdığın rüyadan ayrı gider. Rüyan bu mesajla gönderilmez.</p>
         <form id="mesaj-formu" class="mesaj-formu" novalidate>
           <input type="hidden" name="access_key" value="32ab6b60-a8a5-4047-9a83-ad994a1d6d71">
           <input type="hidden" name="subject" value="DreamPath mesajı">
           <input type="checkbox" name="botcheck" class="bal-kutusu" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <label for="mesaj">Mesajın</label>
-          <textarea id="mesaj" name="message" rows="4" maxlength="1000" placeholder="Önermemi istediğin bir eser, yanlış eşleşen bir rüya, bulduğun bir hata…"></textarea>
-          <button type="submit">Gönder</button>
+          <label for="mesaj" data-en="Your message">Mesajın</label>
+          <textarea id="mesaj" name="message" rows="4" maxlength="1000" data-en-placeholder="A work you want me to suggest, a dream that matched wrong, a bug you found…" placeholder="Önermemi istediğin bir eser, yanlış eşleşen bir rüya, bulduğun bir hata…"></textarea>
+          <button type="submit" data-en="Send">Gönder</button>
           <p id="mesaj-durum" class="kucuk mesaj-durum" role="status" aria-live="polite"></p>
         </form>
       </section>
@@ -148,57 +153,57 @@
 
     <div class="panel" data-panel="dump" hidden>
       <section class="dump" aria-labelledby="dump-baslik">
-        <h2 id="dump-baslik">Dream Dump</h2>
-        <p class="kucuk">"Temaları bul"a bastığın her rüya burada birikir. Hepsi sadece bu tarayıcıda durur.</p>
-        <p id="dump-bos" class="dump-bos">Henüz kayıtlı bir rüyan yok.</p>
+        <h2 id="dump-baslik" data-en="Dream Dump">Kayıtlı rüyalar</h2>
+        <p class="kucuk" data-en="Every dream you send with &quot;Find themes&quot; collects here. All of them stay only in this browser.">"Temaları bul"a bastığın her rüya burada birikir. Hepsi sadece bu tarayıcıda durur.</p>
+        <p id="dump-bos" class="dump-bos" data-en="You have no saved dreams yet.">Henüz kayıtlı bir rüyan yok.</p>
 
         <div id="dump-filtre" class="filtreler" hidden>
-          <div class="hazir-araliklar" role="group" aria-label="Hazır tarih aralıkları">
-            <button type="button" class="ikincil" data-aralik="7">Son 7 gün</button>
-            <button type="button" class="ikincil" data-aralik="30">Son 30 gün</button>
-            <button type="button" class="ikincil" data-aralik="ay">Bu ay</button>
+          <div class="hazir-araliklar" role="group" aria-label="Hazır tarih aralıkları" data-en-aria-label="Quick date ranges">
+            <button type="button" class="ikincil" data-aralik="7" data-en="Last 7 days">Son 7 gün</button>
+            <button type="button" class="ikincil" data-aralik="30" data-en="Last 30 days">Son 30 gün</button>
+            <button type="button" class="ikincil" data-aralik="ay" data-en="This month">Bu ay</button>
           </div>
           <div class="filtre-izgara">
-            <label>Başlangıç <input type="date" id="filtre-bas"></label>
-            <label>Bitiş <input type="date" id="filtre-son"></label>
-            <label>Tema <select id="filtre-tema"></select></label>
-            <label>Duygu <select id="filtre-duygu"></select></label>
+            <label><span data-en="From">Başlangıç</span> <input type="date" id="filtre-bas"></label>
+            <label><span data-en="To">Bitiş</span> <input type="date" id="filtre-son"></label>
+            <label><span data-en="Theme">Tema</span> <select id="filtre-tema"></select></label>
+            <label><span data-en="Feeling">Duygu</span> <select id="filtre-duygu"></select></label>
           </div>
           <p class="filtre-ozet">
             <span id="filtre-ozet" role="status"></span>
-            <button type="button" id="filtre-temizle" class="ikincil" hidden>Filtreleri temizle</button>
+            <button type="button" id="filtre-temizle" class="ikincil" hidden data-en="Clear filters">Filtreleri temizle</button>
           </p>
         </div>
-        <p id="filtre-bos" class="dump-bos" hidden>Bu filtrelere uyan rüya yok.</p>
+        <p id="filtre-bos" class="dump-bos" hidden data-en="No dreams match these filters.">Bu filtrelere uyan rüya yok.</p>
 
         <ol id="dump-listesi" class="dump-listesi"></ol>
-        <button type="button" id="dump-temizle" class="ikincil" hidden>Hepsini sil</button>
+        <button type="button" id="dump-temizle" class="ikincil" hidden data-en="Delete all">Hepsini sil</button>
       </section>
     </div>
 
     <div class="panel" data-panel="klasor" hidden>
       <section aria-labelledby="klasor-baslik">
-        <h2 id="klasor-baslik">Dream Archive</h2>
-        <p class="kucuk">Önerilerde "Arşive ekle"ye bastığın kitaplar, filmler, şarkılar ve oyunlar burada durur. Hepsi sadece bu tarayıcıda saklanır.</p>
-        <p id="klasor-bos" class="dump-bos">Arşivin boş. Bir rüya yazıp "Temaları bul"a bastıktan sonra beğendiğin önerinin altındaki "Arşive ekle" düğmesine dokun.</p>
+        <h2 id="klasor-baslik" data-en="Dream Archive">Arşiv</h2>
+        <p class="kucuk" data-en="Books, films, songs and games you saved with &quot;Add to archive&quot; stay here. All of them are stored only in this browser.">Önerilerde "Arşive ekle"ye bastığın kitaplar, filmler, şarkılar ve oyunlar burada durur. Hepsi sadece bu tarayıcıda saklanır.</p>
+        <p id="klasor-bos" class="dump-bos" data-en="Your archive is empty. Write a dream, press &quot;Find themes&quot;, then tap &quot;Add to archive&quot; under a suggestion you like.">Arşivin boş. Bir rüya yazıp "Temaları bul"a bastıktan sonra beğendiğin önerinin altındaki "Arşive ekle" düğmesine dokun.</p>
         <div id="klasor-listesi"></div>
       </section>
     </div>
 
     <div class="panel" data-panel="takvim" hidden>
       <section aria-labelledby="takvim-baslik">
-        <h2 id="takvim-baslik">Dreamlog</h2>
-        <p class="kucuk">Rüya kaydettiğin günler renkli. Renk parladıkça o gün daha çok rüya kaydetmişsin. Renkli bir güne dokununca o günün rüyaları Dream Dump'ta açılır.</p>
-        <p id="takvim-bos" class="dump-bos" hidden>Henüz kayıtlı bir rüyan yok. "Temaları bul"a bastığın rüyalar burada günlerine göre işaretlenecek.</p>
+        <h2 id="takvim-baslik" data-en="Dreamlog">Rüya Takvimi</h2>
+        <p class="kucuk" data-en="Days you saved a dream on are coloured. The brighter the colour, the more dreams you saved that day. Tap a coloured day to open that day's dreams in Dream Dump.">Rüya kaydettiğin günler renkli. Renk parladıkça o gün daha çok rüya kaydetmişsin. Renkli bir güne dokununca o günün rüyaları Rüyalar sekmesinde açılır.</p>
+        <p id="takvim-bos" class="dump-bos" hidden data-en="You have no saved dreams yet. Dreams you send with &quot;Find themes&quot; will be marked here on their days.">Henüz kayıtlı bir rüyan yok. "Temaları bul"a bastığın rüyalar burada günlerine göre işaretlenecek.</p>
         <div id="takvim-kutusu" class="takvim"></div>
       </section>
     </div>
 
     <div class="panel" data-panel="evren" hidden>
       <section aria-labelledby="evren-baslik">
-        <h2 id="evren-baslik">Dreamverse</h2>
-        <p class="kucuk">Her altın yıldız bir tema; bir temada ne kadar çok rüya gördüysen yıldızı o kadar büyük. Mor gezegenler rüyalarda seçtiğin duygular. Aynı rüyada birlikte geçen temalar altın çizgiyle, bir temayla o rüyalarda seçtiğin duygu kesik çizgiyle bağlanır; küçük noktalar tek tek rüyaların. Bir yıldızın üzerine gelince ya da dokununca bağlı olduğu her şey öne çıkar.</p>
-        <p id="evren-bos" class="dump-bos" hidden>Dreamverse henüz boş. Teması bulunan ilk rüyanı kaydettiğinde ilk yıldız burada görünecek.</p>
+        <h2 id="evren-baslik" data-en="Dreamverse">Rüya Evreni</h2>
+        <p class="kucuk" data-en="Each gold star is a theme; the more dreams you had with a theme, the bigger its star. Purple planets are the feelings you picked for your dreams. Themes that appear in the same dream are joined by a gold line, and a theme is joined to the feeling you picked in those dreams by a dashed line; the small dots are your single dreams. Hover over or tap a star to bring everything connected to it forward.">Her altın yıldız bir tema; bir temada ne kadar çok rüya gördüysen yıldızı o kadar büyük. Mor gezegenler rüyalarda seçtiğin duygular. Aynı rüyada birlikte geçen temalar altın çizgiyle, bir temayla o rüyalarda seçtiğin duygu kesik çizgiyle bağlanır; küçük noktalar tek tek rüyaların. Bir yıldızın üzerine gelince ya da dokununca bağlı olduğu her şey öne çıkar.</p>
+        <p id="evren-bos" class="dump-bos" hidden data-en="Your Dreamverse is still empty. The first star will appear here when you save your first dream with a theme.">Rüya Evreni henüz boş. Teması bulunan ilk rüyanı kaydettiğinde ilk yıldız burada görünecek.</p>
         <p id="evren-disarida" class="kucuk" hidden></p>
         <div id="evren-kutusu" class="evren"></div>
       </section>
@@ -206,12 +211,12 @@
   </main>
 
   <footer class="alt">
-    <p>Temalar, rüya araştırmalarında kullanılan Tipik Rüyalar Anketi'nden
-      (Nielsen ve ark., 2003, <i>Dreaming</i> 13(4)) seçildi.
-      <a href="https://github.com/alpersahin13/DREAMPATH/blob/main/docs/tema-arastirmasi.md">Kaynaklar ve seçim yöntemi</a></p>
-    <p>Kitap kapakları <a href="https://openlibrary.org">Open Library</a>'den, film afişleri <a href="https://www.themoviedb.org">TMDB</a>'den ve oyun görselleri Steam'den yükleniyor. Bu sitelere sadece görsel isteği gider, rüyan gitmez. Dreamscape resimleri Pollinations.ai'de çiziliyor, oraya rüyan değil İngilizce tarifi gidiyor.</p>
-    <p>Bu ürün TMDB API'sini kullanır, ancak TMDB tarafından onaylanmamış ya da sertifikalandırılmamıştır.</p>
-    <p>DreamPath rüya yorumu yapmaz. Rüyandaki temalara bakıp sana okuyacak, izleyecek, dinleyecek bir şey önerir.</p>
+    <p><span data-en="The themes come from the Typical Dreams Questionnaire used in dream research (Nielsen et al., 2003,">Temalar, rüya araştırmalarında kullanılan Tipik Rüyalar Anketi'nden
+      (Nielsen ve ark., 2003,</span> <i>Dreaming</i> <span data-en="13(4)).">13(4)) seçildi.</span>
+      <a href="https://github.com/alpersahin13/DREAMPATH/blob/main/docs/tema-arastirmasi.md" data-en="Sources and method (in Turkish)">Kaynaklar ve seçim yöntemi</a></p>
+    <p><span data-en="Book covers load from">Kitap kapakları</span> <a href="https://openlibrary.org">Open Library</a><span data-en=", film posters from">'den, film afişleri</span> <a href="https://www.themoviedb.org">TMDB</a><span data-en=" and game images from Steam. Only image requests go to these sites, never your dream. Dreamscape pictures are drawn at Pollinations.ai, which gets an English prompt, not your dream.">'den ve oyun görselleri Steam'den yükleniyor. Bu sitelere sadece görsel isteği gider, rüyan gitmez. Rüya resimleri Pollinations.ai'de çiziliyor, oraya rüyan değil İngilizce tarifi gidiyor.</span></p>
+    <p data-en="This product uses the TMDB API but is not endorsed or certified by TMDB.">Bu ürün TMDB API'sini kullanır, ancak TMDB tarafından onaylanmamış ya da sertifikalandırılmamıştır.</p>
+    <p data-en="DreamPath does not interpret dreams. It looks at the themes in your dream and suggests something to read, watch, listen to or play.">DreamPath rüya yorumu yapmaz. Rüyandaki temalara bakıp sana okuyacak, izleyecek, dinleyecek bir şey önerir.</p>
     <p><a href="https://github.com/alpersahin13/DREAMPATH">GitHub</a></p>
   </footer>
 
@@ -223,10 +228,10 @@
       <p class="tema-aciklama"></p>
       <p class="tema-kelimeler"></p>
       <div class="eserler">
-        <section class="eser-grubu" data-tur="kitap"><h3>Kitaplar</h3><ul></ul></section>
-        <section class="eser-grubu" data-tur="film"><h3>Filmler</h3><ul></ul></section>
-        <section class="eser-grubu" data-tur="sarki"><h3>Şarkılar</h3><ul></ul></section>
-        <section class="eser-grubu" data-tur="oyun"><h3>Oyun</h3><ul></ul></section>
+        <section class="eser-grubu" data-tur="kitap"><h3 data-en="Books">Kitaplar</h3><ul></ul></section>
+        <section class="eser-grubu" data-tur="film"><h3 data-en="Films">Filmler</h3><ul></ul></section>
+        <section class="eser-grubu" data-tur="sarki"><h3 data-en="Songs">Şarkılar</h3><ul></ul></section>
+        <section class="eser-grubu" data-tur="oyun"><h3 data-en="Game">Oyun</h3><ul></ul></section>
       </div>
     </article>
   </template>
@@ -240,7 +245,7 @@
       <span class="eser-kim"></span>
       <p class="eser-not"></p>
       <span class="eser-tema"></span>
-      <button type="button" class="eser-kaydet ikincil" aria-pressed="false">Arşive ekle</button>
+      <button type="button" class="eser-kaydet ikincil" aria-pressed="false" data-en="Add to archive">Arşive ekle</button>
       </div>
     </li>
   </template>
@@ -253,13 +258,16 @@
         <span class="dump-temalar"></span>
         <span class="dump-duygu"></span>
       </button>
-      <button type="button" class="dump-sil ikincil">Sil</button>
+      <button type="button" class="dump-sil ikincil" data-en="Delete">Sil</button>
     </li>
   </template>
 
+  <script src="js/dil.js" defer></script>
   <script src="js/temalar.js" defer></script>
+  <script src="js/temalar-en.js" defer></script>
   <script src="js/eslestir.js" defer></script>
   <script src="js/oneriler.js" defer></script>
+  <script src="js/oneriler-en.js" defer></script>
   <script src="js/veri.js" defer></script>
   <script src="js/takvim.js" defer></script>
   <script src="js/ses.js" defer></script>

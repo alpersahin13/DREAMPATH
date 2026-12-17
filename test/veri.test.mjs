@@ -18,7 +18,7 @@ function sahteDepo(baslangic = {}) {
 
 const ADLAR = ["DEPO", "DUYGULAR", "duyguAdi", "gunAnahtari", "dumpaKayitEkle", "kayitTemalari", "YOK", "dumpFiltrele", "sayimlar", "gunlukSayilar", "ayIzgarasi", "aylikOzet", "eserAnahtari", "eserBul", "klasordeDegistir", "evrenDuzeni", "evrenBoyutu", "ozetle", "takimyildizDuzeni", "TEMALAR"];
 function yukle(depo) {
-  return new Function("localStorage", oku("js/temalar.js") + oku("js/oneriler.js") + oku("js/veri.js") + `; return { ${ADLAR.join(", ")} };`)(depo);
+  return new Function("localStorage", oku("js/dil.js") + oku("js/temalar.js") + oku("js/oneriler.js") + oku("js/veri.js") + `; return { ${ADLAR.join(", ")} };`)(depo);
 }
 
 let hata = 0;

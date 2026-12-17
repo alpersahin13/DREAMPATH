@@ -95,14 +95,14 @@ function arkaPlanYildizlari(boyut) {
   return grup;
 }
 
-const kisaTarih = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", year: "numeric" });
+const kisaTarih = new Intl.DateTimeFormat(YEREL, { day: "numeric", month: "long", year: "numeric" });
 
 // Haritada gösterilebilecek dönemler. gun: bugünden geriye kaç gün; null hepsi.
 const EVREN_DONEMLERI = [
-  { id: "hepsi", ad: "Tümü", gun: null },
-  { id: "30", ad: "Son 30 gün", gun: 30 },
-  { id: "90", ad: "Son 90 gün", gun: 90 },
-  { id: "180", ad: "Son 6 ay", gun: 182 },
+  { id: "hepsi", ad: D("Tümü", "All"), gun: null },
+  { id: "30", ad: D("Son 30 gün", "Last 30 days"), gun: 30 },
+  { id: "90", ad: D("Son 90 gün", "Last 90 days"), gun: 90 },
+  { id: "180", ad: D("Son 6 ay", "Last 6 months"), gun: 182 },
 ];
 
 // İki nokta arasında hafif kavisli bir yol ve yolun orta noktası. Kavis yönü kimlikten gelir,
@@ -124,7 +124,7 @@ function kavisliYol(a, b, anahtar) {
 // temaOnerileri(id): o temanın önerilerini göster. ruyaAc(id): rüyayı aç.
 function evrenKur(kok, { kayitlariAl, temaRuyalari, duyguRuyalari, temaOnerileri, ruyaAc }) {
   let boyut = evrenBoyutu(0);
-  const svg = svgOge("svg", { viewBox: `0 0 ${boyut} ${boyut}`, class: "evren-svg", role: "group", "aria-label": "Dreamverse haritası" });
+  const svg = svgOge("svg", { viewBox: `0 0 ${boyut} ${boyut}`, class: "evren-svg", role: "group", "aria-label": D("Rüya Evreni haritası", "Dreamverse map") });
   // Arka plan haritanın boyu değişmedikçe yeniden çizilmez; böylece her adımda
   // ışıltı animasyonları baştan başlamaz. Değişen her şey "katman"ın içinde.
   const katman = svgOge("g", { class: "evren-katman" });
@@ -143,7 +143,7 @@ function evrenKur(kok, { kayitlariAl, temaRuyalari, duyguRuyalari, temaOnerileri
   const donemKutusu = document.createElement("fieldset");
   donemKutusu.className = "evren-secim";
   const donemBaslik = document.createElement("legend");
-  donemBaslik.textContent = "Dönem";
+  donemBaslik.textContent = D("Dönem", "Period");
   donemKutusu.append(donemBaslik);
   for (const d of EVREN_DONEMLERI) {
     const etiket = document.createElement("label");
@@ -160,10 +160,10 @@ function evrenKur(kok, { kayitlariAl, temaRuyalari, duyguRuyalari, temaOnerileri
   const katmanKutusu = document.createElement("fieldset");
   katmanKutusu.className = "evren-secim";
   const katmanBaslik = document.createElement("legend");
-  katmanBaslik.textContent = "Göster";
+  katmanBaslik.textContent = D("Göster", "Show");
   katmanKutusu.append(katmanBaslik);
   const katmanSecimi = {};
-  for (const [id, ad] of [["duygular", "Duygular"], ["ruyalar", "Rüyalar"]]) {
+  for (const [id, ad] of [["duygular", D("Duygular", "Feelings")], ["ruyalar", D("Rüyalar", "Dreams")]]) {
     const etiket = document.createElement("label");
     const girdi = document.createElement("input");
     girdi.type = "checkbox";
@@ -183,7 +183,7 @@ function evrenKur(kok, { kayitlariAl, temaRuyalari, duyguRuyalari, temaOnerileri
   const donemBos = document.createElement("p");
   donemBos.className = "dump-bos";
   donemBos.hidden = true;
-  donemBos.textContent = "Bu dönemde teması bulunan rüya yok. Daha uzun bir dönem seç.";
+  donemBos.textContent = D("Bu dönemde teması bulunan rüya yok. Daha uzun bir dönem seç.", "No dreams with a theme in this period. Pick a longer one.");
 
   // Harita ve yakınlaştırma düğmeleri.
   const sahne = document.createElement("div");
@@ -207,7 +207,7 @@ function evrenKur(kok, { kayitlariAl, temaRuyalari, duyguRuyalari, temaOnerileri
   const oynat = document.createElement("button");
   oynat.type = "button";
   oynat.className = "ikincil";
-  oynat.textContent = "Oynat";
+  oynat.textContent = D("Oynat", "Play");
   const kaydirici = document.createElement("input");
   kaydirici.type = "range";
   kaydirici.min = "1";
@@ -226,7 +226,7 @@ function evrenKur(kok, { kayitlariAl, temaRuyalari, duyguRuyalari, temaOnerileri
   const yaziliHal = document.createElement("details");
   yaziliHal.className = "evren-yazili";
   const ozet = document.createElement("summary");
-  ozet.textContent = "Haritanın yazılı hâli";
+  ozet.textContent = D("Haritanın yazılı hâli", "The map as text");
   const yaziliListe = document.createElement("ul");
   yaziliHal.append(ozet, yaziliListe);
 
@@ -371,7 +371,7 @@ function evrenKur(kok, { kayitlariAl, temaRuyalari, duyguRuyalari, temaOnerileri
       grup.append(svgOge("circle", { cx: r.x, cy: r.y, r: 9, class: "dokunma" }));
       grup.append(svgOge("circle", { cx: r.x, cy: r.y, r: 5, class: "nokta-isik" }));
       grup.append(svgOge("circle", { cx: r.x, cy: r.y, r: 2.6, class: "nokta" }));
-      dugumYap(grup, `Rüya, ${kisaTarih.format(new Date(kayit.tarih))}: ${ozetle(kayit.metin, 60)}`, "ruya", r.id);
+      dugumYap(grup, D("Rüya, ", "Dream, ") + `${kisaTarih.format(new Date(kayit.tarih))}: ${ozetle(kayit.metin, 60)}`, "ruya", r.id);
       yeniMi(`r|${r.id}`, grup);
       ruyaGrubu.append(grup);
     }
@@ -393,7 +393,7 @@ function evrenKur(kok, { kayitlariAl, temaRuyalari, duyguRuyalari, temaOnerileri
       const yazi = svgOge("text", { x: d.x, y: d.y + r + 15, "text-anchor": "middle" });
       yazi.textContent = duyguAdi(d.id);
       grup.append(yazi);
-      dugumYap(grup, `Duygu: ${duyguAdi(d.id)}, ${adet} rüya`, "duygu", d.id);
+      dugumYap(grup, D("Duygu: ", "Feeling: ") + `${duyguAdi(d.id)}, ${ruyaSay(adet)}`, "duygu", d.id);
       yeniMi(`d|${d.id}`, grup);
       duyguGrubu.append(grup);
     }
@@ -421,7 +421,7 @@ function evrenKur(kok, { kayitlariAl, temaRuyalari, duyguRuyalari, temaOnerileri
         yazi.append(parca);
       });
       grup.append(yazi);
-      dugumYap(grup, `${tema.ad}, ${adet} rüya, ${bagSayisi} temayla bağlı`, "tema", t.id);
+      dugumYap(grup, `${tema.ad}, ${ruyaSay(adet)}, ` + D(`${bagSayisi} temayla bağlı`, `linked to ${bagSayisi} ${bagSayisi === 1 ? "theme" : "themes"}`), "tema", t.id);
       yeniMi(`t|${t.id}`, grup);
       yildizGrubu.append(grup);
     }
@@ -433,7 +433,7 @@ function evrenKur(kok, { kayitlariAl, temaRuyalari, duyguRuyalari, temaOnerileri
 
     const sonKayit = kayitlar[kayitlar.length - 1];
     kaydiriciEtiket.textContent = sonKayit
-      ? `${kisaTarih.format(new Date(sonKayit.tarih))} tarihine kadar ${kayitlar.length} rüya`
+      ? D(`${kisaTarih.format(new Date(sonKayit.tarih))} tarihine kadar ${kayitlar.length} rüya`, `${ruyaSay(kayitlar.length)} up to ${kisaTarih.format(new Date(sonKayit.tarih))}`)
       : "";
     istatistikCiz(kayitlar, sayi, kenar, duyguSayi);
     yaziliCiz(sayi, kenar, duyguSayi, duyguKenar);
@@ -452,14 +452,14 @@ function evrenKur(kok, { kayitlariAl, temaRuyalari, duyguRuyalari, temaOnerileri
 
   function istatistikCiz(kayitlar, sayi, kenar, duyguSayi) {
     const satirlar = [
-      ["Rüya", String(kayitlar.length)],
-      ["Tema", String(sayi.size)],
-      ["Duygu", String(duyguSayi.size)],
-      ["Bağ", String(kenar.size)],
+      [D("Rüya", "Dreams"), String(kayitlar.length)],
+      [D("Tema", "Themes"), String(sayi.size)],
+      [D("Duygu", "Feelings"), String(duyguSayi.size)],
+      [D("Bağ", "Links"), String(kenar.size)],
     ];
     const en = enBaglantili(sayi);
-    if (en) satirlar.push(["En bağlantılı", `${en.tema.ad} (${en.bag})`]);
-    if (kayitlar.length) satirlar.push(["İlk rüya", kisaTarih.format(new Date(kayitlar[0].tarih))]);
+    if (en) satirlar.push([D("En bağlantılı", "Most linked"), `${en.tema.ad} (${en.bag})`]);
+    if (kayitlar.length) satirlar.push([D("İlk rüya", "First dream"), kisaTarih.format(new Date(kayitlar[0].tarih))]);
     istatistik.replaceChildren(...satirlar.map(([ad, deger]) => {
       const kutu = document.createElement("div");
       const dt = document.createElement("dt");
@@ -479,14 +479,14 @@ function evrenKur(kok, { kayitlariAl, temaRuyalari, duyguRuyalari, temaOnerileri
       const duygular = [...duyguKenar].filter(([k]) => k.split("|")[0] === t.id)
         .map(([k, w]) => `${duyguAdi(k.split("|")[1])} (${w})`);
       const satir = document.createElement("li");
-      satir.textContent = `${t.ad}: ${sayi.get(t.id)} rüya.` +
-        (komsuTemalar.length ? ` Birlikte geçtiği temalar: ${komsuTemalar.join(", ")}.` : "") +
-        (duygular.length ? ` Duygular: ${duygular.join(", ")}.` : "");
+      satir.textContent = `${t.ad}: ${ruyaSay(sayi.get(t.id))}.` +
+        (komsuTemalar.length ? D(" Birlikte geçtiği temalar: ", " Appears with: ") + `${komsuTemalar.join(", ")}.` : "") +
+        (duygular.length ? D(" Duygular: ", " Feelings: ") + `${duygular.join(", ")}.` : "");
       return satir;
     });
     for (const d of DUYGULAR.filter((x) => duyguSayi.has(x.id))) {
       const satir = document.createElement("li");
-      satir.textContent = `Duygu, ${d.ad}: ${duyguSayi.get(d.id)} rüya.`;
+      satir.textContent = D("Duygu, ", "Feeling, ") + `${d.ad}: ${ruyaSay(duyguSayi.get(d.id))}.`;
       satirlar.push(satir);
     }
     yaziliListe.replaceChildren(...satirlar);
@@ -525,46 +525,48 @@ function evrenKur(kok, { kayitlariAl, temaRuyalari, duyguRuyalari, temaOnerileri
     if (secili.tur === "tema") {
       const tema = TEMALAR.find((t) => t.id === secili.id);
       const buTema = kayitlar.filter((k) => kayitTemalari(k).includes(tema.id));
-      ust.textContent = "Tema yıldızı";
+      ust.textContent = D("Tema yıldızı", "Theme star");
       baslik.textContent = tema.ad;
-      const parcalar = [`${buTema.length} rüya.`];
+      const parcalar = [`${ruyaSay(buTema.length)}.`];
       if (buTema.length) {
-        parcalar.push(`İlki ${kisaTarih.format(new Date(buTema[0].tarih))}, sonuncusu ${kisaTarih.format(new Date(buTema[buTema.length - 1].tarih))}.`);
+        const ilk = kisaTarih.format(new Date(buTema[0].tarih));
+        const son = kisaTarih.format(new Date(buTema[buTema.length - 1].tarih));
+        parcalar.push(D(`İlki ${ilk}, sonuncusu ${son}.`, `First on ${ilk}, last on ${son}.`));
       }
       const { tema: birlikte, duygu } = sayimlar(buTema);
       birlikte.delete(tema.id);
       birlikte.delete(YOK);
       duygu.delete(YOK);
-      if (birlikte.size) parcalar.push(`Birlikte geçtiği temalar: ${siraliListe(birlikte, temaAdi)}.`);
-      if (duygu.size) parcalar.push(`Seçtiğin duygular: ${siraliListe(duygu, duyguAdi)}.`);
+      if (birlikte.size) parcalar.push(D("Birlikte geçtiği temalar: ", "Appears with: ") + `${siraliListe(birlikte, temaAdi)}.`);
+      if (duygu.size) parcalar.push(D("Seçtiğin duygular: ", "Feelings you picked: ") + `${siraliListe(duygu, duyguAdi)}.`);
       bilgi.textContent = parcalar.join(" ");
       dugmeler.append(
-        dugme("Bu temadaki rüyaları gör", () => temaRuyalari(tema.id)),
-        dugme("Önerilere bak", () => temaOnerileri(tema.id)),
+        dugme(D("Bu temadaki rüyaları gör", "See dreams with this theme"), () => temaRuyalari(tema.id)),
+        dugme(D("Önerilere bak", "See suggestions"), () => temaOnerileri(tema.id)),
       );
     } else if (secili.tur === "duygu") {
       const buDuygu = kayitlar.filter((k) => k.duygu === secili.id);
-      ust.textContent = "Duygu gezegeni";
+      ust.textContent = D("Duygu gezegeni", "Feeling planet");
       baslik.textContent = duyguAdi(secili.id);
       const { tema } = sayimlar(buDuygu);
       tema.delete(YOK);
-      bilgi.textContent = `${buDuygu.length} rüyada bu duyguyu seçtin.` +
-        (tema.size ? ` En sık birlikte geçtiği temalar: ${siraliListe(tema, temaAdi)}.` : "");
-      dugmeler.append(dugme("Bu duygudaki rüyaları gör", () => duyguRuyalari(secili.id)));
+      bilgi.textContent = D(`${buDuygu.length} rüyada bu duyguyu seçtin.`, `You picked this feeling in ${ruyaSay(buDuygu.length)}.`) +
+        (tema.size ? D(" En sık birlikte geçtiği temalar: ", " Themes it appears with most: ") + `${siraliListe(tema, temaAdi)}.` : "");
+      dugmeler.append(dugme(D("Bu duygudaki rüyaları gör", "See dreams with this feeling"), () => duyguRuyalari(secili.id)));
     } else {
       const kayit = kayitlar.find((k) => k.id === secili.id);
       if (!kayit) { secili = null; ayrintiyiCiz(); return; }
-      ust.textContent = "Rüya";
+      ust.textContent = D("Rüya", "Dream");
       baslik.textContent = kisaTarih.format(new Date(kayit.tarih));
       const adlar = kayitTemalari(kayit).map((id) => TEMALAR.find((t) => t.id === id)).filter(Boolean).map((t) => t.ad);
-      bilgi.textContent = ozetle(kayit.metin, 200) + (adlar.length ? ` Temalar: ${adlar.join(", ")}.` : "") +
-        (duyguAdi(kayit.duygu) ? ` Duygu: ${duyguAdi(kayit.duygu)}.` : "");
-      dugmeler.append(dugme("Rüyayı aç", () => ruyaAc(kayit.id)));
+      bilgi.textContent = ozetle(kayit.metin, 200) + (adlar.length ? D(" Temalar: ", " Themes: ") + `${adlar.join(", ")}.` : "") +
+        (duyguAdi(kayit.duygu) ? D(" Duygu: ", " Feeling: ") + `${duyguAdi(kayit.duygu)}.` : "");
+      dugmeler.append(dugme(D("Rüyayı aç", "Open dream"), () => ruyaAc(kayit.id)));
     }
     const kapat = document.createElement("button");
     kapat.type = "button";
     kapat.className = "evren-kapat";
-    kapat.setAttribute("aria-label", "Ayrıntıyı kapat");
+    kapat.setAttribute("aria-label", D("Ayrıntıyı kapat", "Close details"));
     kapat.textContent = "×";
     kapat.addEventListener("click", () => { secili = null; haritayiCiz(); ayrintiyiCiz(); });
     ayrinti.replaceChildren(kapat, ust, baslik, bilgi, dugmeler);
@@ -592,9 +594,9 @@ function evrenKur(kok, { kayitlariAl, temaRuyalari, duyguRuyalari, temaOnerileri
     goruntu.y = oy - goruntu.g / 2;
     goruntuyuUygula();
   }
-  const yakinlas = yakinlikDugmesi("+", "Yakınlaştır", () => olcekle(0.7));
-  const uzaklas = yakinlikDugmesi("−", "Uzaklaştır", () => olcekle(1 / 0.7));
-  const sigdir = yakinlikDugmesi("Sığdır", "Haritanın tamamını göster", () => { goruntu = { x: 0, y: 0, g: boyut }; goruntuyuUygula(); });
+  const yakinlas = yakinlikDugmesi("+", D("Yakınlaştır", "Zoom in"), () => olcekle(0.7));
+  const uzaklas = yakinlikDugmesi("−", D("Uzaklaştır", "Zoom out"), () => olcekle(1 / 0.7));
+  const sigdir = yakinlikDugmesi(D("Sığdır", "Fit"), D("Haritanın tamamını göster", "Show the whole map"), () => { goruntu = { x: 0, y: 0, g: boyut }; goruntuyuUygula(); });
 
   let surukleme = null;
   let suruklendi = false;
@@ -652,7 +654,7 @@ function evrenKur(kok, { kayitlariAl, temaRuyalari, duyguRuyalari, temaOnerileri
   function durdur() {
     if (oynatici) clearInterval(oynatici);
     oynatici = null;
-    oynat.textContent = "Oynat";
+    oynat.textContent = D("Oynat", "Play");
   }
 
   kaydirici.addEventListener("input", () => {
@@ -668,7 +670,7 @@ function evrenKur(kok, { kayitlariAl, temaRuyalari, duyguRuyalari, temaOnerileri
     const azHareket = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     if (azHareket) { kaydirici.value = String(son); haritayiCiz(); return; }
     if (Number(kaydirici.value) >= son) kaydirici.value = "1";
-    oynat.textContent = "Durdur";
+    oynat.textContent = D("Durdur", "Stop");
     haritayiCiz();
     // Her adımda yeni yıldızın belirme animasyonu görünsün diye adımlar çok kısa değil.
     const bekleme = Math.max(260, Math.min(700, 6000 / son));
@@ -748,14 +750,14 @@ function lejantYap() {
     satir.append(s, metin);
     liste.append(satir);
   };
-  ornek((s) => s.append(svgOge("circle", { cx: 14, cy: 10, r: 6, class: "lj-yildiz" })), "Tema yıldızı: büyüdükçe o temada daha çok rüya");
+  ornek((s) => s.append(svgOge("circle", { cx: 14, cy: 10, r: 6, class: "lj-yildiz" })), D("Tema yıldızı: büyüdükçe o temada daha çok rüya", "Theme star: the bigger it is, the more dreams with that theme"));
   ornek((s) => {
     s.append(svgOge("circle", { cx: 14, cy: 10, r: 4.5, class: "lj-gezegen" }));
     s.append(svgOge("ellipse", { cx: 14, cy: 10, rx: 10, ry: 2.8, transform: "rotate(-18 14 10)", class: "lj-halka" }));
-  }, "Duygu gezegeni: rüyada seçtiğin duygu");
-  ornek((s) => s.append(svgOge("circle", { cx: 14, cy: 10, r: 2.6, class: "lj-ruya" })), "Rüya");
-  ornek((s) => s.append(svgOge("path", { d: "M2 14 Q14 2 26 14", class: "lj-bag" })), "Aynı rüyada geçen temalar; kalınlaştıkça daha çok rüyada");
-  ornek((s) => s.append(svgOge("path", { d: "M2 14 Q14 4 26 14", class: "lj-duygu-bag" })), "Tema ile o rüyalarda seçtiğin duygu");
+  }, D("Duygu gezegeni: rüyada seçtiğin duygu", "Feeling planet: the feeling you picked for the dream"));
+  ornek((s) => s.append(svgOge("circle", { cx: 14, cy: 10, r: 2.6, class: "lj-ruya" })), D("Rüya", "Dream"));
+  ornek((s) => s.append(svgOge("path", { d: "M2 14 Q14 2 26 14", class: "lj-bag" })), D("Aynı rüyada geçen temalar; kalınlaştıkça daha çok rüyada", "Themes in the same dream; thicker means more dreams"));
+  ornek((s) => s.append(svgOge("path", { d: "M2 14 Q14 4 26 14", class: "lj-duygu-bag" })), D("Tema ile o rüyalarda seçtiğin duygu", "A theme and the feeling you picked in those dreams"));
   return liste;
 }
 
@@ -767,7 +769,7 @@ function takimyildizCiz(temalar, genislik = 340, yukseklik = 150) {
     viewBox: `0 0 ${genislik} ${yukseklik}`,
     class: "takimyildiz-svg",
     role: "img",
-    "aria-label": "Bu rüyada bulunan temalar: " + adlar.join(", "),
+    "aria-label": D("Bu rüyada bulunan temalar: ", "Themes found in this dream: ") + adlar.join(", "),
   });
 
   // Atlas çizgileri: iç içe iki çember ve iki eksen.

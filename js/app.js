@@ -22,8 +22,8 @@
   // "Bu gece ne gördün?" başlığının üstündeki tarih: "Salı, 16 Aralık".
   const simdi = new Date();
   document.getElementById("bugun").textContent =
-    simdi.toLocaleDateString("tr-TR", { weekday: "long" }) + ", " +
-    simdi.toLocaleDateString("tr-TR", { day: "numeric", month: "long" });
+    simdi.toLocaleDateString(YEREL, { weekday: "long" }) + ", " +
+    simdi.toLocaleDateString(YEREL, { day: "numeric", month: "long" });
   const temaKalibi = document.getElementById("tema-kalibi");
   const eserKalibi = document.getElementById("eser-kalibi");
   const dumpListesi = document.getElementById("dump-listesi");
@@ -76,7 +76,7 @@
   window.addEventListener("hashchange", () => sekmeyiGoster(hashtenSekme()));
   window.addEventListener("popstate", () => sekmeyiGoster(hashtenSekme()));
 
-  const tarihBicimi = new Intl.DateTimeFormat("tr-TR", {
+  const tarihBicimi = new Intl.DateTimeFormat(YEREL, {
     day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit",
   });
 
@@ -92,9 +92,9 @@
       .map((id) => TEMALAR.find((t) => t.id === id))
       .filter(Boolean)
       .map((t) => t.ad);
-    satir.querySelector(".dump-temalar").textContent = adlar.length ? adlar.join(", ") : "Tema bulunamadı";
+    satir.querySelector(".dump-temalar").textContent = adlar.length ? adlar.join(", ") : D("Tema bulunamadı", "No theme found");
     satir.querySelector(".dump-duygu").textContent = duyguAdi(kayit.duygu);
-    satir.querySelector(".dump-sil").setAttribute("aria-label", "Bu rüyayı sil: " + ozetle(kayit.metin).slice(0, 40));
+    satir.querySelector(".dump-sil").setAttribute("aria-label", D("Bu rüyayı sil: ", "Delete this dream: ") + ozetle(kayit.metin).slice(0, 40));
     return satir;
   }
 
@@ -118,14 +118,14 @@
   function filtreListeleriniDoldur(tum) {
     const sayi = sayimlar(tum);
     secenekleriDoldur(filtreTema, [
-      { deger: "", yazi: "Hepsi" },
+      { deger: "", yazi: D("Hepsi", "All") },
       ...TEMALAR.filter((t) => sayi.tema.has(t.id)).map((t) => ({ deger: t.id, yazi: `${t.ad} (${sayi.tema.get(t.id)})` })),
-      ...(sayi.tema.has(YOK) ? [{ deger: YOK, yazi: `Tema bulunamayan (${sayi.tema.get(YOK)})` }] : []),
+      ...(sayi.tema.has(YOK) ? [{ deger: YOK, yazi: D("Tema bulunamayan", "No theme") + ` (${sayi.tema.get(YOK)})` }] : []),
     ]);
     secenekleriDoldur(filtreDuygu, [
-      { deger: "", yazi: "Hepsi" },
+      { deger: "", yazi: D("Hepsi", "All") },
       ...DUYGULAR.filter((d) => sayi.duygu.has(d.id)).map((d) => ({ deger: d.id, yazi: `${d.ad} (${sayi.duygu.get(d.id)})` })),
-      ...(sayi.duygu.has(YOK) ? [{ deger: YOK, yazi: `Duygu seçilmemiş (${sayi.duygu.get(YOK)})` }] : []),
+      ...(sayi.duygu.has(YOK) ? [{ deger: YOK, yazi: D("Duygu seçilmemiş", "No feeling picked") + ` (${sayi.duygu.get(YOK)})` }] : []),
     ]);
   }
 
@@ -140,8 +140,8 @@
     filtreKutusu.hidden = tum.length === 0;
     filtreBos.hidden = tum.length === 0 || kayitlar.length > 0;
     filtreOzet.textContent = filtreVar
-      ? `${tum.length} rüyadan ${kayitlar.length} tanesi gösteriliyor.`
-      : `${tum.length} rüya kayıtlı.`;
+      ? D(`${tum.length} rüyadan ${kayitlar.length} tanesi gösteriliyor.`, `Showing ${kayitlar.length} of ${tum.length} dreams.`)
+      : D(`${tum.length} rüya kayıtlı.`, tum.length === 1 ? "1 dream saved." : `${tum.length} dreams saved.`);
     filtreTemizle.hidden = !filtreVar;
     dumpTemizle.hidden = tum.length === 0;
   }
@@ -177,7 +177,7 @@
   });
 
   // Formdaki duygu seçenekleri. Sonuncusu "seçmedim" ve baştan seçili; duygu seçmek zorunlu değil.
-  for (const { id, ad } of [...DUYGULAR, { id: "", ad: "Seçmedim" }]) {
+  for (const { id, ad } of [...DUYGULAR, { id: "", ad: D("Seçmedim", "Not sure") }]) {
     const etiket = document.createElement("label");
     etiket.className = "secenek";
     const dugme = document.createElement("input");
@@ -223,7 +223,7 @@
 
   function kaydetDugmesi(dugme, klasorde) {
     dugme.setAttribute("aria-pressed", String(klasorde));
-    dugme.textContent = klasorde ? "Arşivde, çıkar" : "Arşive ekle";
+    dugme.textContent = klasorde ? D("Arşivde, çıkar", "In archive, remove") : D("Arşive ekle", "Add to archive");
   }
 
   // temaId verilirse (klasör sayfasında) eserin hangi temanın önerisi olduğu da yazılır.
@@ -234,11 +234,11 @@
     dugme.dataset.anahtar = anahtar;
     kaydetDugmesi(dugme, DEPO.klasorOku().some((k) => k.anahtar === anahtar));
     const tema = temaId && TEMALAR.find((t) => t.id === temaId);
-    satir.querySelector(".eser-tema").textContent = tema ? "Tema: " + tema.ad : "";
+    satir.querySelector(".eser-tema").textContent = tema ? D("Tema: ", "Theme: ") + tema.ad : "";
     const kapak = satir.querySelector(".eser-kapak");
     if (eser.kapak) {
       kapak.src = eser.kapak;
-      kapak.alt = eser.ad + " kapağı";
+      kapak.alt = D(eser.ad + " kapağı", "Cover of " + eser.ad);
       // Görsel silinmiş ya da internet yoksa boş bir kutu kalmasın.
       kapak.addEventListener("error", () => kapak.remove(), { once: true });
     } else {
@@ -292,7 +292,7 @@
     sarki: [["path", { d: "M9 18V5l11-2v13" }], ["circle", { cx: 6.5, cy: 18, r: 2.5 }], ["circle", { cx: 17.5, cy: 16, r: 2.5 }]],
     oyun: [["rect", { x: 2, y: 7, width: 20, height: 11, rx: 5 }], ["path", { d: "M7 11v3M5.5 12.5h3M16 12h.01M18 14h.01" }]],
   };
-  const TUR_ADLARI = { kitap: "Kitap", film: "Film", sarki: "Şarkı", oyun: "Oyun" };
+  const TUR_ADLARI = D({ kitap: "Kitap", film: "Film", sarki: "Şarkı", oyun: "Oyun" }, { kitap: "Book", film: "Film", sarki: "Song", oyun: "Game" });
 
   // Bir tema kartı: ad, anketteki yüzdesi, açıklama, sonra tür kutucukları.
   // Kutucuğa dokununca o türün önerileri altta listelenir.
@@ -303,20 +303,20 @@
     // T56 2003 anketinde yoktu, sonradan eklendi. O yüzden yüzdesi yok.
     const k = tema.kaynak;
     kart.querySelector(".tema-kaynak").textContent = !k ? ""
-      : k.yuzde == null ? `Ankete sonradan eklenen madde, yüzdesi yok (TDQ ${k.tdq})`
-      : `Ankette bu rüyayı en az bir kez görenler: %${k.yuzde.toLocaleString("tr-TR")} (TDQ ${k.tdq})`;
+      : k.yuzde == null ? D(`Ankete sonradan eklenen madde, yüzdesi yok (TDQ ${k.tdq})`, `Added to the survey later, no percentage (TDQ ${k.tdq})`)
+      : D(`Ankette bu rüyayı en az bir kez görenler: %${k.yuzde.toLocaleString("tr-TR")} (TDQ ${k.tdq})`, `People in the survey who had this dream at least once: ${k.yuzde.toLocaleString("en-GB")}% (TDQ ${k.tdq})`);
     kart.querySelector(".tema-ad").textContent = tema.ad;
     kart.querySelector(".tema-aciklama").textContent = tema.aciklama;
 
     const kelimeler = [...new Set(eslesenler.map((e) => e.kelime))];
     kart.querySelector(".tema-kelimeler").textContent =
-      kelimeler.length ? "Eşleşen kelimeler: " + kelimeler.join(", ") : "";
+      kelimeler.length ? D("Eşleşen kelimeler: ", "Matched words: ") + kelimeler.join(", ") : "";
 
     const oneriler = ONERILER[tema.id] || {};
     const secici = document.createElement("div");
     secici.className = "tur-secici";
     secici.setAttribute("role", "tablist");
-    secici.setAttribute("aria-label", tema.ad + " için öneri türü");
+    secici.setAttribute("aria-label", D(tema.ad + " için öneri türü", "Suggestion type for " + tema.ad));
     const dugmeler = [];
     const gruplar = [];
     for (const tur of TUR_SIRASI) {
@@ -347,7 +347,7 @@
     const liste = document.createElement("div");
     liste.className = "tema-sekmeleri";
     liste.setAttribute("role", "tablist");
-    liste.setAttribute("aria-label", "Rüyandaki temalar");
+    liste.setAttribute("aria-label", D("Rüyandaki temalar", "Themes in your dream"));
     const dugmeler = kartlar.map((kart, i) => {
       kart.setAttribute("role", "tabpanel");
       const dugme = sekmeDugmesi(kart.id + "-dugme", kart.id);
@@ -370,17 +370,18 @@
     takimyildiz.hidden = true;
   }
 
-  function sonucuGoster() {
+  function sonucuGoster(kaydir = true) {
     sonuc.hidden = false;
-    sonuc.scrollIntoView({ block: "start" });
+    if (kaydir) sonuc.scrollIntoView({ block: "start" });
   }
 
   // kaydet: Dream Dump'tan açılan eski bir rüya yeniden kaydedilmez.
-  function ruyayiIsle(metin, kaydet = true) {
+  // kaydir: dil değişip sayfa yenilendiğinde sonuç gösterilir ama sayfa kaymaz.
+  function ruyayiIsle(metin, kaydet = true, kaydir = true) {
     temizle();
 
     if (!metin.trim()) {
-      durum.textContent = "Önce rüyanı yaz.";
+      durum.textContent = D("Önce rüyanı yaz.", "Write your dream first.");
       sonuc.hidden = false;
       kutu.focus();
       return;
@@ -390,14 +391,15 @@
     if (kaydet) dumpaEkle(metin, sonuclar.map((s) => s.tema.id));
 
     if (sonuclar.length === 0) {
-      durum.textContent = "Bu rüyada tanıdığım bir tema bulamadım. Biraz daha ayrıntı yazmayı dene: nerede olduğunu, kimlerin olduğunu, neler olduğunu.";
-      sonucuGoster();
+      durum.textContent = D("Bu rüyada tanıdığım bir tema bulamadım. Biraz daha ayrıntı yazmayı dene: nerede olduğunu, kimlerin olduğunu, neler olduğunu.",
+        "I couldn't find a theme I know in this dream. Try adding more detail: where you were, who was there, what happened.");
+      sonucuGoster(kaydir);
       return;
     }
 
     durum.textContent = sonuclar.length === 1
-      ? "Rüyanda bir tema buldum."
-      : `Rüyanda ${sonuclar.length} tema buldum.`;
+      ? D("Rüyanda bir tema buldum.", "I found one theme in your dream.")
+      : D(`Rüyanda ${sonuclar.length} tema buldum.`, `I found ${sonuclar.length} themes in your dream.`);
     durum.classList.add("baslik");
 
     const araliklar = sonuclar
@@ -412,14 +414,14 @@
     const kartlar = sonuclar.map((s) => temaKarti(s.tema, s.eslesenler));
     if (kartlar.length > 1) temaListesi.append(temaSekmeleri(kartlar, sonuclar.map((s) => s.tema)));
     temaListesi.append(...kartlar);
-    sonucuGoster();
+    sonucuGoster(kaydir);
   }
 
   function temaSec(id) {
     const tema = TEMALAR.find((t) => t.id === id);
     if (!tema) return;
     temizle();
-    durum.textContent = "Seçtiğin tema:";
+    durum.textContent = D("Seçtiğin tema:", "Theme you picked:");
     temaListesi.append(temaKarti(tema, []));
     sonucuGoster();
   }
@@ -474,8 +476,8 @@
     silDugmesiniGuncelle();
     const dumpta = DEPO.dumpOku().some((k) => k.metin === metin.normalize("NFC"));
     silYazi.textContent = dumpta
-      ? "Rüya yazısı silindi. Dream Dump'a kaydedilen hâli orada duruyor."
-      : "Rüya yazısı silindi.";
+      ? D("Rüya yazısı silindi. Rüyalar sekmesine kaydedilen hâli orada duruyor.", "Dream text cleared. The copy saved in Dream Dump is still there.")
+      : D("Rüya yazısı silindi.", "Dream text cleared.");
     silDurum.hidden = false;
     clearTimeout(silZamani);
     silZamani = setTimeout(silDurumunuKapat, 10000);
@@ -528,7 +530,7 @@
   }
 
   dumpTemizle.addEventListener("click", () => {
-    if (!window.confirm("Dream Dump'taki bütün rüyalar silinsin mi? Bu geri alınamaz.")) return;
+    if (!window.confirm(D("Kayıtlı bütün rüyalar silinsin mi? Bu geri alınamaz.", "Delete every dream in Dream Dump? This can't be undone."))) return;
     DEPO.dumpYaz([]);
     dumpCiz();
   });
@@ -547,12 +549,12 @@
   mesajFormu.addEventListener("submit", async (olay) => {
     olay.preventDefault();
     const mesaj = mesajKutusu.value.trim();
-    if (!mesaj) { mesajDurumu("Önce bir şey yaz.", true); mesajKutusu.focus(); return; }
+    if (!mesaj) { mesajDurumu(D("Önce bir şey yaz.", "Write something first."), true); mesajKutusu.focus(); return; }
 
     const veri = new FormData(mesajFormu);
     veri.set("message", mesaj);
     mesajDugme.disabled = true;
-    mesajDurumu("Gönderiliyor…", false);
+    mesajDurumu(D("Gönderiliyor…", "Sending…"), false);
     try {
       const cevap = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
@@ -562,9 +564,9 @@
       const yanit = await cevap.json();
       if (!cevap.ok || !yanit.success) throw new Error("gönderilemedi");
       mesajKutusu.value = "";
-      mesajDurumu("Teşekkürler, mesajın ulaştı.", false);
+      mesajDurumu(D("Teşekkürler, mesajın ulaştı.", "Thanks, your message arrived."), false);
     } catch {
-      mesajDurumu("Mesaj gönderilemedi. Biraz sonra tekrar dener misin?", true);
+      mesajDurumu(D("Mesaj gönderilemedi. Biraz sonra tekrar dener misin?", "The message couldn't be sent. Could you try again in a little while?"), true);
     } finally {
       mesajDugme.disabled = false;
     }
@@ -572,7 +574,7 @@
 
   // Dream Archive: kaydedilen eserler türlerine göre gruplanır, en son eklenen başta.
   const klasorListesi = document.getElementById("klasor-listesi");
-  const TUR_BASLIKLARI = { kitap: "Kitaplar", film: "Filmler", sarki: "Şarkılar", oyun: "Oyunlar" };
+  const TUR_BASLIKLARI = D({ kitap: "Kitaplar", film: "Filmler", sarki: "Şarkılar", oyun: "Oyunlar" }, { kitap: "Books", film: "Films", sarki: "Songs", oyun: "Games" });
 
   function klasorCiz() {
     const kayitlar = DEPO.klasorOku().map((k) => eserBul(k.anahtar)).filter(Boolean);
@@ -631,7 +633,7 @@
     document.getElementById("evren-bos").hidden = haritada > 0;
     const not = document.getElementById("evren-disarida");
     not.hidden = !(haritada > 0 && disarida > 0);
-    not.textContent = `${disarida} rüyada tema bulunamadığı için haritada yok.`;
+    not.textContent = D(`${disarida} rüyada tema bulunamadığı için haritada yok.`, disarida === 1 ? "1 dream isn't on the map because no theme was found in it." : `${disarida} dreams aren't on the map because no theme was found in them.`);
   });
 
   // Yazılan rüya sayfa yenilenince kaybolmasın.
@@ -644,6 +646,14 @@
   });
   dumpCiz();
   sekmeyiGoster(hashtenSekme());
+
+  // Dil düğmesine basılınca sayfa yenilenir; o sırada sonuç açıksa yeni dilde yine açılsın.
+  try {
+    if (sessionStorage.getItem(SONUCU_GOSTER)) {
+      sessionStorage.removeItem(SONUCU_GOSTER);
+      if (kutu.value.trim()) ruyayiIsle(kutu.value.normalize("NFC"), false, false);
+    }
+  } catch { /* sessionStorage yoksa sonuç yeniden gösterilmez */ }
 
   // Telefona uygulama olarak ekleme. Service worker dosyaları saklar,
   // böylece ana ekrandan açılan uygulama internet yokken de çalışır.

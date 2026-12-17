@@ -14,13 +14,19 @@ function metneEkle(mevcut, eklenen) {
   return (mevcut + ayrac + yeni).slice(0, RUYA_EN_UZUN);
 }
 
-const SES_HATALARI = {
+const SES_HATALARI = D({
   "not-allowed": "Mikrofon izni verilmedi. Tarayıcının adres çubuğundaki izinlerden açabilirsin.",
   "service-not-allowed": "Bu tarayıcı sesle yazmaya izin vermiyor.",
   "no-speech": "Ses duyamadım. Tekrar dokunup konuşabilirsin.",
   "audio-capture": "Mikrofon bulunamadı.",
   network: "Sesi yazıya çevirmek için internet gerekiyor.",
-};
+}, {
+  "not-allowed": "Microphone permission wasn't given. You can turn it on in the permissions in the browser's address bar.",
+  "service-not-allowed": "This browser doesn't allow dictation.",
+  "no-speech": "I couldn't hear anything. Tap again and speak.",
+  "audio-capture": "No microphone found.",
+  network: "Turning speech into text needs an internet connection.",
+});
 
 // kutu: rüya metni. dugme: başlat/durdur. durum: kısa durum yazısı.
 // gorunurler: destek varsa gösterilecek öğeler. degisti(metin): metin değişince.
@@ -38,12 +44,12 @@ function sesliYazmaKur({ kutu, dugme, durum, gorunurler = [], degisti = () => {}
 
   function gorunum(dinliyor) {
     dugme.setAttribute("aria-pressed", String(dinliyor));
-    dugmeYazisi.textContent = dinliyor ? "Durdur" : "Sesle yaz";
+    dugmeYazisi.textContent = dinliyor ? D("Durdur", "Stop") : D("Sesle yaz", "Dictate");
   }
 
   function baslat() {
     tanima = new Tanima();
-    tanima.lang = "tr-TR";
+    tanima.lang = D("tr-TR", "en-US");
     tanima.continuous = true;
     tanima.interimResults = true;
     baslangic = kutu.value;
@@ -58,23 +64,23 @@ function sesliYazmaKur({ kutu, dugme, durum, gorunurler = [], degisti = () => {}
     });
     tanima.addEventListener("error", (olay) => {
       hataOldu = true;
-      durum.textContent = SES_HATALARI[olay.error] || "Sesle yazma durdu. Tekrar deneyebilirsin.";
+      durum.textContent = SES_HATALARI[olay.error] || D("Sesle yazma durdu. Tekrar deneyebilirsin.", "Dictation stopped. You can try again.");
     });
     tanima.addEventListener("end", () => {
       tanima = null;
       gorunum(false);
-      if (!hataOldu) durum.textContent = "Kayıt durdu. İstersen metni elle düzeltebilirsin.";
+      if (!hataOldu) durum.textContent = D("Kayıt durdu. İstersen metni elle düzeltebilirsin.", "Recording stopped. You can fix the text by hand if you like.");
     });
 
     try {
       tanima.start();
     } catch {
       tanima = null;
-      durum.textContent = "Sesle yazma başlatılamadı.";
+      durum.textContent = D("Sesle yazma başlatılamadı.", "Dictation couldn't start.");
       return;
     }
     gorunum(true);
-    durum.textContent = "Dinliyorum. Bitince Durdur'a dokun.";
+    durum.textContent = D("Dinliyorum. Bitince Durdur'a dokun.", "Listening. Tap Stop when you're done.");
   }
 
   function durdur() {

@@ -83,11 +83,11 @@ function kayitTemalari(kayit) {
 // Rüyadaki duygu. Kullanıcı seçer, uygulama tahmin etmez. Beş kategori
 // Hall/Van de Castle kodlama sisteminden: https://dreams.ucsc.edu/Coding/
 const DUYGULAR = [
-  { id: "ofke", ad: "Öfke" },
-  { id: "kaygi", ad: "Kaygı" },
-  { id: "uzuntu", ad: "Üzüntü" },
-  { id: "saskinlik", ad: "Şaşkınlık" },
-  { id: "mutluluk", ad: "Mutluluk" },
+  { id: "ofke", ad: D("Öfke", "Anger") },
+  { id: "kaygi", ad: D("Kaygı", "Anxiety") },
+  { id: "uzuntu", ad: D("Üzüntü", "Sadness") },
+  { id: "saskinlik", ad: D("Şaşkınlık", "Surprise") },
+  { id: "mutluluk", ad: D("Mutluluk", "Happiness") },
 ];
 
 function duyguAdi(id) {
@@ -208,8 +208,10 @@ function aylikOzet(kayitlar, sonTarih = new Date(), kacAy = 6) {
 
 // Klasör. Eser, türü, adı ve sahibiyle tanınıyor. Klasörde sadece bu anahtar duruyor;
 // kapak ve yıl gibi bilgiler her seferinde ONERILER'den okunuyor.
+// İngilizce arayüzde eserin adı ve sahibi çevrilir (js/oneriler-en.js); anahtar değişmesin
+// diye Türkçe hâlinden kurulan anahtar eser.anahtar'da saklanır.
 function eserAnahtari(tur, eser) {
-  return `${tur}|${eser.ad}|${eser.kim}`;
+  return eser.anahtar || `${tur}|${eser.ad}|${eser.kim}`;
 }
 
 // Anahtardan eseri ve hangi temanın önerisi olduğunu bulur. Bulamazsa null.
