@@ -1,20 +1,21 @@
 // Dreamscape: yazılan rüyadan bir resim çizdirir.
 // Resmi Pollinations.ai'nin ücretsiz, anahtarsız görsel servisi çiziyor (bir yapay zekâ
 // modeli). Bu servis Türkçe metni anlamadığı için rüya metni gönderilmiyor. Rüyadaki
-// temalar ve tanıdık kelimeler buradaki tablolarla İngilizce bir tarife çevriliyor,
+// temalar, tanıdık kelimeler ve olaylar buradaki tablolarla İngilizce bir tarife çevriliyor,
 // servise sadece bu tarif gidiyor. Tarif sayfada "Çizime giden tarif" altında görünüyor.
 //
-// Bu dosya sayfada temalar.js, eslestir.js ve veri.js'ten SONRA yüklenmeli:
-// TEMALAR, eslestir(), kelimelereAyir() ve DUYGULAR orada tanımlı.
+// Bu dosya sayfada dil.js, temalar.js, eslestir.js, eslestir-en.js ve veri.js'ten SONRA
+// yüklenmeli: D(), TEMALAR, eslestir(), ruyaEslestir(), kelimelereAyir(), ingilizceKelimeler()
+// ve DUYGULAR orada tanımlı.
 
 const DREAMSCAPE_STILLERI = [
-  { id: "suluboya", ad: "Suluboya",
+  { id: "suluboya", ad: D("Suluboya", "Watercolour"),
     en: "Watercolor painting, soft translucent washes of pigment, visible paper texture, colors bleeding into each other, loose brushwork" },
-  { id: "kursun-kalem", ad: "Kurşun kalem eskizi",
+  { id: "kursun-kalem", ad: D("Kurşun kalem eskizi", "Pencil sketch"),
     en: "Graphite pencil sketch on paper, monochrome grey, cross-hatching, visible pencil strokes, sketchbook drawing", renksiz: true },
-  { id: "surrealist", ad: "Sürrealist yağlı boya",
+  { id: "surrealist", ad: D("Sürrealist yağlı boya", "Surrealist oil painting"),
     en: "Surrealist oil painting on canvas, thick visible brushstrokes, impossible dreamlike perspective, melting and floating forms, in the spirit of 1930s surrealism" },
-  { id: "minimal", ad: "Minimal çizgi illüstrasyonu",
+  { id: "minimal", ad: D("Minimal çizgi illüstrasyonu", "Minimal line drawing"),
     en: "Minimal line illustration, thin continuous black lines on a plain off-white background, lots of empty space, no shading, no color", renksiz: true },
 ];
 
@@ -78,118 +79,294 @@ const TEMA_SAHNELERI = {
   "kotu-guc": "a dark demonic presence looming in smoke",
 };
 
-// Rüyada sık geçen kelimeler. Kök kelimenin başıyla eşleşir. "=" ile başlayan kökler
-// sadece kelimenin tam kendisiyle eşleşir, çünkü kısa kökler başka kelimeleri de yakalardı:
-// "ev" → "evet", "oda" → "odak", "kar" → "kardeş", "ay" → "ayna", "kurt" → "kurtar".
+// Rüyada sık geçen yerler, nesneler, canlılar: [İngilizcesi, Türkçe kökler, İngilizce kökler].
+// Kök kelimenin başıyla eşleşir. "=" ile başlayan kökler sadece kelimenin tam kendisiyle
+// eşleşir, çünkü kısa kökler başka kelimeleri de yakalardı: "ev" → "evet", "oda" → "odak",
+// "kar" → "kardeş", "ay" → "ayna", "kurt" → "kurtar"; "plane" → "planet", "car" → "card".
 const DREAMSCAPE_SOZLUK = [
-  ["a house", ["=ev", "=evde", "=eve", "=evden", "=evin", "=evi", "evim", "evimiz"]],
-  ["a room", ["=oda", "odada", "odaya", "odadan", "odam", "odanın", "odası"]],
-  ["a school", ["okul"]],
-  ["the sea", ["deniz"]],
-  ["the ocean", ["okyanus"]],
-  ["a forest", ["orman"]],
-  ["mountains", ["=dağ", "=dağa", "=dağda", "=dağın", "dağlar", "dağdan"]],
-  ["a city", ["şehir", "şehr"]],
-  ["a street", ["sokak", "sokağ"]],
-  ["a road", ["=yol", "yolda", "yolun", "=yola", "yoldan"]],
-  ["a car", ["araba"]],
-  ["a train", ["tren"]],
-  ["an airplane", ["uçak", "uçağ"]],
-  ["a bus", ["otobüs"]],
-  ["a ship", ["gemi"]],
-  ["a small boat", ["tekne", "kayık", "=sandal"]],
-  ["a bridge", ["köprü"]],
-  ["a river", ["nehir", "nehr", "ırmak"]],
-  ["a lake", ["=göl", "gölde", "=göle", "gölün"]],
-  ["an island", ["=ada", "adada", "adaya"]],
-  ["a beach", ["sahil", "kumsal"]],
-  ["a desert", ["çöl"]],
-  ["a cave", ["mağara"]],
-  ["a castle", ["kale", "şato"]],
-  ["a tower", ["kule"]],
-  ["ruins", ["harabe", "yıkıntı"]],
-  ["a garden", ["bahçe"]],
-  ["a tree", ["ağaç", "ağac"]],
-  ["flowers", ["çiçek"]],
-  ["rain", ["yağmur"]],
-  ["snow", ["=kar", "karlar", "=karda", "=karla"]],
-  ["clouds", ["bulut"]],
-  ["a rainbow", ["gökkuşağ"]],
-  ["the sky", ["gökyüz"]],
-  ["the sun", ["güneş"]],
-  ["the moon", ["=ay", "=aya", "=ayda", "dolunay"]],
-  ["stars", ["yıldız"]],
-  ["night", ["gece"]],
-  ["darkness", ["karanlık"]],
-  ["light", ["ışık"]],
-  ["fire", ["ateş"]],
-  ["water", ["=su", "suyun", "=suya", "=suda", "sular"]],
-  ["ice", ["=buz", "buzlar"]],
-  ["a door", ["kapı"]],
-  ["a window", ["pencere"]],
-  ["stairs", ["merdiven"]],
-  ["a corridor", ["koridor"]],
-  ["an elevator", ["asansör"]],
-  ["a hospital", ["hastane"]],
-  ["a library", ["kütüphane"]],
-  ["a hotel", ["otel"]],
-  ["a station", ["istasyon"]],
-  ["an airport", ["havaalan", "havalimanı"]],
-  ["a labyrinth", ["labirent"]],
-  ["a graveyard", ["mezarlık"]],
-  ["a wedding", ["düğün", "gelinlik"]],
-  ["a party", ["parti"]],
-  ["music", ["müzik"]],
-  ["dancing", ["dans"]],
-  ["a book", ["kitap"]],
-  ["a phone", ["telefon"]],
-  ["a mirror", ["ayna"]],
-  ["a clock", ["saat"]],
-  ["a key", ["anahtar"]],
-  ["a mask", ["maske"]],
-  ["toys", ["oyuncak"]],
-  ["balloons", ["balon"]],
-  ["a candle", ["=mum", "mumlar"]],
-  ["a ghost", ["hayalet"]],
-  ["wings", ["kanat"]],
-  ["blood", ["=kan", "=kana", "=kanı", "kanlı", "kanlar"]],
-  ["gold", ["=altın", "altınlar"]],
-  ["a cat", ["kedi"]],
-  ["a dog", ["köpek", "köpeğ"]],
-  ["a horse", ["=at", "=atı", "atlar"]],
-  ["birds", ["kuş"]],
-  ["fish", ["balık"]],
-  ["a wolf", ["=kurt", "kurtlar", "kurdu", "=kurda"]],
-  ["a grandmother", ["babaanne", "anneanne", "=nine", "ninem"]],
-  ["a grandfather", ["dede"]],
-  ["a mother", ["anne"]],
-  ["a father", ["baba"]],
-  ["a sibling", ["kardeş"]],
-  ["a baby", ["bebek", "bebeğ"]],
-  ["a child", ["çocuk", "çocuğ"]],
-  ["a friend", ["arkadaş"]],
-  ["a teacher", ["öğretmen"]],
-  ["a crowd", ["kalabalık"]],
-  ["a stranger", ["yabancı"]],
-  ["an old person", ["yaşlı"]],
-  ["the police", ["polis"]],
-  ["soldiers", ["asker"]],
-  ["a doctor", ["doktor"]],
-  ["a king", ["kral"]],
+  ["a house", ["=ev", "=evde", "=eve", "=evden", "=evin", "=evi", "evim", "evimiz", "evdeyd", "evdeyk"], ["house", "=home"]],
+  ["a room", ["=oda", "odada", "odaya", "odadan", "odam", "odanın", "odası"], ["=room", "=rooms"]],
+  ["a school", ["okul"], ["school"]],
+  ["a building", ["bina"], ["building"]],
+  ["a roof", ["=çatı", "çatıda", "çatıya", "çatıdan", "çatının", "çatısı"], ["=roof", "rooftop"]],
+  ["a wall", ["duvar"], ["=wall", "=walls"]],
+  ["a ceiling", ["tavan"], ["ceiling"]],
+  ["a bed", ["yatak", "yatağ"], ["=bed"]],
+  ["the sea", ["deniz"], ["=sea", "=seas", "seaside"]],
+  ["the ocean", ["okyanus"], ["ocean"]],
+  ["a forest", ["orman"], ["forest", "=woods"]],
+  ["mountains", ["=dağ", "=dağa", "=dağda", "=dağın", "dağlar", "dağdan"], ["mountain"]],
+  ["a city", ["şehir", "şehr"], ["=city", "cities"]],
+  ["a street", ["sokak", "sokağ"], ["street"]],
+  ["a road", ["=yol", "yolda", "yolun", "=yola", "yoldan"], ["=road", "=roads"]],
+  ["a car", ["araba"], ["=car", "=cars"]],
+  ["a train", ["tren"], ["=train", "=trains"]],
+  ["an airplane", ["uçak", "uçağ"], ["=plane", "=planes", "airplane", "aeroplane"]],
+  ["a bus", ["otobüs"], ["=bus", "buses"]],
+  ["a ship", ["gemi"], ["=ship", "=ships"]],
+  ["a small boat", ["tekne", "kayık", "=sandal"], ["=boat", "=boats", "canoe", "rowboat"]],
+  ["a bridge", ["köprü"], ["bridge"]],
+  ["a river", ["nehir", "nehr", "ırmak"], ["river"]],
+  ["a lake", ["=göl", "gölde", "=göle", "gölün"], ["=lake", "=lakes"]],
+  ["an island", ["=ada", "adada", "adaya"], ["island"]],
+  ["a beach", ["sahil", "kumsal"], ["beach", "=shore"]],
+  ["a desert", ["çöl"], ["=desert", "=deserts"]],
+  ["a cave", ["mağara"], ["=cave", "=caves", "cavern"]],
+  ["a castle", ["kale", "şato"], ["castle"]],
+  ["a tower", ["kule"], ["tower"]],
+  ["ruins", ["harabe", "yıkıntı"], ["ruin"]],
+  ["a garden", ["bahçe"], ["garden"]],
+  ["a tree", ["ağaç", "ağac"], ["=tree", "=trees"]],
+  ["flowers", ["çiçek"], ["flower"]],
+  ["rain", ["yağmur"], ["=rain", "raining", "rained"]],
+  ["snow", ["=kar", "karlar", "=karda", "=karla"], ["=snow", "snowing", "snowy"]],
+  ["clouds", ["bulut"], ["cloud"]],
+  ["a rainbow", ["gökkuşağ"], ["rainbow"]],
+  ["the sky", ["gökyüz"], ["=sky", "=skies"]],
+  ["the sun", ["güneş"], ["=sun", "sunlight", "sunny"]],
+  ["the moon", ["=ay", "=aya", "=ayda", "dolunay"], ["=moon", "moonlight"]],
+  ["stars", ["yıldız"], ["=star", "=stars", "starry"]],
+  ["night", ["gece"], ["=night", "=nights", "nighttime"]],
+  ["darkness", ["karanlık"], ["=dark", "darkness"]],
+  ["light", ["ışık"], ["=light", "=lights"]],
+  ["fire", ["ateş"], ["=fire", "=fires", "flames"]],
+  ["water", ["=su", "suyun", "=suya", "=suda", "sular"], ["water"]],
+  ["ice", ["=buz", "buzlar"], ["=ice", "=icy"]],
+  ["a door", ["kapı"], ["=door", "=doors", "doorway"]],
+  ["a window", ["pencere"], ["window"]],
+  ["stairs", ["merdiven"], ["stair"]],
+  ["a corridor", ["koridor"], ["corridor", "hallway"]],
+  ["an elevator", ["asansör"], ["elevator", "=lift"]],
+  ["a hospital", ["hastane"], ["hospital"]],
+  ["a library", ["kütüphane"], ["library"]],
+  ["a hotel", ["otel"], ["hotel"]],
+  ["a station", ["istasyon"], ["station"]],
+  ["an airport", ["havaalan", "havalimanı"], ["airport"]],
+  ["a labyrinth", ["labirent"], ["labyrinth", "=maze"]],
+  ["a graveyard", ["mezarlık"], ["graveyard", "cemetery"]],
+  ["a wedding", ["düğün", "gelinlik"], ["wedding"]],
+  ["a party", ["parti"], ["=party", "=parties"]],
+  ["music", ["müzik"], ["music"]],
+  ["dancing", ["dans"], ["danc"]],
+  ["a book", ["kitap"], ["=book", "=books"]],
+  ["a phone", ["telefon"], ["phone"]],
+  ["a mirror", ["ayna"], ["mirror"]],
+  ["a clock", ["saat"], ["=clock", "=clocks"]],
+  ["a key", ["anahtar"], ["=key", "=keys"]],
+  ["a mask", ["maske"], ["=mask", "=masks"]],
+  ["toys", ["oyuncak"], ["=toy", "=toys"]],
+  ["balloons", ["balon"], ["balloon"]],
+  ["a candle", ["=mum", "mumlar"], ["candle"]],
+  ["a ghost", ["hayalet"], ["ghost"]],
+  ["wings", ["kanat"], ["=wing", "=wings"]],
+  ["blood", ["=kan", "=kana", "=kanı", "kanlı", "kanlar"], ["blood"]],
+  ["gold", ["=altın", "altınlar"], ["=gold", "golden"]],
+  ["a cat", ["kedi"], ["=cat", "=cats", "kitten"]],
+  ["a dog", ["köpek", "köpeğ"], ["=dog", "=dogs", "puppy"]],
+  ["a horse", ["=at", "=atı", "atlar"], ["horse"]],
+  ["birds", ["kuş"], ["=bird", "=birds"]],
+  ["fish", ["balık"], ["=fish", "fishes"]],
+  ["a wolf", ["=kurt", "kurtlar", "kurdu", "=kurda"], ["=wolf", "wolves"]],
+  ["a grandmother", ["babaanne", "anneanne", "=nine", "ninem"], ["grandmother", "grandma", "granny"]],
+  ["a grandfather", ["dede"], ["grandfather", "grandpa"]],
+  ["a mother", ["anne"], ["mother", "=mom", "=mum"]],
+  ["a father", ["baba"], ["father", "=dad"]],
+  ["a sibling", ["kardeş"], ["brother", "sister", "sibling"]],
+  ["a baby", ["bebek", "bebeğ"], ["=baby", "babies"]],
+  ["a child", ["çocuk", "çocuğ"], ["=child", "children", "=kid", "=kids"]],
+  ["a friend", ["arkadaş"], ["friend"]],
+  ["a teacher", ["öğretmen"], ["teacher"]],
+  ["a crowd", ["kalabalık"], ["crowd"]],
+  ["a stranger", ["yabancı"], ["stranger"]],
+  ["an old person", ["yaşlı"], ["=elderly"]],
+  ["a man", ["adam"], ["=man", "=men", "=guy"]],
+  ["a woman", ["kadın"], ["woman", "women"]],
+  ["the police", ["polis"], ["police", "=cop", "=cops"]],
+  ["soldiers", ["asker"], ["soldier"]],
+  ["a doctor", ["doktor"], ["doctor"]],
+  ["a king", ["kral"], ["=king", "=kings"]],
 ];
+
+// Olayların öznesi olabilen canlılar. "Okulda biri ağlıyordu": ağlayan okul değil, "biri".
+const DREAMSCAPE_CANLILAR = new Set(["a ghost", "a cat", "a dog", "a horse", "birds", "fish", "a wolf", "a grandmother",
+  "a grandfather", "a mother", "a father", "a sibling", "a baby", "a child", "a friend", "a teacher", "a crowd",
+  "a stranger", "an old person", "a man", "a woman", "the police", "soldiers", "a doctor", "a king"]);
 
 // Renkler ayrı tutuluyor: tarifte "Colors: red, blue" diye ayrı bir cümle oluyorlar.
 const DREAMSCAPE_RENKLER = [
-  ["red", ["kırmızı"]],
-  ["blue", ["mavi"]],
-  ["green", ["yeşil"]],
-  ["yellow", ["=sarı"]],
-  ["black", ["siyah"]],
-  ["white", ["beyaz"]],
-  ["purple", ["=mor"]],
-  ["orange", ["turuncu"]],
-  ["pink", ["pembe"]],
+  ["red", ["kırmızı"], ["=red"]],
+  ["blue", ["mavi"], ["blue"]],
+  ["green", ["yeşil"], ["green"]],
+  ["yellow", ["=sarı"], ["yellow"]],
+  ["black", ["siyah"], ["black"]],
+  ["white", ["beyaz"], ["white"]],
+  ["purple", ["=mor"], ["purple"]],
+  ["orange", ["turuncu"], ["=orange"]],
+  ["pink", ["pembe"], ["pink"]],
 ];
+
+// Rüyada olan şeyler: fiiller. Resimde en çok bunlar görünmeli; "okul yıkılıyordu" sadece
+// "bir okul" değil, "yıkılan bir okul" demek.
+//   en    : olayın İngilizcesi, öznenin arkasına eklenir: "a school" + "collapsing into rubble"
+//   kisi  : özne rüyayı gören kişiyse ("yıkılıyordum", "I fell"); yoksa en kullanılır
+//   canli : sadece canlı bir özneye bağlanır ("ağlıyordu" bir okula bağlanmaz)
+//   bos   : cümlede özne yoksa öznenin yerine geçen söz
+//   tr/ing: Türkçe ve İngilizce kökler; haric: sayılmayan kelime başları
+const DREAMSCAPE_OLAYLAR = [
+  { en: "collapsing into rubble", kisi: "collapsing to the ground", bos: "buildings",
+    tr: ["yıkıl", "çöktü", "çöküyor", "çökmüş", "çökece", "göçtü", "göçüyor"], ing: ["collaps", "crumbl", "=caved", "caving"] },
+  { en: "on fire, engulfed in flames", kisi: "surrounded by flames", bos: "everything around",
+    tr: ["yanıyor", "yandı", "yanmış", "yanmaya", "yanarken", "tutuştu", "tutuşmuş"], ing: ["burn", "ablaze"] },
+  { en: "sinking under the water", tr: ["batıyor", "battı", "batmış", "batarken"], ing: ["=sink", "sinking", "=sank", "=sunk"] },
+  { en: "flooded with water", tr: ["taştı", "taşmış", "taşıyordu"], ing: ["flooded", "flooding"], haric: ["taşıyordum"] },
+  { en: "flying through the air", tr: ["uçuyor", "uçtu", "uçmuş", "uçarak", "uçabil", "uçmaya", "uçarken", "süzül"],
+    ing: ["=fly", "flying", "=flew", "=flown", "soar", "hover", "float"] },
+  { en: "falling from a great height", kisi: "falling through the air",
+    tr: ["düşüyor", "düştü", "düşmüş", "düşerken", "düşecek"], ing: ["=fell", "=fall", "falling", "=falls", "fallen", "plung", "plummet", "tumbl"] },
+  { en: "being chased", kisi: "being chased by a shadowy figure", canli: true, tr: ["kovalan"], ing: [] },
+  { en: "chasing someone", kisi: "being chased by a shadowy figure", canli: true, bos: "a shadowy figure",
+    tr: ["koval", "peşimde", "peşimden"], ing: ["chas", "pursu"] },
+  { en: "running away", kisi: "running away in panic", canli: true,
+    tr: ["kaçıyor", "kaçtı", "kaçmaya", "kaçarken", "kaçmış", "koşuyor", "koştu", "koşarken", "koşmaya"],
+    ing: ["=ran", "=run", "running", "escap", "=fled", "flee"] },
+  { en: "drowning", kisi: "drowning under the water", canli: true, tr: ["boğul"], ing: ["drown"] },
+  { en: "swimming", canli: true, tr: ["yüzüyor", "yüzdü", "yüzmeye", "yüzerken", "yüzmüş", "yüzebil"], ing: ["swim", "=swam"] },
+  { en: "exploding in a burst of fire", tr: ["patla", "patlıyor"], ing: ["explod", "explosion"] },
+  { en: "shattering into pieces", tr: ["kırıl", "paramparça", "parçalan"], ing: ["shatter", "=broke", "broken", "smash"] },
+  { en: "melting", tr: ["eriyor", "eridi", "erimiş", "eriyen", "eriyip"], ing: ["melt"] },
+  { en: "shaking violently", kisi: "trembling with fear", tr: ["sallan", "sarsıl", "titriyor", "titredi"], ing: ["shak", "=shook", "trembl"] },
+  { en: "cracking and splitting apart", tr: ["yarıl", "çatla", "çatlıyor"], ing: ["crack", "=split", "splitting"] },
+  { en: "fading away and disappearing", kisi: "lost and wandering alone", tr: ["kaybol"], ing: ["vanish", "disappear", "=faded", "fading"] },
+  { en: "glowing with light", tr: ["parlıyor", "parladı", "ışıldı", "ışıldıyor", "ışıl"], ing: ["glow", "shining", "=shone", "sparkl", "glitter"] },
+  { en: "growing to a gigantic size", tr: ["büyüyor", "büyüdü", "büyümüş", "devleş"], ing: ["=grew", "growing"], haric: ["büyüdüğ"] },
+  { en: "shrinking", tr: ["küçül"], ing: ["shrink", "=shrank", "shrunk"] },
+  { en: "turning to ice", kisi: "frozen still, unable to move", tr: ["dondu", "donmuş"], ing: ["=frozen", "=froze", "freez"] },
+  { en: "screaming", canli: true, tr: ["bağır", "çığlık"], ing: ["scream", "yell", "shout"] },
+  { en: "crying", canli: true, tr: ["ağlıyor", "ağladı", "ağlamış", "ağlamaya", "ağlarken", "gözyaşı"],
+    ing: ["=cry", "crying", "=cried", "sobb", "weep", "=wept", "=tears"] },
+  { en: "laughing", canli: true, tr: ["gülüyor", "güldü", "gülmüş", "gülmeye", "gülerken", "kahkaha", "gülümsü"], ing: ["laugh", "smil"] },
+  { en: "climbing", canli: true, tr: ["tırman"], ing: ["climb"] },
+  { en: "hiding", canli: true, tr: ["saklan", "gizlen"], ing: ["=hid", "=hide", "hiding"] },
+  { en: "fighting", canli: true, tr: ["kavga", "dövüş", "savaşıyor", "savaştı"], ing: ["fight", "=fought", "battl"] },
+  { en: "attacking", kisi: "under attack", canli: true, tr: ["saldır"], ing: ["attack"] },
+  { en: "bleeding", canli: true, tr: ["kanıyor", "kanaması"], ing: ["bleed", "=bled"] },
+  { en: "crashing", tr: ["çarptı", "çarpıyor", "çarpış", "çarpmış"], ing: ["crash", "collid"] },
+  { en: "transforming into something else", tr: ["dönüştü", "dönüşüyor", "dönüşmüş"], ing: ["transform", "=morphed", "morphing"] },
+  { en: "swinging open", tr: ["açıldı", "açılıyor", "açılmış"], ing: [] },
+  { en: "locked shut", kisi: "locked inside", tr: ["kilitlen", "kilitli"], ing: ["locked"] },
+];
+
+// Bir olayın arkasından gelince olayı başka bir anlama çeviren kelimeler: "fell asleep", "grew up".
+const DREAMSCAPE_OLAY_DEGIL = new Set(["asleep", "love", "apart", "up", "out"]);
+
+// Cümleyi bölen bağlaçlar. "okul yıkılıyordu ve ben kaçtım": iki ayrı olay.
+const DREAMSCAPE_BAGLACLAR = new Set(["ve", "sonra", "ama", "fakat", "ancak", "çünkü", "derken", "ardından", "birden",
+  "sonunda", "and", "then", "but", "because", "while", "when", "suddenly", "until", "after", "before", "so"]);
+
+// İngilizcede öznenin rüyayı gören kişi olduğunu gösteren kelimeler.
+const DREAMSCAPE_BEN = new Set(["i", "we"]);
+const DREAMSCAPE_O = new Set(["someone", "somebody", "he", "she", "they", "biri", "birisi", "birileri"]);
+
+// Türkçede fiilin birinci şahıs eki: uçuyor-dum, düş-tüm, kaç-tık, uçuyor-um, koşuyor-uz.
+const BIRINCI_SAHIS = /(?:[dt][ıiuü][mk]|[ıiuü]m|yoruz|[ıiuü]z)$/;
+
+const dreamscapeDili = (metin) => (typeof metinDili === "function" ? metinDili(metin) : "tr");
+
+// Metni kelimelere ayırır: Türkçede js/eslestir.js'teki gibi, İngilizcede js/eslestir-en.js'teki gibi.
+function dreamscapeKelimeleri(metin, dil, sade) {
+  return dil === "en" ? ingilizceKelimeler(metin) : kelimelereAyir(metin, sade);
+}
+
+// Bir kök listesini eşleştirmeye hazırlar: [{ kok, tam }], uzun kök önce, böylece "babaanne"
+// "baba"dan önce denenir. sade: Türkçe karakter kullanılmadan yazılmış metin için kökler
+// de sadeleştirilir (js/eslestir.js'teki gibi).
+function kokHazirla(kokler, dil, sade) {
+  return kokler.map((k) => {
+    const yalin = k.replace(/^=/, "");
+    let kok = dil === "en" ? yalin.toLocaleLowerCase("en") : kucult(yalin);
+    if (dil !== "en" && sade) kok = sadelestir(kok);
+    return { kok, tam: k.startsWith("=") };
+  });
+}
+const kokUyar = (k, x) => (x.tam ? k === x.kok : k.startsWith(x.kok));
+
+// Bir sözlüğü kök listesine çevirir: [{ kok, tam, en }], uzun kök önce.
+function sozlukKokleri(sozluk, sade, dil = "tr") {
+  return sozluk.flatMap(([en, tr, ing = []]) =>
+    kokHazirla(dil === "en" ? ing : tr, dil, sade).map((x) => ({ ...x, en })))
+    .sort((a, b) => b.kok.length - a.kok.length);
+}
+
+// Rüyada geçen tanıdık kelimelerin İngilizcesi, metindeki sıraya göre, tekrarsız.
+function ruyaNesneleri(metin, enFazla = 6, sozluk = DREAMSCAPE_SOZLUK) {
+  const bulunan = [];
+  const dil = dreamscapeDili(metin);
+  const sade = !/[çğıöşüÇĞİÖŞÜ]/.test(metin);
+  const kokler = sozlukKokleri(sozluk, sade, dil);
+  for (const { k } of dreamscapeKelimeleri(metin, dil, sade)) {
+    const uyan = kokler.find((x) => kokUyar(k, x));
+    if (uyan && !bulunan.includes(uyan.en)) bulunan.push(uyan.en);
+    if (bulunan.length >= enFazla) break;
+  }
+  return bulunan;
+}
+
+// Rüyadaki olaylar, öznesiyle birlikte: "a school collapsing into rubble".
+// Metin cümlelere bölünür (nokta, virgül ve "ve", "sonra" gibi bağlaçlar). Her olay aynı
+// cümlede kendinden önceki en yakın isme bağlanır; Türkçede özne fiilden önce gelir,
+// İngilizcede de çoğu zaman öyle. Fiil birinci şahıssa ("düştüm", "I fell") özne kişidir.
+// Dönen: { olaylar: ["a school collapsing into rubble", …], konumlar: Set(kullanılan kelimelerin bas'ı),
+//          isimler: Set(olaylara bağlanan isimler) }
+function ruyaOlaylari(metin, enFazla = 4) {
+  const dil = dreamscapeDili(metin);
+  const sade = dil !== "en" && !/[çğıöşüÇĞİÖŞÜ]/.test(metin);
+  const kelimeler = dreamscapeKelimeleri(metin, dil, sade);
+  const isimKokleri = sozlukKokleri(DREAMSCAPE_SOZLUK, sade, dil);
+  const olayKokleri = DREAMSCAPE_OLAYLAR.map((olay) => ({
+    olay,
+    kokler: kokHazirla(dil === "en" ? olay.ing : olay.tr, dil, sade),
+    haric: kokHazirla(olay.haric || [], dil, sade),
+  }));
+
+  const olaylar = [];
+  const konumlar = new Set();
+  const isimler = new Set();
+  let cumle = []; // bu cümlede şimdiye kadar görülen özneler: { tur: "isim" | "ben" | "o", en, canli, bas }
+
+  kelimeler.forEach((w, i) => {
+    const onceki = kelimeler[i - 1];
+    if (onceki && /[.,;:!?\n]/.test(metin.slice(onceki.son, w.bas))) cumle = [];
+    if (DREAMSCAPE_BAGLACLAR.has(w.k)) { cumle = []; return; }
+    if (dil === "en" && DREAMSCAPE_BEN.has(w.k)) { cumle.push({ tur: "ben" }); return; }
+    if (DREAMSCAPE_O.has(w.k)) { cumle.push({ tur: "o", en: "someone", canli: true, bas: w.bas }); return; }
+
+    const olay = olayKokleri.find((x) => x.kokler.some((kk) => kokUyar(w.k, kk)) && !x.haric.some((h) => kokUyar(w.k, h)));
+    if (olay) {
+      const sonraki = kelimeler[i + 1];
+      const olumsuz = dil === "en" ? ingilizceOlumsuzMu(kelimeler, i)
+        : olay.kokler.some((kk) => kokUyar(w.k, kk) && olumsuzMu(w.k, kk.kok));
+      if (olumsuz || (dil === "en" && sonraki && DREAMSCAPE_OLAY_DEGIL.has(sonraki.k))) return;
+      const o = olay.olay;
+      let yazi;
+      // Türkçede birinci şahıs eki, İngilizcede en yakın özne "I" ise olay kişinin başına geliyor.
+      const ozne = [...cumle].reverse().find((x) => x.tur !== "isim" || !o.canli || x.canli);
+      if (dil !== "en" && BIRINCI_SAHIS.test(w.k)) yazi = `a person ${o.kisi || o.en}`;
+      else if (ozne && ozne.tur === "ben") yazi = `a person ${o.kisi || o.en}`;
+      else if (ozne) {
+        yazi = `${ozne.en} ${o.en}`;
+        konumlar.add(ozne.bas);
+        if (ozne.tur === "isim") isimler.add(ozne.en);
+      } else yazi = `${o.bos || (o.canli ? "someone" : "everything around")} ${o.en}`;
+      konumlar.add(w.bas);
+      if (!olaylar.includes(yazi) && olaylar.length < enFazla) olaylar.push(yazi);
+      return;
+    }
+
+    const isim = isimKokleri.find((x) => kokUyar(w.k, x));
+    if (isim) cumle.push({ tur: "isim", en: isim.en, canli: DREAMSCAPE_CANLILAR.has(isim.en), bas: w.bas });
+  });
+  return { olaylar, konumlar, isimler };
+}
 
 const DUYGU_HAVASI = {
   ofke: "intense and stormy",
@@ -199,38 +376,26 @@ const DUYGU_HAVASI = {
   mutluluk: "joyful and luminous",
 };
 
-// Bir sözlüğü kök listesine çevirir: [{ kok, tam, en }], uzun kök önce, böylece
-// "babaanne" "baba"dan önce denenir. sade: Türkçe karakter kullanılmadan yazılmış metin
-// için kökler de sadeleştirilir (js/eslestir.js'teki gibi).
-function sozlukKokleri(sozluk, sade) {
-  return sozluk.flatMap(([en, kokler]) => kokler.map((k) => {
-    const kok = kucult(k.replace(/^=/, ""));
-    return { kok: sade ? sadelestir(kok) : kok, tam: k.startsWith("="), en };
-  })).sort((a, b) => b.kok.length - a.kok.length);
-}
-
-// Rüyada geçen tanıdık kelimelerin İngilizcesi, metindeki sıraya göre, tekrarsız.
-function ruyaNesneleri(metin, enFazla = 6, sozluk = DREAMSCAPE_SOZLUK) {
-  const bulunan = [];
-  const sade = !/[çğıöşüÇĞİÖŞÜ]/.test(metin);
-  const kokler = sozlukKokleri(sozluk, sade);
-  for (const { k } of kelimelereAyir(metin, sade)) {
-    const uyan = kokler.find((x) => (x.tam ? k === x.kok : k.startsWith(x.kok)));
-    if (uyan && !bulunan.includes(uyan.en)) bulunan.push(uyan.en);
-    if (bulunan.length >= enFazla) break;
-  }
-  return bulunan;
-}
-
 // Resim servisine gidecek İngilizce tarif. Rüya metninin kendisi içinde yok.
+// Sıra: önce rüyadaki olaylar (en önemli kısım), sonra temaların hazır sahneleri arka plan
+// olarak, sonra olaylara bağlanmayan yerler ve nesneler. Bir olay bir temanın kelimesini
+// kullandıysa o temanın hazır sahnesi çıkarılır: "okul yıkılıyordu" sıralı bir sınıf değil.
 function dreamscapeTarifi(metin, stilId, duygu = null) {
   const stil = DREAMSCAPE_STILLERI.find((s) => s.id === stilId) || DREAMSCAPE_STILLERI[0];
   const temiz = (metin || "").normalize("NFC");
-  const sahneler = eslestir(temiz).map((s) => TEMA_SAHNELERI[s.tema.id]).filter(Boolean);
-  const nesneler = ruyaNesneleri(temiz);
+  const bul = typeof ruyaEslestir === "function" ? ruyaEslestir : eslestir;
+  const { olaylar, konumlar, isimler } = ruyaOlaylari(temiz);
+  const sahneler = bul(temiz, 5)
+    .filter((s) => !s.eslesenler.some((e) => konumlar.has(e.bas)))
+    .map((s) => TEMA_SAHNELERI[s.tema.id]).filter(Boolean).slice(0, 3);
+  const nesneler = ruyaNesneleri(temiz).filter((n) => !isimler.has(n));
   const renkler = ruyaNesneleri(temiz, 3, DREAMSCAPE_RENKLER);
   const parcalar = [stil.en + "."];
-  if (sahneler.length) {
+  if (olaylar.length) {
+    parcalar.push(`A dream scene: ${olaylar.join("; ")}.`);
+    if (sahneler.length) parcalar.push(`In the background: ${sahneler.join("; ")}.`);
+    if (nesneler.length) parcalar.push(`Also in the dream: ${nesneler.join(", ")}.`);
+  } else if (sahneler.length) {
     parcalar.push(`A dream scene: ${sahneler.join("; ")}.`);
     if (nesneler.length) parcalar.push(`Also in the dream: ${nesneler.join(", ")}.`);
   } else if (nesneler.length) {
@@ -306,7 +471,7 @@ function dreamscapeKur({ kok, kutu, duyguAl }) {
     const kapali = Boolean(yukleyen) || Date.now() < beklemeSonu;
     cizDugme.disabled = yeniden.disabled = kapali;
     const kalan = Math.ceil((beklemeSonu - Date.now()) / 1000);
-    cizDugme.textContent = !yukleyen && kalan > 0 ? `Yeni çizim için ${kalan} sn` : "Resmini çiz";
+    cizDugme.textContent = !yukleyen && kalan > 0 ? D(`Yeni çizim için ${kalan} sn`, `New drawing in ${kalan} s`) : D("Resmini çiz", "Draw it");
   }
 
   function araVer(saniye) {
@@ -328,7 +493,7 @@ function dreamscapeKur({ kok, kutu, duyguAl }) {
 
   function ciz(yeniDeneme) {
     const metin = kutu.value.trim();
-    if (!metin) { durumYaz("Önce yukarıya rüyanı yaz.", true); kutu.focus(); return; }
+    if (!metin) { durumYaz(D("Önce yukarıya rüyanı yaz.", "Write your dream above first."), true); kutu.focus(); return; }
     if (yukleyen || Date.now() < beklemeSonu) return;
     const stil = DREAMSCAPE_STILLERI.find((x) => x.id === seciliStil()) || DREAMSCAPE_STILLERI[0];
     const tarif = dreamscapeTarifi(metin, stil.id, duyguAl());
@@ -343,14 +508,14 @@ function dreamscapeKur({ kok, kutu, duyguAl }) {
     sahne.hidden = false;
     sahne.classList.add("ciziliyor");
     const baslangic = Date.now();
-    durumYaz("Çiziliyor…");
-    sayac = setInterval(() => durumYaz(`Çiziliyor… ${Math.round((Date.now() - baslangic) / 1000)} sn`), 1000);
+    durumYaz(D("Çiziliyor…", "Drawing…"));
+    sayac = setInterval(() => durumYaz(D("Çiziliyor… ", "Drawing… ") + `${Math.round((Date.now() - baslangic) / 1000)} ` + D("sn", "s")), 1000);
     const zamanAsimi = setTimeout(() => {
       if (yukleyen !== yeni) return;
       yeni.src = "";
       yuklemeyiBitir();
       if (!resim.getAttribute("src")) sahne.hidden = true;
-      durumYaz("Çizim çok uzun sürdü. Biraz sonra tekrar dener misin?", true);
+      durumYaz(D("Çizim çok uzun sürdü. Biraz sonra tekrar dener misin?", "The drawing took too long. Could you try again in a little while?"), true);
       araVer(15);
     }, 120000);
     dugmeleriAyarla();
@@ -359,11 +524,11 @@ function dreamscapeKur({ kok, kutu, duyguAl }) {
       if (yukleyen !== yeni) return;
       clearTimeout(zamanAsimi);
       resim.src = adres;
-      resim.alt = `Rüyandan çizilen resim, ${stil.ad.toLocaleLowerCase("tr-TR")} tarzında.`;
+      resim.alt = D(`Rüyandan çizilen resim, ${stil.ad.toLocaleLowerCase("tr-TR")} tarzında.`, `A picture drawn from your dream, as a ${stil.ad.toLocaleLowerCase("en")}.`);
       ac.href = adres;
       araclar.hidden = false;
       yuklemeyiBitir();
-      durumYaz(`${stil.ad} tarzında çizildi. Beğenmezsen biraz sonra "Yeniden çiz"e basabilirsin.`);
+      durumYaz(D(`${stil.ad} tarzında çizildi. Beğenmezsen biraz sonra "Yeniden çiz"e basabilirsin.`, `Drawn as a ${stil.ad.toLocaleLowerCase("en")}. If you don't like it, you can press "Redraw" in a little while.`));
       araVer(DREAMSCAPE_ARALIK);
     });
     yeni.addEventListener("error", () => {
@@ -371,7 +536,7 @@ function dreamscapeKur({ kok, kutu, duyguAl }) {
       clearTimeout(zamanAsimi);
       yuklemeyiBitir();
       if (!resim.getAttribute("src")) sahne.hidden = true;
-      durumYaz(`Resim çizilemedi. Ücretsiz serviste aynı ağdan ${DREAMSCAPE_ARALIK} saniyede bir resim çizilebiliyor ya da servis şu an yoğun olabilir. Biraz bekleyip tekrar dener misin?`, true);
+      durumYaz(D(`Resim çizilemedi. Ücretsiz serviste aynı ağdan ${DREAMSCAPE_ARALIK} saniyede bir resim çizilebiliyor ya da servis şu an yoğun olabilir. Biraz bekleyip tekrar dener misin?`, `The picture couldn't be drawn. The free service draws one picture every ${DREAMSCAPE_ARALIK} seconds per network, or it may be busy right now. Could you wait a bit and try again?`), true);
       araVer(DREAMSCAPE_ARALIK);
     });
     yeni.referrerPolicy = "strict-origin-when-cross-origin";
