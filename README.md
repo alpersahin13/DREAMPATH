@@ -11,7 +11,7 @@ Gördüğün rüyayı DreamPath'e yazıp bir sonraki kitabını, filmini, şark�
 3. Eşleşen her tema için 3 kitap, 3 film, 3 şarkı ve 1 oyun gösteriyor.
 4. Rüyanda birkaç şey bir arada geçiyorsa en başa bir "Rüyana özel" kartı koyuyor.
 
-Önerileri ben seçeceğim, öneriler için yapay zekâ modeli kullanılmayacak. Yapay zekâ sadece isteğe bağlı Rüya Resmi çiziminde var (aşağıda). Uygulama rüyaları yorumlamayacak, sadece benzer temaları işleyen eserleri gösterecek. Temaları nasıl seçtiğim [docs/tema-arastirmasi.md](docs/tema-arastirmasi.md) dosyasında.
+Önerileri ben seçeceğim, öneriler için yapay zekâ modeli kullanılmayacak. Yapay zekâ sadece isteğe bağlı Rüya Resmi çiziminde var (aşağıda). Uygulama rüyaları yorumlamayacak, sadece benzer temaları işleyen eserleri gösterecek. Temaları nasıl seçtiğim [docs/tema-arastirmasi.md](docs/tema-arastirmasi.md) dosyasında. Benzer rüya günlüklerine bakıp DreamPath'i onlardan nasıl ayırdığım [docs/karsilastirma.md](docs/karsilastirma.md) dosyasında.
 
 ## Bölümler
 
