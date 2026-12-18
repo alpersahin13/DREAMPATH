@@ -110,8 +110,8 @@ const RUYANA_OZEL = [
   { tur: "film", ad: "The Faculty", kim: "Robert Rodriguez", yil: 1998, kapak: "https://upload.wikimedia.org/wikipedia/en/7/79/The_Faculty_movie_poster.jpg", m: ["okul", "uzayli", "kovalanmak"],
     not: "Bir lisede öğretmenler birer birer uzaylıların eline geçiyor.", en: "At a high school, the teachers are taken over by aliens one by one." },
   { tur: "film", ad: "Hababam Sınıfı", kim: "Ertem Eğilmez", yil: 1975, kapak: "https://upload.wikimedia.org/wikipedia/en/2/25/HababamClassTheatricalPoster.jpg", m: ["okul", "gulmek"],
-    not: "Özel bir lisenin yaramaz son sınıfı ve onları yola getirmeye çalışan yeni müdür yardımcısı.",
-    en: "The unruly final-year class of a private high school and the new vice principal who tries to tame them.", enAd: "Hababam Class" },
+    not: "Özel bir lisenin yaramaz son sınıfı ve onları yola getirmeye çalışan öğretmenleri.",
+    en: "The unruly final-year class of a private high school and the teachers who try to tame them.", enAd: "Hababam Class" },
   { tur: "kitap", ad: "Normal İnsanlar", orijinal: "Normal People", kim: "Sally Rooney", yil: 2018, kapak: "https://covers.openlibrary.org/b/id/8794265-M.jpg", m: ["okul", "ask"],
     not: "Aynı lisede başlayan, yıllarca kopup yeniden birleşen bir aşk.", en: "A love that starts at school and keeps breaking off and coming back for years." },
   { tur: "kitap", ad: "Batı Cephesinde Yeni Bir Şey Yok", orijinal: "Im Westen nichts Neues", kim: "Erich Maria Remarque", yil: 1929,
@@ -147,7 +147,7 @@ const RUYANA_OZEL = [
 
   // Deniz ve su
   { tur: "film", ad: "Titanik", orijinal: "Titanic", kim: "James Cameron", yil: 1997, kapak: "https://upload.wikimedia.org/wikipedia/en/1/18/Titanic_%281997_film%29_poster.png", m: ["deniz", "batmak", "ask"],
-    not: "Batan bir gemide başlayıp biten bir aşk.", en: "A love story that begins and ends on a sinking ship." },
+    not: "Gemide tanışan iki yolcunun aşkı. Gemi buzdağına çarpıp batıyor.", en: "Two passengers fall in love on a ship. The ship hits an iceberg and sinks." },
   { ref: "kitap|Moby Dick|Herman Melville", m: ["deniz", "batmak", "vahsi-hayvan"] },
   { ref: "kitap|Pi'nin Yaşamı|Yann Martel", m: ["deniz", "batmak", "vahsi-hayvan"] },
   { ref: "film|The Impossible|J. A. Bayona", m: ["deniz", "sel", "aile", "kaybolmak"] },
