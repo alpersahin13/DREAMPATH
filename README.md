@@ -4,6 +4,12 @@ Rüyasından sonra ne okuyacağını, izleyeceğini ya da dinleyeceğini bilemey
 
 **Canlı link:** https://dreampath-mu.vercel.app/
 
+<p>
+  <img src="docs/ekran/yaz.jpg" width="31%" alt="Yaz sekmesi: bulut biçimli rüya kutusu ve alttaki sekmeler">
+  <img src="docs/ekran/oneriler.jpg" width="31%" alt="Bir rüya için önerilen kitaplar">
+  <img src="docs/ekran/evren.jpg" width="31%" alt="Evren sekmesi: temalar yıldız, duygular gezegen olarak bağlanıyor">
+</p>
+
 ## DreamPath Nasıl çalışıyor?
 
 1. Rüyanı yazıyorsun.
