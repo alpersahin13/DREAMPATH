@@ -2,7 +2,7 @@
 
 Gördüğün rüyayı DreamPath'e yazıp bir sonraki kitabını, filmini, şarkısını veya oyununu bulmak isteyenler için rüyadaki temalara göre elle seçilmiş eserleri eşleşme mantığıyla birlikte öneren günlük.
 
-**Canlı link:** https://alpersahin13.github.io/DREAMPATH/
+**Canlı link:** https://dreampath-mu.vercel.app/
 
 ## DreamPath Nasıl çalışıyor?
 
