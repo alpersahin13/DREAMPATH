@@ -404,6 +404,9 @@ mark {
 .tema-aciklama { margin: 0.25rem 0 0; color: var(--yazi-yumusak); }
 .tema-kelimeler { margin: 0.4rem 0 0; font-size: 0.875rem; color: var(--soluk); }
 .tema-kelimeler:empty { display: none; }
+/* "Rüyana özel" kartı: rüyadaki birkaç şeyi birden paylaşan eserler. */
+.tema-ozel .tema-ad { color: var(--lila-acik); }
+.tema-ozel .eser-tema { color: var(--lila-acik); font-weight: 700; }
 
 /* Tür kutucukları: Kitap, Film, Şarkı, Oyun. Seçilen türün eserleri altta listelenir. */
 .tur-secici { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin: 1.1rem 0 0.9rem; }

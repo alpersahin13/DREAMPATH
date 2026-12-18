@@ -215,6 +215,7 @@ function eserAnahtari(tur, eser) {
 }
 
 // Anahtardan eseri ve hangi temanın önerisi olduğunu bulur. Bulamazsa null.
+// "Rüyana özel" listesindeki yeni eserlerin teması yok (temaId: null).
 function eserBul(anahtar) {
   for (const [temaId, oneriler] of Object.entries(ONERILER)) {
     for (const [tur, liste] of Object.entries(oneriler)) {
@@ -222,7 +223,8 @@ function eserBul(anahtar) {
       if (eser) return { tur, eser, temaId };
     }
   }
-  return null;
+  const ozel = typeof RUYANA_OZEL === "undefined" ? null : RUYANA_OZEL.find((e) => !e.ref && eserAnahtari(e.tur, e) === anahtar);
+  return ozel ? { tur: ozel.tur, eser: ozel, temaId: null } : null;
 }
 
 // Eser klasördeyse çıkarır, değilse en başa ekler. Yeni listeyi döndürür.

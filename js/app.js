@@ -227,14 +227,15 @@
   }
 
   // temaId verilirse (klasör sayfasında) eserin hangi temanın önerisi olduğu da yazılır.
-  function eserSatiri(eser, tur, temaId = null) {
+  // altYazi verilirse onun yerine o yazılır ("Rüyana özel" kartında rüyayla ortak yanı).
+  function eserSatiri(eser, tur, temaId = null, altYazi = "") {
     const satir = eserKalibi.content.firstElementChild.cloneNode(true);
     const anahtar = eserAnahtari(tur, eser);
     const dugme = satir.querySelector(".eser-kaydet");
     dugme.dataset.anahtar = anahtar;
     kaydetDugmesi(dugme, DEPO.klasorOku().some((k) => k.anahtar === anahtar));
     const tema = temaId && TEMALAR.find((t) => t.id === temaId);
-    satir.querySelector(".eser-tema").textContent = tema ? D("Tema: ", "Theme: ") + tema.ad : "";
+    satir.querySelector(".eser-tema").textContent = altYazi || (tema ? D("Tema: ", "Theme: ") + tema.ad : "");
     const kapak = satir.querySelector(".eser-kapak");
     if (eser.kapak) {
       kapak.src = eser.kapak;
@@ -313,20 +314,27 @@
       kelimeler.length ? D("Eşleşen kelimeler: ", "Matched words: ") + kelimeler.join(", ") : "";
 
     const oneriler = ONERILER[tema.id] || {};
+    turSekmeleri(kart, tema.id, tema.ad, (tur) => (oneriler[tur] || []).map((eser) => eserSatiri(eser, tur)));
+    return kart;
+  }
+
+  // Kartın tür kutucukları (Kitap · 3, Film · 3 …) ve altlarındaki listeler.
+  // satirlar(tur): o türün <li> satırları; boşsa o tür kartta gösterilmez.
+  function turSekmeleri(kart, onEk, baslik, satirlar) {
     const secici = document.createElement("div");
     secici.className = "tur-secici";
     secici.setAttribute("role", "tablist");
-    secici.setAttribute("aria-label", D(tema.ad + " için öneri türü", "Suggestion type for " + tema.ad));
+    secici.setAttribute("aria-label", D(baslik + " için öneri türü", "Suggestion type for " + baslik));
     const dugmeler = [];
     const gruplar = [];
     for (const tur of TUR_SIRASI) {
       const grup = kart.querySelector(`.eser-grubu[data-tur="${tur}"]`);
-      const liste = oneriler[tur] || [];
+      const liste = satirlar(tur);
       if (liste.length === 0) { grup.remove(); continue; }
-      grup.querySelector("ul").append(...liste.map((eser) => eserSatiri(eser, tur)));
-      grup.id = `oneri-${tema.id}-${tur}`;
+      grup.querySelector("ul").append(...liste);
+      grup.id = `oneri-${onEk}-${tur}`;
       grup.setAttribute("role", "tabpanel");
-      const dugme = sekmeDugmesi(`oneri-${tema.id}-${tur}-dugme`, grup.id);
+      const dugme = sekmeDugmesi(`oneri-${onEk}-${tur}-dugme`, grup.id);
       grup.setAttribute("aria-labelledby", dugme.id);
       const simge = svgOge("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" });
       for (const [ad, nitelikler] of TUR_SIMGELERI[tur]) simge.append(svgOge(ad, nitelikler));
@@ -339,11 +347,27 @@
       kart.querySelector(".eserler").before(secici);
       sekmeleriBagla(dugmeler, gruplar);
     }
+  }
+
+  // "Rüyana özel" kartı: rüyadaki birkaç şeyi birden paylaşan eserler (js/ruyana-ozel.js).
+  const OZEL_AD = D("Rüyana özel", "Picked for your dream");
+  function ozelKart(ozel) {
+    const kart = temaKalibi.content.firstElementChild.cloneNode(true);
+    kart.id = "tema-ruyana-ozel";
+    kart.classList.add("tema-ozel");
+    kart.querySelector(".tema-ad").textContent = OZEL_AD;
+    kart.querySelector(".tema-kaynak").textContent = "";
+    kart.querySelector(".tema-aciklama").textContent = D(
+      `Rüyanda geçenlere göre seçildi: ${etiketListesi(ozel.etiketler)}.`,
+      `Picked from what happens in your dream: ${etiketListesi(ozel.etiketler)}.`);
+    kart.querySelector(".tema-kelimeler").textContent = "";
+    turSekmeleri(kart, "ruyana-ozel", OZEL_AD, (tur) => (ozel.gruplar[tur] || []).map(({ eser, ortak }) =>
+      eserSatiri(eser, tur, null, D("Rüyanla ortak: ", "In common with your dream: ") + etiketListesi(ortak))));
     return kart;
   }
 
   // Birden çok tema bulunduysa üstte tema sekmeleri; her seferinde bir tema kartı görünür.
-  function temaSekmeleri(kartlar, temalar) {
+  function temaSekmeleri(kartlar, adlar) {
     const liste = document.createElement("div");
     liste.className = "tema-sekmeleri";
     liste.setAttribute("role", "tablist");
@@ -352,7 +376,7 @@
       kart.setAttribute("role", "tabpanel");
       const dugme = sekmeDugmesi(kart.id + "-dugme", kart.id);
       kart.setAttribute("aria-labelledby", dugme.id);
-      dugme.textContent = temalar[i].ad;
+      dugme.textContent = adlar[i];
       return dugme;
     });
     liste.append(...dugmeler);
@@ -389,6 +413,17 @@
 
     const sonuclar = ruyaEslestir(metin);
     if (kaydet) dumpaEkle(metin, sonuclar.map((s) => s.tema.id));
+    const ozel = ruyanaOzel(metin, sonuclar);
+    const ozelVar = Object.keys(ozel.gruplar).length > 0;
+
+    if (sonuclar.length === 0 && ozelVar) {
+      durum.textContent = D("Tanıdık bir tema bulamadım ama rüyandaki şeylere göre birkaç eser seçtim.",
+        "I couldn't find a theme I know, but I picked a few works from the things in your dream.");
+      durum.classList.add("baslik");
+      temaListesi.append(ozelKart(ozel));
+      sonucuGoster(kaydir);
+      return;
+    }
 
     if (sonuclar.length === 0) {
       durum.textContent = D("Bu rüyada tanıdığım bir tema bulamadım. Biraz daha ayrıntı yazmayı dene: nerede olduğunu, kimlerin olduğunu, neler olduğunu.",
@@ -412,7 +447,9 @@
     takimyildiz.hidden = false;
 
     const kartlar = sonuclar.map((s) => temaKarti(s.tema, s.eslesenler));
-    if (kartlar.length > 1) temaListesi.append(temaSekmeleri(kartlar, sonuclar.map((s) => s.tema)));
+    const adlar = sonuclar.map((s) => s.tema.ad);
+    if (ozelVar) { kartlar.unshift(ozelKart(ozel)); adlar.unshift(OZEL_AD); }
+    if (kartlar.length > 1) temaListesi.append(temaSekmeleri(kartlar, adlar));
     temaListesi.append(...kartlar);
     sonucuGoster(kaydir);
   }

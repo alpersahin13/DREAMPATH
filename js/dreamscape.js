@@ -156,7 +156,7 @@ const DREAMSCAPE_SOZLUK = [
   ["a labyrinth", ["labirent"], ["labyrinth", "=maze"]],
   ["a graveyard", ["mezarlık"], ["graveyard", "cemetery"]],
   ["a wedding", ["düğün", "gelinlik"], ["wedding"]],
-  ["a party", ["parti"], ["=party", "=parties"]],
+  ["a party", ["parti", "eğlen", "kutla", "=balo", "baloda", "baloya", "mezuniyet", "festival"], ["=party", "=parties", "partying", "celebrat", "=prom", "festival"]],
   ["music", ["müzik"], ["music"]],
   ["dancing", ["dans"], ["danc"]],
   ["a book", ["kitap"], ["=book", "=books"]],
@@ -223,48 +223,49 @@ const DREAMSCAPE_RENKLER = [
 //   canli : sadece canlı bir özneye bağlanır ("ağlıyordu" bir okula bağlanmaz)
 //   bos   : cümlede özne yoksa öznenin yerine geçen söz
 //   tr/ing: Türkçe ve İngilizce kökler; haric: sayılmayan kelime başları
+//   m     : "Rüyana özel" önerilerdeki etiketi (js/ruyana-ozel.js)
 const DREAMSCAPE_OLAYLAR = [
-  { en: "collapsing into rubble", kisi: "collapsing to the ground", bos: "buildings",
+  { m: "yikim", en: "collapsing into rubble", kisi: "collapsing to the ground", bos: "buildings",
     tr: ["yıkıl", "çöktü", "çöküyor", "çökmüş", "çökece", "göçtü", "göçüyor"], ing: ["collaps", "crumbl", "=caved", "caving"] },
-  { en: "on fire, engulfed in flames", kisi: "surrounded by flames", bos: "everything around",
+  { m: "yangin", en: "on fire, engulfed in flames", kisi: "surrounded by flames", bos: "everything around",
     tr: ["yanıyor", "yandı", "yanmış", "yanmaya", "yanarken", "tutuştu", "tutuşmuş"], ing: ["burn", "ablaze"] },
-  { en: "sinking under the water", tr: ["batıyor", "battı", "batmış", "batarken"], ing: ["=sink", "sinking", "=sank", "=sunk"] },
-  { en: "flooded with water", tr: ["taştı", "taşmış", "taşıyordu"], ing: ["flooded", "flooding"], haric: ["taşıyordum"] },
-  { en: "flying through the air", tr: ["uçuyor", "uçtu", "uçmuş", "uçarak", "uçabil", "uçmaya", "uçarken", "süzül"],
+  { m: "batmak", en: "sinking under the water", tr: ["batıyor", "battı", "batmış", "batarken"], ing: ["=sink", "sinking", "=sank", "=sunk"] },
+  { m: "sel", en: "flooded with water", tr: ["taştı", "taşmış", "taşıyordu"], ing: ["flooded", "flooding"], haric: ["taşıyordum"] },
+  { m: "ucmak", en: "flying through the air", tr: ["uçuyor", "uçtu", "uçmuş", "uçarak", "uçabil", "uçmaya", "uçarken", "süzül"],
     ing: ["=fly", "flying", "=flew", "=flown", "soar", "hover", "float"] },
-  { en: "falling from a great height", kisi: "falling through the air",
+  { m: "dusmek", en: "falling from a great height", kisi: "falling through the air",
     tr: ["düşüyor", "düştü", "düşmüş", "düşerken", "düşecek"], ing: ["=fell", "=fall", "falling", "=falls", "fallen", "plung", "plummet", "tumbl"] },
-  { en: "being chased", kisi: "being chased by a shadowy figure", canli: true, tr: ["kovalan"], ing: [] },
-  { en: "chasing someone", kisi: "being chased by a shadowy figure", canli: true, bos: "a shadowy figure",
+  { m: "kovalanmak", en: "being chased", kisi: "being chased by a shadowy figure", canli: true, tr: ["kovalan"], ing: [] },
+  { m: "kovalanmak", en: "chasing someone", kisi: "being chased by a shadowy figure", canli: true, bos: "a shadowy figure",
     tr: ["koval", "peşimde", "peşimden"], ing: ["chas", "pursu"] },
-  { en: "running away", kisi: "running away in panic", canli: true,
+  { m: "kacmak", en: "running away", kisi: "running away in panic", canli: true,
     tr: ["kaçıyor", "kaçtı", "kaçmaya", "kaçarken", "kaçmış", "koşuyor", "koştu", "koşarken", "koşmaya"],
     ing: ["=ran", "=run", "running", "escap", "=fled", "flee"] },
-  { en: "drowning", kisi: "drowning under the water", canli: true, tr: ["boğul"], ing: ["drown"] },
-  { en: "swimming", canli: true, tr: ["yüzüyor", "yüzdü", "yüzmeye", "yüzerken", "yüzmüş", "yüzebil"], ing: ["swim", "=swam"] },
-  { en: "exploding in a burst of fire", tr: ["patla", "patlıyor"], ing: ["explod", "explosion"] },
-  { en: "shattering into pieces", tr: ["kırıl", "paramparça", "parçalan"], ing: ["shatter", "=broke", "broken", "smash"] },
-  { en: "melting", tr: ["eriyor", "eridi", "erimiş", "eriyen", "eriyip"], ing: ["melt"] },
+  { m: "batmak", en: "drowning", kisi: "drowning under the water", canli: true, tr: ["boğul"], ing: ["drown"] },
+  { m: "yuzmek", en: "swimming", canli: true, tr: ["yüzüyor", "yüzdü", "yüzmeye", "yüzerken", "yüzmüş", "yüzebil"], ing: ["swim", "=swam"] },
+  { m: "yikim", en: "exploding in a burst of fire", tr: ["patla", "patlıyor"], ing: ["explod", "explosion"] },
+  { m: "yikim", en: "shattering into pieces", tr: ["kırıl", "paramparça", "parçalan"], ing: ["shatter", "=broke", "broken", "smash"] },
+  { m: "donusum", en: "melting", tr: ["eriyor", "eridi", "erimiş", "eriyen", "eriyip"], ing: ["melt"] },
   { en: "shaking violently", kisi: "trembling with fear", tr: ["sallan", "sarsıl", "titriyor", "titredi"], ing: ["shak", "=shook", "trembl"] },
-  { en: "cracking and splitting apart", tr: ["yarıl", "çatla", "çatlıyor"], ing: ["crack", "=split", "splitting"] },
-  { en: "fading away and disappearing", kisi: "lost and wandering alone", tr: ["kaybol"], ing: ["vanish", "disappear", "=faded", "fading"] },
+  { m: "yikim", en: "cracking and splitting apart", tr: ["yarıl", "çatla", "çatlıyor"], ing: ["crack", "=split", "splitting"] },
+  { m: "kaybolmak", en: "fading away and disappearing", kisi: "lost and wandering alone", tr: ["kaybol"], ing: ["vanish", "disappear", "=faded", "fading"] },
   { en: "glowing with light", tr: ["parlıyor", "parladı", "ışıldı", "ışıldıyor", "ışıl"], ing: ["glow", "shining", "=shone", "sparkl", "glitter"] },
-  { en: "growing to a gigantic size", tr: ["büyüyor", "büyüdü", "büyümüş", "devleş"], ing: ["=grew", "growing"], haric: ["büyüdüğ"] },
-  { en: "shrinking", tr: ["küçül"], ing: ["shrink", "=shrank", "shrunk"] },
+  { m: "donusum", en: "growing to a gigantic size", tr: ["büyüyor", "büyüdü", "büyümüş", "devleş"], ing: ["=grew", "growing"], haric: ["büyüdüğ"] },
+  { m: "donusum", en: "shrinking", tr: ["küçül"], ing: ["shrink", "=shrank", "shrunk"] },
   { en: "turning to ice", kisi: "frozen still, unable to move", tr: ["dondu", "donmuş"], ing: ["=frozen", "=froze", "freez"] },
   { en: "screaming", canli: true, tr: ["bağır", "çığlık"], ing: ["scream", "yell", "shout"] },
-  { en: "crying", canli: true, tr: ["ağlıyor", "ağladı", "ağlamış", "ağlamaya", "ağlarken", "gözyaşı"],
+  { m: "aglamak", en: "crying", canli: true, tr: ["ağlıyor", "ağladı", "ağlamış", "ağlamaya", "ağlarken", "gözyaşı"],
     ing: ["=cry", "crying", "=cried", "sobb", "weep", "=wept", "=tears"] },
-  { en: "laughing", canli: true, tr: ["gülüyor", "güldü", "gülmüş", "gülmeye", "gülerken", "kahkaha", "gülümsü"], ing: ["laugh", "smil"] },
-  { en: "climbing", canli: true, tr: ["tırman"], ing: ["climb"] },
-  { en: "hiding", canli: true, tr: ["saklan", "gizlen"], ing: ["=hid", "=hide", "hiding"] },
-  { en: "fighting", canli: true, tr: ["kavga", "dövüş", "savaşıyor", "savaştı"], ing: ["fight", "=fought", "battl"] },
-  { en: "attacking", kisi: "under attack", canli: true, tr: ["saldır"], ing: ["attack"] },
+  { m: "gulmek", en: "laughing", canli: true, tr: ["gülüyor", "güldü", "gülmüş", "gülmeye", "gülerken", "kahkaha", "gülümsü"], ing: ["laugh", "smil"] },
+  { m: "tirmanmak", en: "climbing", canli: true, tr: ["tırman"], ing: ["climb"] },
+  { m: "saklanmak", en: "hiding", canli: true, tr: ["saklan", "gizlen"], ing: ["=hid", "=hide", "hiding"] },
+  { m: "kavga", en: "fighting", canli: true, tr: ["kavga", "dövüş", "savaşıyor", "savaştı"], ing: ["fight", "=fought", "battl"] },
+  { m: "kavga", en: "attacking", kisi: "under attack", canli: true, tr: ["saldır"], ing: ["attack"] },
   { en: "bleeding", canli: true, tr: ["kanıyor", "kanaması"], ing: ["bleed", "=bled"] },
-  { en: "crashing", tr: ["çarptı", "çarpıyor", "çarpış", "çarpmış"], ing: ["crash", "collid"] },
-  { en: "transforming into something else", tr: ["dönüştü", "dönüşüyor", "dönüşmüş"], ing: ["transform", "=morphed", "morphing"] },
+  { m: "kaza", en: "crashing", tr: ["çarptı", "çarpıyor", "çarpış", "çarpmış"], ing: ["crash", "collid"] },
+  { m: "donusum", en: "transforming into something else", tr: ["dönüştü", "dönüşüyor", "dönüşmüş"], ing: ["transform", "=morphed", "morphing"] },
   { en: "swinging open", tr: ["açıldı", "açılıyor", "açılmış"], ing: [] },
-  { en: "locked shut", kisi: "locked inside", tr: ["kilitlen", "kilitli"], ing: ["locked"] },
+  { m: "kilitli-kalmak", en: "locked shut", kisi: "locked inside", tr: ["kilitlen", "kilitli"], ing: ["locked"] },
 ];
 
 // Bir olayın arkasından gelince olayı başka bir anlama çeviren kelimeler: "fell asleep", "grew up".
@@ -327,7 +328,7 @@ function ruyaNesneleri(metin, enFazla = 6, sozluk = DREAMSCAPE_SOZLUK) {
 // cümlede kendinden önceki en yakın isme bağlanır; Türkçede özne fiilden önce gelir,
 // İngilizcede de çoğu zaman öyle. Fiil birinci şahıssa ("düştüm", "I fell") özne kişidir.
 // Dönen: { olaylar: ["a school collapsing into rubble", …], konumlar: Set(kullanılan kelimelerin bas'ı),
-//          isimler: Set(olaylara bağlanan isimler) }
+//          isimler: Set(olaylara bağlanan isimler), motifYerleri: Map(olayın m etiketi → [fiilin bas'ı]) }
 function ruyaOlaylari(metin, enFazla = 4) {
   const dil = dreamscapeDili(metin);
   const sade = dil !== "en" && !/[çğıöşüÇĞİÖŞÜ]/.test(metin);
@@ -342,6 +343,7 @@ function ruyaOlaylari(metin, enFazla = 4) {
   const olaylar = [];
   const konumlar = new Set();
   const isimler = new Set();
+  const motifYerleri = new Map();
   let cumle = []; // bu cümlede şimdiye kadar görülen özneler: { tur: "isim" | "ben" | "o", en, canli, bas }
 
   kelimeler.forEach((w, i) => {
@@ -358,6 +360,7 @@ function ruyaOlaylari(metin, enFazla = 4) {
         : olay.kokler.some((kk) => kokUyar(w.k, kk) && olumsuzMu(w.k, kk.kok));
       if (olumsuz || (dil === "en" && sonraki && DREAMSCAPE_OLAY_DEGIL.has(sonraki.k))) return;
       const o = olay.olay;
+      if (o.m) motifYerleri.set(o.m, [...(motifYerleri.get(o.m) || []), w.bas]);
       let yazi;
       // Türkçede birinci şahıs eki, İngilizcede en yakın özne "I" ise olay kişinin başına geliyor.
       const ozne = [...cumle].reverse().find((x) => x.tur !== "isim" || !o.canli || x.canli);
@@ -376,7 +379,7 @@ function ruyaOlaylari(metin, enFazla = 4) {
     const isim = isimKokleri.find((x) => kokUyar(w.k, x));
     if (isim) cumle.push({ tur: "isim", en: isim.en, canli: DREAMSCAPE_CANLILAR.has(isim.en), bas: w.bas });
   });
-  return { olaylar, konumlar, isimler };
+  return { olaylar, konumlar, isimler, motifYerleri };
 }
 
 const DUYGU_HAVASI = {
