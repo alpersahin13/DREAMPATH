@@ -9,6 +9,7 @@ Gördüğün rüyayı DreamPath'e yazıp bir sonraki kitabını, filmini, şark�
 1. Rüyanı yazıyorsun.
 2. Uygulama metindeki kelimeleri 56 temalık listeyle eşleştiriyor. Temalar, rüya araştırmalarında kullanılan Tipik Rüyalar Anketi'nin bütün maddeleri.
 3. Eşleşen her tema için 3 kitap, 3 film, 3 şarkı ve 1 oyun gösteriyor.
+4. Rüyanda birkaç şey bir arada geçiyorsa en başa bir "Rüyana özel" kartı koyuyor.
 
 Önerileri ben seçeceğim, öneriler için yapay zekâ modeli kullanılmayacak. Yapay zekâ sadece isteğe bağlı Rüya Resmi çiziminde var (aşağıda). Uygulama rüyaları yorumlamayacak, sadece benzer temaları işleyen eserleri gösterecek. Temaları nasıl seçtiğim [docs/tema-arastirmasi.md](docs/tema-arastirmasi.md) dosyasında.
 
@@ -27,6 +28,14 @@ Uygulamanın altında beş sekme var. Sağ üstteki TR | ENG düğmesi dili değ
 
 Tasarımın adı "Lila ay": gece moru zemin, lila düğmeler, yuvarlak köşeli kartlar. Yaz sekmesinin başında bir ay, tepeler ve ışığı yanan bir ev var; altında "Bu gece ne gördün?" diye soruyor. Sonuçta bulunan temalar küçük bir yıldız haritasında birbirine bağlanıyor. Birden çok tema varsa üstte her tema için bir sekme var, bir seferde bir tema görünüyor. Her temada Kitap, Film, Şarkı ve Oyun kutucukları var; hangisine dokunursan o türün önerileri altta listeleniyor. Üç tasarım taslağı arasından bunu seçtim. Yazı tipi Nunito, `fonts/` klasöründe; yani Google'a istek gitmiyor ve internetsizken de aynı görünüyor.
 
+## "Rüyana özel" kartı nasıl seçiyor?
+
+Tema önerileri rüyanın ayrıntısına bakmıyor: "okul yıkılıyordu" da "okulda eğlence düzenledim" de okul temasının aynı filmlerini getiriyordu. Bu kart için 122 eseri etiketledim (okul, eğlence, yıkılma, yangın, deniz gibi). Uygulama rüyadan da aynı etiketleri çıkarıyor ve en çok etiketi ortak olan eserleri gösteriyor. "Okul yıkılıyordu" Carrie ile School's Out'u, "okulda eğlence düzenledim" Dazed and Confused ile Superbad'i getiriyor. Her eserin altında rüyanla ortak yanı yazıyor.
+
+- Bir eserin rüyadaki en az iki farklı şeyle eşleşmesi gerekiyor. Bir türde böyle eser yoksa tek bir olay ya da yerle eşleşenler geliyor; "ev", "aile", "şehir" ve "arkadaş" tek başına yetmiyor.
+- "Yıkılmadı" gibi olumsuz fiiller sayılmıyor.
+- Sadece listedeki etiketleri tanıyor. Rüyada onlardan hiçbiri yoksa kart çıkmıyor, bazı birleşimlerde de bir türde tek eser var.
+
 ## Rüya Resmi nasıl çiziyor?
 
 Resmi Pollinations.ai'nin ücretsiz görsel servisi çiziyor, yani bu kısım bir yapay zekâ modeli kullanıyor. Servis Türkçe anlamıyor; Türkçe metni gönderince rüyayla ilgisiz bir portre çizdi. Bu yüzden rüya metni gitmiyor. Uygulama tarayıcıda İngilizce bir tarif kuruyor ve giden tarifi "Çizime giden tarif" bölümünde görebilirsin. Tarif üç parçadan oluşuyor:
@@ -35,8 +44,11 @@ Resmi Pollinations.ai'nin ücretsiz görsel servisi çiziyor, yani bu kısım bi
 2. **Temaların sahneleri.** Her temanın hazır bir sahnesi var, bunlar arka plana giriyor. Bir olay bir temanın kelimesini kullandıysa o temanın sahnesi çıkıyor. Bunu bir kullanıcının geri bildirimiyle ekledim: "okul yıkılıyordu" yazınca resimde sadece sıralar ve bir sınıf çıkıyordu, çünkü tarifte okul temasının "sıralı eski bir sınıf" sahnesi vardı ama yıkılma yoktu.
 3. **Yerler, nesneler, renkler ve duygu.** Küçük bir sözlük (ev, yılan, deniz, kapı gibi) rüyadaki tanıdık kelimeleri İngilizceye çeviriyor; seçtiğin duygu tarife "mood" olarak giriyor.
 
+Seçtiğin tarz tarifin en başında ve en sonunda yazıyor. Eskiden tek bir cümleydi, uzun sahne anlatımı onu bastırıyor ve dört tarzda da benzer resimler çıkıyordu.
+
 Sınırları:
 
+- Minimal çizgi tarzında model bazen gölge ve ayrıntı ekliyor.
 - Ücretsiz serviste aynı ağdan 45 saniyede bir resim çizilebiliyor. Düğme bu sürede geri sayıyor.
 - Resmin köşesinde servisin adı yazıyor.
 - Resimler sayfaya kaydedilmiyor ve internetsiz çalışmıyor. "Resmi büyük aç" resmi yeni sekmede açıyor, oradan kaydedebilirsin.
@@ -73,6 +85,7 @@ node test/eslestir-en.test.mjs
 node test/oneriler.test.mjs
 node test/veri.test.mjs
 node test/dreamscape.test.mjs
+node test/ruyana-ozel.test.mjs
 node test/bulut.test.mjs
 ```
 
