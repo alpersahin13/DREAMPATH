@@ -1,6 +1,6 @@
 # DreamPath
 
-Gördüğün rüyayı DreamPath'e yazıp bir sonraki kitabını, filmini, şarkısını veya oyununu bulmak isteyenler için rüyadaki temalara göre elle seçilmiş eserleri eşleşme mantığıyla birlikte öneren günlük.
+Rüyasından sonra ne okuyacağını, izleyeceğini ya da dinleyeceğini bilemeyenler için, rüyada geçen temayı ve olayı yazıdan bulup o rüyaya uyan kitap, film, şarkı ve oyunu gösteren rüya günlüğü.
 
 **Canlı link:** https://dreampath-mu.vercel.app/
 
@@ -11,7 +11,7 @@ Gördüğün rüyayı DreamPath'e yazıp bir sonraki kitabını, filmini, şark�
 3. Eşleşen her tema için 3 kitap, 3 film, 3 şarkı ve 1 oyun gösteriyor.
 4. Rüyanda birkaç şey bir arada geçiyorsa en başa bir "Rüyana özel" kartı koyuyor.
 
-Önerileri ben seçeceğim, öneriler için yapay zekâ modeli kullanılmayacak. Yapay zekâ sadece isteğe bağlı Rüya Resmi çiziminde var (aşağıda). Uygulama rüyaları yorumlamayacak, sadece benzer temaları işleyen eserleri gösterecek. Temaları nasıl seçtiğim [docs/tema-arastirmasi.md](docs/tema-arastirmasi.md) dosyasında. Benzer rüya günlüklerine bakıp DreamPath'i onlardan nasıl ayırdığım [docs/karsilastirma.md](docs/karsilastirma.md) dosyasında.
+Önerileri ben seçeceğim, öneriler için yapay zekâ modeli kullanılmayacak. Yapay zekâ sadece isteğe bağlı Rüya Resmi çiziminde var (aşağıda). Uygulama rüyaları yorumlamayacak, sadece benzer temaları işleyen eserleri gösterecek. Temaları nasıl seçtiğim [docs/tema-arastirmasi.md](docs/tema-arastirmasi.md) dosyasında. Aldığım geri bildirimler ve hangi commit'lerle çözdüğüm [docs/feedback.md](docs/feedback.md), uygulamanın ve README'nin yapay zekâ yazısı gibi okunan yerlerini nasıl ayıkladığım [docs/slop-denetimi.md](docs/slop-denetimi.md) dosyasında. Benzer rüya günlüklerine bakıp DreamPath'i onlardan nasıl ayırdığım [docs/karsilastirma.md](docs/karsilastirma.md) dosyasında.
 
 ## Bölümler
 
