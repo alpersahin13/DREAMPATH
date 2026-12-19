@@ -11,10 +11,17 @@ DreamPath'i grupta paylaştıktan sonra gelen geri bildirimleri ve her birine ka
 | 5 | Filmler (ve diğer öneriler) rüyaya göre değil, sadece temaya göre geliyor: "okul yıkılıyordu" ve "okulda eğlence düzenledim" aynı okul filmlerini getiriyor. | Tema kartlarının önüne "Rüyana özel" kartı koydum. 122 eseri okul, eğlence, yıkılma, yangın gibi etiketlerle işaretledim. Rüyadan da aynı etiketleri çıkarıp en çok ortak etiketi olan eserleri gösteriyorum. | `a22992d` |
 | 6 | Uygulama fazla mor. | Zemini gece mavisine çektim. Ana düğmeler, bulutun çizgisi, seçili öğeler ve kenarlar beyaz oldu. Lila sadece küçük vurgularda kaldı. | `f16c14d` |
 
-Sonuç, aynı iki rüya için:
+5. maddenin sonucu, aynı iki rüya için:
 
 - "Okul yıkılıyordu" → Carrie, Rock 'n' Roll High School, School's Out
 - "Okulda eğlence düzenledim" → Dazed and Confused, Superbad, Booksmart
+
+## Kendi fark ettiklerim
+
+- Birkaç sefer boyunca, cümledeki kelimeleri daha iyi anlaması için geliştirdim. (`ac57740`, `d222f85`)
+- Rüya Takvimi'ne eski rüyaları da ekleyebileceğimiz bir özellik ekledim. (`f16c14d`)
+- Ana sayfaya "?" butonuyla açılan bir pencere ekleyip uygulamayı kısaca anlattım. (`f16c14d`)
+- TR/ENG ve tarih kısmındaki kaymaları ve üst üste binmeleri düzelttim. (`f16c14d`)
 
 ## Yapmadıklarım
 
