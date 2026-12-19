@@ -30,8 +30,8 @@ GitHub'da sitesi yayında olan iki rüya günlüğünü sizlerle paylaşıyorum.
 - İyi yaptıkları: Takvim görünümü, etiket grafikleri, biyometrik kilit, başka rüya uygulamalarından veri aktarma.
 - Gözüme takılan: App Store'daki son güncelleme Haziran 2025.
 
-## DreamPath neyi farklı yapacak
-- Üç uygulama da rüyayı kaydediyor ama bir sonraki adımı vermiyor. DreamPath, rüyadaki temaya göre kitap, film, şarkı ve oyun önerecek.
-- Dreamingsheep'teki yapay zekânın neye göre cevap verdiğini kullanıcı göremiyor. DreamPath'te öneriler elle seçilmiş olacak. Kitap, film ve oyunların yanında temayla nasıl bağlandığını anlatan kısa bir not olacak, şarkılar sadece adıyla görünecek. Rüyadaki hangi kelimenin hangi temayla eşleştiği vurgulanacak.
-- Dreamingsheep hesap istiyor, Tell Me Your Dreams rüyaları bir veritabanına gönderiyor. DreamPath'te rüyalar sadece senin tarayıcında kalacak.
+## DreamPath neyi farklı yapıyor
+- Üç uygulama da rüyayı kaydediyor ama bir sonraki adımı vermiyor. DreamPath, rüyadaki temaya göre kitap, film, şarkı ve oyun öneriyor.
+- Dreamingsheep'teki yapay zekânın neye göre cevap verdiğini kullanıcı göremiyor. DreamPath'te öneriler elle seçilmiş. Kitap, film ve oyunların yanında temayla nasıl bağlandığını anlatan kısa bir not var, şarkılar sadece adıyla görünüyor. Rüyadaki hangi kelimenin hangi temayla eşleştiği vurgulanıyor.
+- Dreamingsheep hesap istiyor, Tell Me Your Dreams rüyaları bir veritabanına gönderiyor. DreamPath'te rüyalar sadece senin tarayıcında kalıyor.
 - DreamPath MIT lisanslı.

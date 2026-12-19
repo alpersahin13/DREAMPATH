@@ -6,8 +6,12 @@ Rüyasından sonra ne okuyacağını, izleyeceğini ya da dinleyeceğini bilemey
 
 <p>
   <img src="docs/ekran/yaz.jpg" width="31%" alt="Yaz sekmesi: bulut biçimli rüya kutusu ve alttaki sekmeler">
-  <img src="docs/ekran/oneriler.jpg" width="31%" alt="Bir rüya için önerilen kitaplar">
+  <img src="docs/ekran/temalar.jpg" width="31%" alt="Sonuç: rüyada bulunan üç tema, yıldız haritası ve işaretlenen kelimeler">
   <img src="docs/ekran/evren.jpg" width="31%" alt="Evren sekmesi: temalar yıldız, duygular gezegen olarak bağlanıyor">
+</p>
+<p>
+  <img src="docs/ekran/kitaplar.jpg" width="31%" alt="Başka bir gezegen rüyası için önerilen kitaplar">
+  <img src="docs/ekran/filmler.jpg" width="31%" alt="Geç kalma rüyası için önerilen filmler">
 </p>
 
 ## DreamPath Nasıl çalışıyor?
@@ -17,7 +21,7 @@ Rüyasından sonra ne okuyacağını, izleyeceğini ya da dinleyeceğini bilemey
 3. Eşleşen her tema için 3 kitap, 3 film, 3 şarkı ve 1 oyun gösteriyor.
 4. Rüyanda birkaç şey bir arada geçiyorsa en başa bir "Rüyana özel" kartı koyuyor.
 
-Önerileri ben seçeceğim, öneriler için yapay zekâ modeli kullanılmayacak. Yapay zekâ sadece isteğe bağlı Rüya Resmi çiziminde var (aşağıda). Uygulama rüyaları yorumlamayacak, sadece benzer temaları işleyen eserleri gösterecek. Temaları nasıl seçtiğim [docs/tema-arastirmasi.md](docs/tema-arastirmasi.md) dosyasında. Aldığım geri bildirimler ve hangi commit'lerle çözdüğüm [docs/feedback.md](docs/feedback.md), uygulamanın ve README'nin yapay zekâ yazısı gibi okunan yerlerini nasıl ayıkladığım [docs/slop-denetimi.md](docs/slop-denetimi.md) dosyasında. Benzer rüya günlüklerine bakıp DreamPath'i onlardan nasıl ayırdığım [docs/karsilastirma.md](docs/karsilastirma.md) dosyasında.
+Önerileri ben seçiyorum, öneriler için yapay zekâ modeli kullanılmıyor. Yapay zekâ sadece isteğe bağlı Rüya Resmi çiziminde var (aşağıda). Uygulama rüyaları yorumlamıyor, sadece benzer temaları işleyen eserleri gösteriyor. Temaları nasıl seçtiğim [docs/tema-arastirmasi.md](docs/tema-arastirmasi.md) dosyasında. Aldığım geri bildirimler ve hangi commit'lerle çözdüğüm [docs/feedback.md](docs/feedback.md), uygulamanın ve README'nin yapay zekâ yazısı gibi okunan yerlerini nasıl ayıkladığım [docs/slop-denetimi.md](docs/slop-denetimi.md) dosyasında. Benzer rüya günlüklerine bakıp DreamPath'i onlardan nasıl ayırdığım [docs/karsilastirma.md](docs/karsilastirma.md) dosyasında.
 
 ## Bölümler
 
