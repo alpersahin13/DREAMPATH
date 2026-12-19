@@ -21,7 +21,7 @@ Rüyasından sonra ne okuyacağını, izleyeceğini ya da dinleyeceğini bilemey
 
 ## Bölümler
 
-Uygulamanın altında beş sekme var. Sağ üstteki "?" uygulamanın nasıl kullanıldığını beş adımda anlatıyor. Sağ üstteki TR | ENG düğmesi dili değiştiriyor: Türkçede uygulamanın adı dışında her şey Türkçe, İngilizcede her şey İngilizce. Sekmeler Türkçede Yaz, Rüyalar, Takvim, Evren ve Arşiv; İngilizcede Write, Dump, Dreamlog, Dreamverse ve Archive. İngilizcede 56 temanın adı ve açıklaması, öneri notları ve duygular da İngilizce; kitaplar ve filmler bilinen İngilizce adlarıyla, altında orijinal adlarıyla görünüyor. Rüyayı İngilizce de yazabilirsin. Uygulama metnin hangi dilde olduğuna bakıp önce o dilin kökleriyle eşleştiriyor, tema bulamazsa öbür dile bakıyor. Seçtiğin dil bu tarayıcıda saklanıyor.
+Uygulamanın altında beş sekme var. Sağ üstteki "?" uygulamanın nasıl kullanıldığını beş adımda anlatıyor. Sağ üstteki TR | ENG düğmesi dili değiştiriyor: Türkçede uygulamanın adı dışında her şey Türkçe, İngilizcede her şey İngilizce. Sekmeler Türkçede Yaz, Rüyalar, Takvim, Evren ve Arşiv; İngilizcede Write, Dump, Dreamlog, Dreamverse ve Archive. İngilizcede 56 temanın adı ve açıklaması, öneri notları ve duygular da İngilizce; kitaplar ve filmler bilinen İngilizce adlarıyla, altında orijinal adlarıyla görünüyor. Rüyayı İngilizce de yazabilirsin. Uygulama metnin hangi dilde olduğuna bakıp önce o dilin kökleriyle eşleştiriyor, metnin dili anlaşılmıyorsa öbür dile de bakıyor. Seçtiğin dil bu tarayıcıda saklanıyor.
 
 - **Yaz:** Rüyanı bulut biçimli kutuya yazıyorsun ya da "Sesle yaz"a basıp anlatıyorsun. İstersen rüyada en çok ne hissettiğini seçiyorsun: öfke, kaygı, üzüntü, şaşkınlık ya da mutluluk. Bunlar Hall/Van de Castle kodlama sisteminin beş duygu kategorisi. Duyguyu uygulama tahmin etmiyor, sen seçiyorsun. "Tamamını sil" yazdığın metni, seçtiğin duyguyu ve sonuçları bir kerede siliyor; yanlışlıkla bastıysan "Geri al" ile geri geliyor. Daha önce "Temaları bul"a bastıysan rüyanın kaydı Rüyalar sekmesinde kalıyor, oradan ayrıca silebilirsin. Sonuçta sadece rüyanla eşleşen temalar görünüyor; 56 temanın listesi uygulamada yok, merak edersen [docs/tema-arastirmasi.md](docs/tema-arastirmasi.md) dosyasında.
 - **Rüya Resmi (Yaz sekmesinin altında, İngilizcede Dreamscape):** Rüyanı resme çeviriyor. Önce tarzı seçiyorsun: suluboya, kurşun kalem eskizi, sürrealist yağlı boya ya da minimal çizgi illüstrasyonu.
@@ -47,6 +47,8 @@ Tema önerileri rüyanın ayrıntısına bakmıyor: "okul yıkılıyordu" da "ok
 Sonuçta tanınan kelimeler rüyanın içinde işaretleniyor. Dolu işaretliler bir temaya ait. Altı çizililer yer, kişi, eşya, hayvan, hareket ve his kelimeleri; bunlar "Rüyana özel" kartında ya da resmin tarifinde kullanılıyor. "Dün", "birden", "gittim" gibi her rüyada geçen kelimeler işaretlenmiyor.
 
 Bunu ölçmek için `test/ornek-ruyalar.mjs` dosyasına uydurma rüyalar yazıldı ve tanınması gereken kelimeler işaretlendi. Sözlükler 40 rüyaya bakılarak genişletildi, ayrı tutulan 21 rüya kontrol için kullanıldı. Kontrol rüyalarında ekranda işaretlenen anlamlı kelime oranı Türkçede %15'ten %92'ye, İngilizcede %10'dan %95'e çıktı. Örnek sayısı küçük; gerçek rüyalarda oran daha düşük olabilir.
+
+Temaları bulmak için 56 temanın kelime ve ifade listeleri de genişletildi. Bir ifadenin kelimeleri artık ek alabiliyor ve araya en fazla iki kelime girebiliyor: "uçağımız birden düştü" uçak kazası temasını buluyor. Listeler bittikten sonra 109 yeni cümle yazılıp ilk ölçüm bunlarla yapıldı. Beklenen temanın ilk üç sonuçta çıktığı cümle sayısı Türkçede 63'te 50'den 55'e çıktı, İngilizcede 46'da 42 olarak kaldı. Kaçan cümleler sonradan listelere eklendi. Cümleler uydurma; gerçek rüyalarda oran farklı olabilir. Tema çıkmaması gereken 97 gündelik cümle de `test/tema-ornekleri.mjs` içinde.
 
 ## Rüya Resmi nasıl çiziyor?
 
@@ -94,6 +96,7 @@ Paket gerektirmiyor, Node ile çalışıyor:
 ```
 node test/eslestir.test.mjs
 node test/eslestir-en.test.mjs
+node test/tema.test.mjs
 node test/oneriler.test.mjs
 node test/veri.test.mjs
 node test/dreamscape.test.mjs

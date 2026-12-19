@@ -84,19 +84,74 @@ function sonrakiOlumsuzMu(sonraki) {
   return YARDIMCI_FIIL.test(s) && OLUMSUZ_EK.test(s);
 }
 
-// Bir temanın kök listelerini bu metnin moduna göre hazırlar.
+// İfade yazımı. Son kelime devam edebilir, öncekiler birebir aynı olmalı: "geç kal".
+//   "uçağ* düş"    : yıldızlı kelime de devam edebilir (uçağın düştü, uçağımız düşüyor)
+//   "uçak* .. düş" : araya en fazla iki kelime girebilir (uçak birden yere düştü)
+//   "bir =ayı"     : eşittir işaretli kelime birebir aynı olmalı ("bir ayıp" değil)
+// cevirici: ifadenin kelimelerini metinle aynı hâle getiren fonksiyon.
+function ifadeHazirla(ifade, cevirici) {
+  const parcalar = [];
+  let aralik = false;
+  for (const ham of ifade.split(/\s+/)) {
+    if (ham === "..") { aralik = true; continue; }
+    parcalar.push({ k: cevirici(ham.replace(/^=|\*$/g, "")), on: ham.endsWith("*"), tam: ham.startsWith("="), aralik });
+    aralik = false;
+  }
+  const son = parcalar[parcalar.length - 1];
+  son.on = !son.tam;
+  return parcalar;
+}
+
+const parcaUyar = (k, x) => (x.on ? k.startsWith(x.k) : k === x.k);
+
+// Aralıklı ifade bir cümlenin içinde kalmalı: iki kelimenin arasında noktalama olmamalı.
+const ayniCumlede = (metin, a, b) => !/[.,;:!?\n]/.test(metin.slice(a.son, b.bas));
+
+// İfadenin metinde geçtiği yerler: her biri kelime sıralarının listesi.
+function ifadeYerleri(metin, kelimeler, parcalar) {
+  const yerler = [];
+  for (let i = 0; i < kelimeler.length; i++) {
+    if (!parcaUyar(kelimeler[i].k, parcalar[0])) continue;
+    const yer = [i];
+    for (const parca of parcalar.slice(1)) {
+      const onceki = yer[yer.length - 1];
+      let bulundu = -1;
+      for (let j = onceki + 1; j <= onceki + (parca.aralik ? 3 : 1) && j < kelimeler.length; j++) {
+        if (parca.aralik && !ayniCumlede(metin, kelimeler[j - 1], kelimeler[j])) break;
+        if (parcaUyar(kelimeler[j].k, parca)) { bulundu = j; break; }
+      }
+      if (bulundu === -1) break;
+      yer.push(bulundu);
+    }
+    if (yer.length === parcalar.length) yerler.push(yer);
+  }
+  return yerler;
+}
+
+// Bir temanın kök listelerini bu metnin moduna göre hazırlar. Sonuç saklanır, her rüyada
+// yeniden hesaplanmaz.
+const HAZIR_TEMALAR = new Map();
 function temayiHazirla(tema, sade) {
+  const anahtar = tema.id + (sade ? "|sade" : "");
+  if (!HAZIR_TEMALAR.has(anahtar)) HAZIR_TEMALAR.set(anahtar, temaKokleri(tema, sade));
+  return HAZIR_TEMALAR.get(anahtar);
+}
+
+function temaKokleri(tema, sade) {
+  const cevirici = (k) => cevir(k, sade)[0];
   const kullan = (kok) => !(sade && SADE_MODDA_KULLANILMAYANLAR.includes(kok));
   return {
     kokler: tema.kokler.filter(kullan).map((k) => cevir(k, sade)[0]),
     haric: tema.haric.map((k) => cevir(k, sade)[0]),
-    ifadeler: tema.ifadeler.filter(kullan).map((i) => cevir(i, sade)),
+    ifadeler: tema.ifadeler.filter(kullan).map((i) => ifadeHazirla(i, cevirici)),
+    haricIfadeler: (tema.haricIfadeler || []).map((i) => ifadeHazirla(i, cevirici)),
   };
 }
 
 // Temaya ait tek kelimelik kökleri arar. Bulduğu kelimelerin sırasını "bulunan"a ekler.
-function kokleriBul(kelimeler, hazir, bulunan) {
+function kokleriBul(kelimeler, hazir, bulunan, disarida) {
   kelimeler.forEach((w, i) => {
+    if (disarida.has(i)) return;
     if (hazir.haric.some((h) => w.k.startsWith(h))) return;
     const kok = hazir.kokler.find((kk) => w.k.startsWith(kk) && !olumsuzMu(w.k, kk));
     if (!kok) return;
@@ -105,20 +160,14 @@ function kokleriBul(kelimeler, hazir, bulunan) {
   });
 }
 
-// Birkaç kelimelik ifadeleri arar. Son kelime hariç hepsi birebir aynı olmalı,
-// son kelime devam edebilir: "geç kal" → "geç kaldım", "geç kalıyordum".
-function ifadeleriBul(kelimeler, hazir, bulunan) {
+// Birkaç kelimelik ifadeleri arar (yazımı ifadeHazirla'da). Son kelime olumsuzsa sayılmaz.
+function ifadeleriBul(metin, kelimeler, hazir, bulunan, disarida) {
   for (const ifade of hazir.ifadeler) {
-    const n = ifade.length;
-    const sonKok = ifade[n - 1];
-    for (let i = 0; i + n <= kelimeler.length; i++) {
-      let uyuyor = true;
-      for (let j = 0; j < n - 1; j++) {
-        if (kelimeler[i + j].k !== ifade[j]) { uyuyor = false; break; }
-      }
-      const son = kelimeler[i + n - 1].k;
-      if (!uyuyor || !son.startsWith(sonKok) || olumsuzMu(son, sonKok)) continue;
-      for (let j = 0; j < n; j++) bulunan.add(i + j);
+    const sonKok = ifade[ifade.length - 1].k;
+    for (const yer of ifadeYerleri(metin, kelimeler, ifade)) {
+      const son = yer[yer.length - 1];
+      if (yer.some((i) => disarida.has(i)) || olumsuzMu(kelimeler[son].k, sonKok)) continue;
+      yer.forEach((i) => bulunan.add(i));
     }
   }
 }
@@ -139,8 +188,10 @@ function eslestir(metin, enFazla = 3) {
   TEMALAR.forEach((tema, sira) => {
     const hazir = temayiHazirla(tema, sade);
     const bulunan = new Set();
-    kokleriBul(kelimeler, hazir, bulunan);
-    ifadeleriBul(kelimeler, hazir, bulunan);
+    // "saat kaçtı", "dalga geçti" gibi sözlerin kelimeleri bu temaya sayılmaz.
+    const disarida = new Set(hazir.haricIfadeler.flatMap((i) => ifadeYerleri(metin, kelimeler, i)).flat());
+    kokleriBul(kelimeler, hazir, bulunan, disarida);
+    ifadeleriBul(metin, kelimeler, hazir, bulunan, disarida);
     if (bulunan.size === 0) return;
 
     const eslesenler = [...bulunan]

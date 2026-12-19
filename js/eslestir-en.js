@@ -30,20 +30,9 @@ function ingilizceOlumsuzMu(kelimeler, i) {
 // "=bear" sadece "bear" kelimesinin kendisiyle eşleşir; "bear" kökü "beard"ı da yakalardı.
 const enKok = (k) => ({ kok: k.replace(/^=/, "").toLocaleLowerCase("en"), tam: k.startsWith("=") });
 const enKokUyar = (kelime, x) => (x.tam ? kelime === x.kok : kelime.startsWith(x.kok));
-const enIfade = (i) => ingilizceKelimeler(i).map((x) => x.k);
-
-// Bir ifadenin metinde geçtiği yerler: her biri kelime sıralarının listesi.
-// Son kelime hariç hepsi birebir aynı olmalı, son kelime devam edebilir.
-function ingilizceIfadeYerleri(kelimeler, ifade) {
-  const yerler = [];
-  const n = ifade.length;
-  for (let i = 0; i + n <= kelimeler.length; i++) {
-    let uyuyor = true;
-    for (let j = 0; j < n - 1; j++) if (kelimeler[i + j].k !== ifade[j]) { uyuyor = false; break; }
-    if (uyuyor && kelimeler[i + n - 1].k.startsWith(ifade[n - 1])) yerler.push([...Array(n).keys()].map((j) => i + j));
-  }
-  return yerler;
-}
+// İfadelerin yazımı js/eslestir.js'teki gibi ("*", "..", "="). Kesme işareti ayırıcı olduğu
+// için "couldn't" iki kelime: "couldn t".
+const enIfade = (i) => ifadeHazirla(i, (k) => k.toLocaleLowerCase("en"));
 
 function eslestirIngilizce(metin, enFazla = 3) {
   if (typeof metin !== "string" || !metin.trim()) return [];
@@ -59,7 +48,7 @@ function eslestirIngilizce(metin, enFazla = 3) {
     // "fell asleep" gibi ifadelerin kelimeleri bu temaya sayılmaz.
     const disarida = new Set();
     for (const ifade of (en.haricIfadeler || []).map(enIfade)) {
-      for (const yer of ingilizceIfadeYerleri(kelimeler, ifade)) yer.forEach((i) => disarida.add(i));
+      for (const yer of ifadeYerleri(metin, kelimeler, ifade)) yer.forEach((i) => disarida.add(i));
     }
 
     kelimeler.forEach((w, i) => {
@@ -70,7 +59,7 @@ function eslestirIngilizce(metin, enFazla = 3) {
     });
     // İfadeler olumsuzluğa bakmaz: "couldn't breathe" ifadenin kendisi.
     for (const ifade of (en.ifadeler || []).map(enIfade)) {
-      for (const yer of ingilizceIfadeYerleri(kelimeler, ifade)) {
+      for (const yer of ifadeYerleri(metin, kelimeler, ifade)) {
         if (yer.some((i) => disarida.has(i))) continue;
         yer.forEach((i) => bulunan.add(i));
       }
@@ -92,18 +81,24 @@ const EN_SIK_TURKCE = new Set(["ve", "bir", "bu", "cok", "ben", "beni", "bana", 
   "icin", "ama", "o", "onu", "ki", "ya", "hep", "her", "sey", "vardi", "oldu", "birden", "icinde", "gibiydi"]);
 
 function metinDili(metin) {
-  if (/[çğıöşüÇĞİÖŞÜ]/.test(metin)) return "tr";
+  return dilFarki(metin) > 0 ? "en" : "tr";
+}
+
+// Artı: İngilizce, eksi: Türkçe, 0: belli değil ("snake" gibi tek kelimeler).
+function dilFarki(metin) {
+  if (/[çğıöşüÇĞİÖŞÜ]/.test(metin)) return -1;
   let en = 0, tr = 0;
   for (const { k } of ingilizceKelimeler(metin)) {
     if (EN_SIK_INGILIZCE.has(k)) en++;
     if (EN_SIK_TURKCE.has(k)) tr++;
   }
-  return en > tr ? "en" : "tr";
+  return en - tr;
 }
 
-// Arayüzün kullandığı eşleştirme: önce metnin dilinde arar, tema bulamazsa öbür dilde.
+// Arayüzün kullandığı eşleştirme: metnin dilinde arar. Dil belli değilse ve tema çıkmadıysa
+// öbür dile de bakar. Belliyse bakmaz: "her gun"deki "gun" İngilizcede silah demek.
 function ruyaEslestir(metin, enFazla = 3) {
   const sira = metinDili(metin) === "en" ? [eslestirIngilizce, eslestir] : [eslestir, eslestirIngilizce];
   const ilk = sira[0](metin, enFazla);
-  return ilk.length ? ilk : sira[1](metin, enFazla);
+  return ilk.length || dilFarki(metin) !== 0 ? ilk : sira[1](metin, enFazla);
 }
