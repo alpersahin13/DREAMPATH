@@ -94,8 +94,10 @@ const TEMA_SAHNELERI = {
 // Kök kelimenin başıyla eşleşir. "=" ile başlayan kökler sadece kelimenin tam kendisiyle
 // eşleşir, çünkü kısa kökler başka kelimeleri de yakalardı: "ev" → "evet", "oda" → "odak",
 // "kar" → "kardeş", "ay" → "ayna", "kurt" → "kurtar"; "plane" → "planet", "car" → "card".
+// "~" ile başlayan kökler kelimenin kendisiyle ve isim ekleriyle eşleşir: "~masa" "masada",
+// "masamın", "masalarda" kelimelerini yakalar, "masal"ı yakalamaz. İngilizcede "~" çoğul ekidir.
 const DREAMSCAPE_SOZLUK = [
-  ["a house", ["=ev", "=evde", "=eve", "=evden", "=evin", "=evi", "evim", "evimiz", "evdeyd", "evdeyk"], ["house", "=home"]],
+  ["a house", ["~ev"], ["house", "=home"]],
   ["a room", ["=oda", "odada", "odaya", "odadan", "odam", "odanın", "odası"], ["=room", "=rooms"]],
   ["a school", ["okul"], ["school"]],
   ["a building", ["bina"], ["building"]],
@@ -143,8 +145,8 @@ const DREAMSCAPE_SOZLUK = [
   ["fire", ["ateş"], ["=fire", "=fires", "flames"]],
   ["water", ["=su", "suyun", "=suya", "=suda", "sular"], ["water"]],
   ["ice", ["=buz", "buzlar"], ["=ice", "=icy"]],
-  ["a door", ["kapı"], ["=door", "=doors", "doorway"]],
-  ["a window", ["pencere"], ["window"]],
+  ["a door", ["~kapı"], ["=door", "=doors", "doorway"]],
+  ["a window", ["pencere", "~cam"], ["window"]],
   ["stairs", ["merdiven"], ["stair"]],
   ["a corridor", ["koridor"], ["corridor", "hallway"]],
   ["an elevator", ["asansör"], ["elevator", "=lift"]],
@@ -175,11 +177,11 @@ const DREAMSCAPE_SOZLUK = [
   ["a cat", ["kedi"], ["=cat", "=cats", "kitten"]],
   ["a dog", ["köpek", "köpeğ"], ["=dog", "=dogs", "puppy"]],
   ["a horse", ["=at", "=atı", "atlar"], ["horse"]],
-  ["birds", ["kuş"], ["=bird", "=birds"]],
+  ["birds", ["~kuş"], ["=bird", "=birds"]],
   ["fish", ["balık"], ["=fish", "fishes"]],
   ["a wolf", ["=kurt", "kurtlar", "kurdu", "=kurda"], ["=wolf", "wolves"]],
   ["a grandmother", ["babaanne", "anneanne", "=nine", "ninem"], ["grandmother", "grandma", "granny"]],
-  ["a grandfather", ["dede"], ["grandfather", "grandpa"]],
+  ["a grandfather", ["~dede"], ["grandfather", "grandpa"]],
   ["a mother", ["anne"], ["mother", "=mom", "=mum"]],
   ["a father", ["baba"], ["father", "=dad"]],
   ["a sibling", ["kardeş"], ["brother", "sister", "sibling"]],
@@ -196,12 +198,177 @@ const DREAMSCAPE_SOZLUK = [
   ["soldiers", ["asker"], ["soldier"]],
   ["a doctor", ["doktor"], ["doctor"]],
   ["a king", ["kral"], ["=king", "=kings"]],
+  // Ev ve eşyalar
+  ["a kitchen", ["mutfak", "mutfağ"], ["kitchen"]],
+  ["a bathroom", ["banyo"], ["bathroom"]],
+  ["a living room", ["salon"], []],
+  ["a balcony", ["balkon"], ["balcon"]],
+  ["an apartment building", ["apartman"], ["apartment"]],
+  ["a table", ["~masa"], ["~table", "~desk"]],
+  ["a chair", ["sandalye"], ["~chair"]],
+  ["a sofa", ["koltuk", "koltuğ", "kanepe"], ["~sofa", "~couch"]],
+  ["a pillow", ["yastık", "yastığ"], ["pillow"]],
+  ["a blanket", ["battaniye", "yorgan"], ["blanket"]],
+  ["a carpet", ["~halı"], ["carpet"]],
+  ["a wardrobe", ["dolap", "dolab"], ["wardrobe", "closet"]],
+  ["a fridge", ["buzdolab"], ["fridge", "refrigerator"]],
+  ["a lamp", ["lamba"], ["~lamp"]],
+  ["a television", ["televizyon"], ["television", "=tv"]],
+  ["a curtain", ["~perde"], ["curtain"]],
+  ["a glass", ["bardak", "bardağ"], ["~cup"]],
+  ["a plate", ["~tabak", "tabağ"], ["~plate"]],
+  ["a box", ["~kutu"], ["=box", "boxes"]],
+  ["a bag", ["~çanta"], ["~bag", "backpack"]],
+  ["a suitcase", ["bavul", "valiz"], ["suitcase", "luggage"]],
+  ["trash", ["~çöp"], ["trash", "garbage"]],
+  ["a basket", ["~sepet"], ["basket"]],
+  // Giysi ve takı
+  ["shoes", ["ayakkabı"], ["~shoe", "~boot"]],
+  ["a dress", ["elbise"], ["=dress", "dresses"]],
+  ["clothes", ["gömlek", "gömleğ", "pantolon", "ceket", "~mont", "~etek", "eteğ"], ["clothes", "~shirt", "~jacket", "~coat", "trousers"]],
+  ["a hat", ["şapka"], ["~hat"]],
+  ["glasses", ["gözlük", "gözlüğ"], ["=glasses"]],
+  ["a ring on a finger", ["yüzük", "yüzüğ"], ["=ring", "=rings"]],
+  ["a necklace", ["kolye"], ["necklace"]],
+  // Nesneler
+  ["money", ["~para"], ["money"]],
+  ["a passport", ["pasaport"], ["passport"]],
+  ["a ticket", ["bilet"], ["ticket"]],
+  ["a map", ["~harita"], ["~map"]],
+  ["a letter", ["mektup", "mektub"], ["~letter"]],
+  ["a notebook", ["defter"], ["notebook"]],
+  ["a pen", ["~kalem"], ["~pen", "pencil"]],
+  ["paper", ["kağıt", "kağıd"], ["~paper"]],
+  ["a photograph", ["fotoğraf"], ["~photo", "photograph"]],
+  ["a painting", ["~tablo", "=resim", "resimler", "resmim", "resmini"], ["painting", "~picture"]],
+  ["a camera", ["~kamera"], ["camera"]],
+  ["a computer", ["bilgisayar"], ["computer", "laptop"]],
+  ["a robot", ["robot"], ["robot"]],
+  ["a machine", ["makine"], ["machine"]],
+  ["a gift", ["hediye"], ["~gift"]],
+  ["a tent", ["çadır"], ["~tent"]],
+  ["a stone", ["~taş"], ["~stone", "~rock"]],
+  ["sand", ["~kum"], ["=sand"]],
+  ["soil", ["toprak", "toprağ"], ["=soil"]],
+  ["mud", ["çamur"], ["=mud", "muddy"]],
+  ["a sword", ["kılıç", "kılıc"], ["~sword"]],
+  ["a knife", ["bıçak", "bıçağ"], ["knife", "knives"]],
+  ["a ball", ["~top"], ["~ball", "football"]],
+  ["a game", ["~oyun"], ["~game"]],
+  ["a football match", ["futbol", "~maç", "~gol", "stadyum"], ["soccer", "~match", "stadium"]],
+  ["a hole in the ground", ["~çukur", "~kuyu"], ["~hole"]],
+  ["a secret", ["=sır", "=sırrı", "=sırrını", "=sırrımı", "=sırlar"], ["~secret"]],
+  ["medicine", ["ilaç", "ilac", "~iğne"], ["medicine", "~pill"]],
+  ["an eerie sound", ["~ses"], ["~voice", "~sound", "~noise"]],
+  // Araçlar
+  ["a bicycle", ["bisiklet"], ["bicycle", "~bike"]],
+  ["a motorcycle", ["motosiklet", "~motor"], ["motorcycle", "motorbike"]],
+  ["a truck", ["kamyon"], ["~truck"]],
+  ["a taxi", ["~taksi"], ["~taxi", "~cab"]],
+  ["a helicopter", ["helikopter"], ["helicopter"]],
+  ["an ambulance", ["ambulans"], ["ambulance"]],
+  // Yerler
+  ["a village", ["~köy", "köylü"], ["village"]],
+  ["a park", ["~park"], ["~park"]],
+  ["a shop", ["market", "mağaza", "dükkan", "bakkal", "pazarda", "pazara", "alışveriş", "~avm"], ["~shop", "shopping", "~store", "~market", "supermarket", "~mall"]],
+  ["a restaurant", ["restoran", "lokanta", "~kafe"], ["restaurant", "~cafe"]],
+  ["an office", ["~ofis", "=iş", "işyer", "=işten"], ["~office", "workplace"]],
+  ["a mosque", ["~cami"], ["mosque"]],
+  ["a church", ["kilise"], ["church"]],
+  ["a palace", ["~saray"], ["palace"]],
+  ["a tunnel", ["tünel"], ["tunnel"]],
+  ["a town square", ["~meydan"], []],
+  ["a theatre stage", ["~sahne", "tiyatro"], ["~stage", "~theater", "~theatre"]],
+  ["a museum", ["~müze"], ["museum"]],
+  ["an amusement park", ["lunapark"], ["carnival", "rollercoaster"]],
+  ["a field", ["~tarla", "çiftlik", "çiftliğ", "çayır"], ["~field", "~farm", "meadow"]],
+  ["a waterfall", ["şelale"], ["waterfall"]],
+  ["a volcano", ["volkan", "yanardağ"], ["volcano"]],
+  ["a cliff", ["uçurum"], ["~cliff"]],
+  ["wind", ["rüzgar"], ["=wind", "windy"]],
+  ["fog", ["~sis", "sisli"], ["=fog", "foggy"]],
+  ["leaves", ["yaprak", "yaprağ"], ["=leaf"]],
+  ["freezing cold air", ["soğuk", "soğuğ"], ["=cold", "freezing"]],
+  ["hot air", ["sıcak", "sıcağ"], ["=hot"]],
+  // Hayvanlar
+  ["an animal", ["hayvan"], ["animal"]],
+  ["a snake", ["yılan"], ["snake"]],
+  ["a spider", ["örümcek", "örümceğ"], ["spider"]],
+  ["insects", ["böcek", "böceğ", "karınca"], ["insect"]],
+  ["a mouse", ["~fare"], ["=mouse", "=mice", "~rat"]],
+  ["a chicken", ["tavuk", "tavuğ", "horoz", "civciv"], ["chicken", "rooster"]],
+  ["a cow", ["~inek", "ineğ", "~boğa"], ["~cow", "~bull"]],
+  ["a sheep", ["~koyun", "~kuzu", "~keçi"], ["=sheep", "~lamb", "~goat"]],
+  ["a donkey", ["eşek", "eşeğ"], ["donkey"]],
+  ["a rabbit", ["tavşan"], ["rabbit"]],
+  ["a frog", ["kurbağa"], ["~frog"]],
+  ["a turtle", ["kaplumbağa"], ["turtle"]],
+  ["a monkey", ["maymun"], ["monkey"]],
+  ["an elephant", ["=fil", "=filler", "=fili"], ["elephant"]],
+  ["a lion", ["aslan"], ["~lion"]],
+  ["a bear", ["=ayı", "ayılar", "ayıyı", "ayının"], ["~bear"]],
+  ["a fox", ["~tilki"], ["=fox", "foxes"]],
+  ["a dragon", ["ejderha"], ["dragon"]],
+  ["a dinosaur", ["dinozor"], ["dinosaur"]],
+  ["an eagle", ["kartal"], ["eagle"]],
+  ["crows", ["~karga"], ["~crow"]],
+  ["an owl", ["baykuş"], ["~owl"]],
+  ["bats", ["~yarasa"], ["~bat"]],
+  ["a butterfly", ["kelebek", "kelebeğ"], ["butterfl"]],
+  // İnsanlar ve yaratıklar
+  ["a lover", ["sevgili", "=eşim", "=eşimi", "=eşime", "=eşimle", "=eşimin", "kocam", "karıml"], ["lover", "boyfriend", "girlfriend", "husband", "=wife"]],
+  ["a girl", ["~kız"], ["~girl", "daughter"]],
+  ["a boy", ["oğlan", "oğlum", "=oğlu"], ["~boy", "=son", "=sons"]],
+  ["a relative", ["kuzen", "teyze", "halam", "amca", "~dayı", "yenge", "torun"], ["cousin", "~aunt", "~uncle"]],
+  ["an elder sibling", ["~abla", "~abi", "ağabey"], []],
+  ["a neighbour", ["komşu"], ["neighbour", "neighbor"]],
+  ["a boss in a suit", ["patron", "müdür"], ["~boss"]],
+  ["students", ["öğrenci"], ["~student"]],
+  ["a thief", ["hırsız"], ["thief", "thieves"]],
+  ["a nurse", ["hemşire"], ["~nurse"]],
+  ["a witch", ["~cadı"], ["~witch", "witches"]],
+  ["a princess", ["prenses", "kraliçe"], ["princess", "~queen"]],
+  ["a clown", ["palyaço"], ["~clown"]],
+  ["a giant", ["=dev", "=devler", "=devin"], ["~giant"]],
+  ["a monster", ["canavar", "yaratık", "yaratığ"], ["monster", "creature"]],
+  ["a zombie", ["zombi"], ["zombie"]],
+  ["a vampire", ["vampir"], ["vampire"]],
+  ["a skeleton", ["iskelet"], ["skeleton"]],
+  ["a dead body", ["~ceset", "cesed", "~ölü"], ["corpse"]],
+  ["a shadow", ["=gölge", "gölgeler", "=gölgeyi", "=gölgenin"], ["~shadow"]],
+  ["a crowd of people", ["insanlar"], ["=people"]],
+  ["a person ill in bed", ["~hasta", "hastalan"], ["=sick", "=ill"]],
+  ["a pregnant woman", ["hamile"], ["pregnan"]],
+  // Beden
+  ["hands", ["~el"], ["~hand"]],
+  ["arms", ["~kol"], ["~arm"]],
+  ["legs", ["bacak", "bacağ"], ["~leg"]],
+  ["bare feet", ["~ayak", "ayağı"], ["=foot", "=feet", "barefoot"]],
+  ["fingers", ["parmak", "parmağ"], ["~finger"]],
+  ["eyes", ["~göz"], ["~eye"]],
+  ["a face", ["~yüz", "=surat", "suratı"], ["~face"]],
+  ["hair", ["~saç"], ["=hair"]],
+  ["a mouth", ["~ağız", "~ağzı", "=ağzım", "=ağzımda", "=ağzımdan"], ["~mouth"]],
+  ["teeth", ["~diş"], ["teeth", "=tooth"]],
+  ["a heart", ["~kalp", "~kalb"], ["~heart"]],
+  // Yiyecek
+  ["bread", ["ekmek", "ekmeğ"], ["=bread"]],
+  ["tea", ["~çay"], ["=tea"]],
+  ["coffee", ["~kahve"], ["coffee"]],
+  ["breakfast", ["kahvaltı"], ["breakfast"]],
+  ["fruit", ["meyve", "~elma", "karpuz", "~üzüm"], ["~fruit", "~apple"]],
+  ["food", ["yemek", "yemeğ", "~çorba", "~şeker", "yumurta", "~süt"], ["=food", "=meal", "=soup", "candy"]],
 ];
 
 // Olayların öznesi olabilen canlılar. "Okulda biri ağlıyordu": ağlayan okul değil, "biri".
 const DREAMSCAPE_CANLILAR = new Set(["a ghost", "a cat", "a dog", "a horse", "birds", "fish", "a wolf", "a grandmother",
   "a grandfather", "a mother", "a father", "a sibling", "a baby", "a child", "a friend", "a teacher", "a crowd",
-  "a stranger", "an old person", "a man", "a woman", "the police", "soldiers", "a doctor", "a king"]);
+  "a stranger", "an old person", "a man", "a woman", "the police", "soldiers", "a doctor", "a king",
+  "an animal", "a snake", "a spider", "insects", "a mouse", "a chicken", "a cow", "a sheep", "a donkey", "a rabbit",
+  "a frog", "a turtle", "a monkey", "an elephant", "a lion", "a bear", "a fox", "a dragon", "a dinosaur", "an eagle",
+  "crows", "an owl", "bats", "a butterfly", "a lover", "a girl", "a boy", "a relative", "an elder sibling",
+  "a neighbour", "a boss in a suit", "students", "a thief", "a nurse", "a witch", "a princess", "a clown", "a giant",
+  "a monster", "a zombie", "a vampire", "a skeleton", "a crowd of people", "a robot"]);
 
 // Renkler ayrı tutuluyor: tarifte "Colors: red, blue" diye ayrı bir cümle oluyorlar.
 const DREAMSCAPE_RENKLER = [
@@ -214,6 +381,8 @@ const DREAMSCAPE_RENKLER = [
   ["purple", ["=mor"], ["purple"]],
   ["orange", ["turuncu"], ["=orange"]],
   ["pink", ["pembe"], ["pink"]],
+  ["grey", ["=gri"], ["=grey", "=gray"]],
+  ["brown", ["kahverengi"], ["=brown"]],
 ];
 
 // Rüyada olan şeyler: fiiller. Resimde en çok bunlar görünmeli; "okul yıkılıyordu" sadece
@@ -223,23 +392,24 @@ const DREAMSCAPE_RENKLER = [
 //   canli : sadece canlı bir özneye bağlanır ("ağlıyordu" bir okula bağlanmaz)
 //   bos   : cümlede özne yoksa öznenin yerine geçen söz
 //   tr/ing: Türkçe ve İngilizce kökler; haric: sayılmayan kelime başları
+//   hafif : gündelik hareket ya da his; tarifte büyük olaylardan sonra gelir
 //   m     : "Rüyana özel" önerilerdeki etiketi (js/ruyana-ozel.js)
 const DREAMSCAPE_OLAYLAR = [
   { m: "yikim", en: "collapsing into rubble", kisi: "collapsing to the ground", bos: "buildings",
     tr: ["yıkıl", "çöktü", "çöküyor", "çökmüş", "çökece", "göçtü", "göçüyor"], ing: ["collaps", "crumbl", "=caved", "caving"] },
   { m: "yangin", en: "on fire, engulfed in flames", kisi: "surrounded by flames", bos: "everything around",
-    tr: ["yanıyor", "yandı", "yanmış", "yanmaya", "yanarken", "tutuştu", "tutuşmuş"], ing: ["burn", "ablaze"] },
+    tr: ["yanıyor", "yandı", "yanmış", "yanmaya", "yanarken", "yanan", "yanıp", "tutuştu", "tutuşmuş"], ing: ["burn", "ablaze"] },
   { m: "batmak", en: "sinking under the water", tr: ["batıyor", "battı", "batmış", "batarken"], ing: ["=sink", "sinking", "=sank", "=sunk"] },
   { m: "sel", en: "flooded with water", tr: ["taştı", "taşmış", "taşıyordu"], ing: ["flooded", "flooding"], haric: ["taşıyordum"] },
-  { m: "ucmak", en: "flying through the air", tr: ["uçuyor", "uçtu", "uçmuş", "uçarak", "uçabil", "uçmaya", "uçarken", "süzül"],
+  { m: "ucmak", en: "flying through the air", tr: ["uçuyor", "uçtu", "uçmuş", "uçarak", "uçabil", "uçmaya", "uçmak", "uçarken", "uçup", "uçan", "süzül"],
     ing: ["=fly", "flying", "=flew", "=flown", "soar", "hover", "float"] },
   { m: "dusmek", en: "falling from a great height", kisi: "falling through the air",
-    tr: ["düşüyor", "düştü", "düşmüş", "düşerken", "düşecek"], ing: ["=fell", "=fall", "falling", "=falls", "fallen", "plung", "plummet", "tumbl"] },
+    tr: ["düşüyor", "düştü", "düşmüş", "düşerken", "düşecek", "düşmek", "düşüp", "düşen"], ing: ["=fell", "=fall", "falling", "=falls", "fallen", "plung", "plummet", "tumbl"] },
   { m: "kovalanmak", en: "being chased", kisi: "being chased by a shadowy figure", canli: true, tr: ["kovalan"], ing: [] },
   { m: "kovalanmak", en: "chasing someone", kisi: "being chased by a shadowy figure", canli: true, bos: "a shadowy figure",
     tr: ["koval", "peşimde", "peşimden"], ing: ["chas", "pursu"] },
   { m: "kacmak", en: "running away", kisi: "running away in panic", canli: true,
-    tr: ["kaçıyor", "kaçtı", "kaçmaya", "kaçarken", "kaçmış", "koşuyor", "koştu", "koşarken", "koşmaya"],
+    tr: ["kaçıyor", "kaçtı", "kaçmaya", "kaçarken", "kaçmış", "kaçmak", "kaçıp", "kaçarak", "koşuyor", "koştu", "koşarken", "koşmaya", "koşmak", "koşup", "koşarak"],
     ing: ["=ran", "=run", "running", "escap", "=fled", "flee"] },
   { m: "batmak", en: "drowning", kisi: "drowning under the water", canli: true, tr: ["boğul"], ing: ["drown"] },
   { m: "yuzmek", en: "swimming", canli: true, tr: ["yüzüyor", "yüzdü", "yüzmeye", "yüzerken", "yüzmüş", "yüzebil"], ing: ["swim", "=swam"] },
@@ -254,9 +424,9 @@ const DREAMSCAPE_OLAYLAR = [
   { m: "donusum", en: "shrinking", tr: ["küçül"], ing: ["shrink", "=shrank", "shrunk"] },
   { en: "turning to ice", kisi: "frozen still, unable to move", tr: ["dondu", "donmuş"], ing: ["=frozen", "=froze", "freez"] },
   { en: "screaming", canli: true, tr: ["bağır", "çığlık"], ing: ["scream", "yell", "shout"] },
-  { m: "aglamak", en: "crying", canli: true, tr: ["ağlıyor", "ağladı", "ağlamış", "ağlamaya", "ağlarken", "gözyaşı"],
+  { m: "aglamak", en: "crying", canli: true, tr: ["ağlıyor", "ağladı", "ağlamış", "ağlamaya", "ağlarken", "ağlayan", "ağlayarak", "gözyaşı"],
     ing: ["=cry", "crying", "=cried", "sobb", "weep", "=wept", "=tears"] },
-  { m: "gulmek", en: "laughing", canli: true, tr: ["gülüyor", "güldü", "gülmüş", "gülmeye", "gülerken", "kahkaha", "gülümsü"], ing: ["laugh", "smil"] },
+  { m: "gulmek", en: "laughing", canli: true, tr: ["gülüyor", "güldü", "gülmüş", "gülmeye", "gülerken", "gülmek", "gülerek", "kahkaha", "gülümsü", "gülümse"], ing: ["laugh", "smil"] },
   { m: "tirmanmak", en: "climbing", canli: true, tr: ["tırman"], ing: ["climb"] },
   { m: "saklanmak", en: "hiding", canli: true, tr: ["saklan", "gizlen"], ing: ["=hid", "=hide", "hiding"] },
   { m: "kavga", en: "fighting", canli: true, tr: ["kavga", "dövüş", "savaşıyor", "savaştı"], ing: ["fight", "=fought", "battl"] },
@@ -266,6 +436,56 @@ const DREAMSCAPE_OLAYLAR = [
   { m: "donusum", en: "transforming into something else", tr: ["dönüştü", "dönüşüyor", "dönüşmüş"], ing: ["transform", "=morphed", "morphing"] },
   { en: "swinging open", tr: ["açıldı", "açılıyor", "açılmış"], ing: [] },
   { m: "kilitli-kalmak", en: "locked shut", kisi: "locked inside", tr: ["kilitlen", "kilitli"], ing: ["locked"] },
+  // hafif: gündelik hareketler ve hisler. Tarife ancak yukarıdaki büyük olaylardan yer kalırsa
+  // girerler ve temanın hazır sahnesini çıkarmazlar: "öğretmen oturuyordu" hâlâ bir sınıf.
+  { hafif: true, en: "reaching out but unable to act", canli: true,
+    tr: ["bakam", "okuyam", "konuşam", "bulam", "ulaşam", "göremi", "göremed", "açam", "koşam", "yürüyem"], ing: [] },
+  { hafif: true, en: "looking terrified", canli: true, tr: ["kork", "ürk", "ürper", "dehşet", "panik"], ing: ["scared", "afraid", "terrif", "frighten", "=fear", "panic"] },
+  { hafif: true, en: "looking sad", canli: true, tr: ["üzül", "üzgün", "mutsuz", "hüzün", "özled"], ing: ["=sad", "upset"] },
+  { hafif: true, en: "looking happy", canli: true, tr: ["mutluy", "=mutlu", "sevin", "neşe"], ing: ["=happy", "joyful"] },
+  { hafif: true, en: "looking angry", canli: true, tr: ["sinirlen", "sinirli", "kızgın", "öfke"], ing: ["angry", "furious"] },
+  { hafif: true, en: "looking anxious", canli: true, tr: ["endişe", "kaygı", "telaş", "heyecan"], ing: ["anxious", "worried", "nervous"] },
+  { hafif: true, en: "looking embarrassed", canli: true, tr: ["utan"], ing: ["embarrass", "ashamed"] },
+  { hafif: true, en: "looking jealous", canli: true, tr: ["kıskan"], ing: ["jealous"] },
+  { hafif: true, en: "looking surprised", canli: true, tr: ["şaşır", "şaşkın"], ing: ["surpris", "shocked"] },
+  { hafif: true, en: "standing all alone", canli: true, tr: ["=yalnız", "yalnızd", "yalnızlı"], ing: ["=alone", "lonely"] },
+  { hafif: true, en: "sitting", canli: true, tr: ["oturu", "oturdu", "oturmuş", "oturan"], ing: ["sitting", "=sat"] },
+  { hafif: true, en: "walking", canli: true, tr: ["yürüyor", "yürüdü", "yürürken", "yürümeye", "yürüyüş"], ing: ["walk"] },
+  { hafif: true, en: "wandering around", canli: true, tr: ["dolaş", "geziyor", "gezdi", "gezerken"], ing: ["wander"] },
+  { hafif: true, en: "staring", canli: true, tr: ["bakıyor", "baktı", "bakarken", "bakan", "izliyor", "izledi", "seyred", "seyret"], ing: ["=look", "looking", "watch", "staring", "=stared"] },
+  { hafif: true, en: "searching for something", canli: true, tr: ["arıyor", "aradı", "aramaya", "ararken"], ing: ["search"] },
+  { hafif: true, en: "having lost something", canli: true, tr: ["kaybet", "kaybed"], ing: ["=lost", "=lose", "losing"] },
+  { hafif: true, en: "having forgotten something", canli: true, tr: ["unut"], ing: ["forgot"] },
+  { hafif: true, en: "finding something", canli: true, tr: ["buldu"], ing: ["=found"] },
+  { hafif: true, en: "talking", canli: true, tr: ["konuş", "söylüyor", "fısılda", "cevap"], ing: ["talk", "speak", "=spoke", "whisper", "answer"] },
+  { hafif: true, en: "waiting", canli: true, tr: ["bekliyor", "bekled", "beklerken"], ing: ["wait"] },
+  { hafif: true, en: "sleeping", canli: true, tr: ["uyuyor", "uyudu", "uyurken", "uyuya"], ing: ["sleeping", "=slept"] },
+  { hafif: true, en: "waking up", canli: true, tr: ["uyand", "uyanıyor", "uyanınca"], ing: ["=woke", "waking", "=wake"] },
+  { hafif: true, en: "hugging someone", canli: true, tr: ["sarıldı", "sarılıyor", "sarılmış", "kucakla", "kucağ"], ing: ["hugg", "=hug", "embrac"] },
+  { hafif: true, en: "playing", canli: true, tr: ["oynuyor", "oynadı", "oynarken", "oynayan"], ing: ["playing", "played"] },
+  { hafif: true, en: "singing", canli: true, tr: ["şarkı"], ing: ["singing", "=sang"] },
+  { hafif: true, en: "jumping", canli: true, tr: ["atladı", "atlıyor", "atlayıp", "zıpla", "zıplıyor"], ing: ["jump"] },
+  { hafif: true, en: "coming closer", tr: ["yaklaş"], ing: ["approach"] },
+  { hafif: true, en: "opening a door", canli: true, tr: ["açtı", "açıyor", "açmaya"], ing: ["opened", "opening"] },
+  { hafif: true, en: "closing", tr: ["kapandı", "kapanıyor", "kapattı", "kapatıyor"], ing: ["closed", "closing"] },
+  { hafif: true, en: "holding on tightly", canli: true, tr: ["tuttu", "tutuyor"], ing: ["holding", "=held"] },
+  { hafif: true, en: "drinking", canli: true, tr: ["içiyor", "içti", "içmiş"], ing: ["drink", "=drank"] },
+  { hafif: true, en: "cooking", canli: true, tr: ["pişir"], ing: ["cooking", "cooked"] },
+  { hafif: true, en: "reading", canli: true, tr: ["okuyor", "okudu", "okurken"], ing: ["=read", "reading"] },
+  { hafif: true, en: "writing", canli: true, tr: ["yazıyor", "yazdı", "yazmış"], ing: ["=write", "writing", "=wrote"] },
+  { hafif: true, en: "washing", canli: true, tr: ["yıkıyor", "yıkadı", "yıkan"], ing: ["wash"] },
+  { hafif: true, en: "riding", canli: true, tr: ["sürüyor", "sürerken"], ing: ["riding", "=rode", "driving", "=drove"] },
+  { hafif: true, en: "digging", canli: true, tr: ["kazıyor", "kazdı", "kazmaya"], ing: ["digging", "=dug"] },
+  { hafif: true, en: "giving birth", canli: true, tr: ["doğur", "doğum"], ing: ["birth"] },
+  { hafif: true, en: "being driven away", canli: true, tr: ["kovdu", "kovul"], ing: ["=fired"] },
+  { hafif: true, en: "stolen away", tr: ["çalındı", "çalınmış", "çalmış"], ing: ["stolen", "=stole"] },
+  { hafif: true, en: "ringing loudly", tr: ["çalıyor", "çaldı"], ing: ["ringing", "=rang"] },
+  { hafif: true, en: "broken down", tr: ["bozul", "bozuk"], ing: [] },
+  { hafif: true, en: "falling out and scattering", tr: ["dökül"], ing: ["spill"] },
+  { hafif: true, en: "torn apart", tr: ["yırtıl", "yırtık"], ing: ["=torn", "ripped"] },
+  { hafif: true, en: "pouring down from the sky", tr: ["yağıyor", "yağdı", "yağmış"], ing: ["pouring"] },
+  { hafif: true, en: "getting warm", tr: ["ısın"], ing: [] },
+  { hafif: true, en: "shivering with cold", canli: true, tr: ["üşü"], ing: ["shiver"] },
 ];
 
 // Bir olayın arkasından gelince olayı başka bir anlama çeviren kelimeler: "fell asleep", "grew up".
@@ -289,18 +509,29 @@ function dreamscapeKelimeleri(metin, dil, sade) {
   return dil === "en" ? ingilizceKelimeler(metin) : kelimelereAyir(metin, sade);
 }
 
-// Bir kök listesini eşleştirmeye hazırlar: [{ kok, tam }], uzun kök önce, böylece "babaanne"
+// Türkçe isim ekleri, sırayla: çoğul (-lar), iyelik (-ım, -ın, -ı, -sı, -ımız), hâl (-da, -dan,
+// -a, -ı, -ın, -la) ve "-ydı, -ymış". "ev" + "-ler" + "-imiz" + "-de" + "-ydi" gibi.
+// Ünsüzle biten kökte -m ve -n'den önce ünlü gerekir: "saçım" olur, "saçma" olmaz.
+const isimEki = (unluyleBiter) => new RegExp("^(?:l[ae]r)?(?:[ıiuü]" + (unluyleBiter ? "?" : "") +
+  "[mn](?:[ıiuü]z)?|s?[ıiuü])?(?:n?[dt][ae](?:n|ki)?|[ny]?[ae]|n?[ıiuü]n|[ny]?[ıiuü]|y?l[ae])?(?:yd[ıiuü][mk]?|ym[ıiuü][şs])?$");
+const ISIM_EKI_UNLU = isimEki(true);
+const ISIM_EKI_UNSUZ = isimEki(false);
+// Eki isim eki gibi duran ama başka anlama gelen kelimeler: "yağmur yüzünden" bir yüz değil.
+const ISIM_DEGIL = new Set(["yüzünden", "yuzunden"]);
+const ING_COGUL = /^(?:e?s)?$/;
+
+// Bir kök listesini eşleştirmeye hazırlar: [{ kok, tam, ek }], uzun kök önce, böylece "babaanne"
 // "baba"dan önce denenir. sade: Türkçe karakter kullanılmadan yazılmış metin için kökler
 // de sadeleştirilir (js/eslestir.js'teki gibi).
 function kokHazirla(kokler, dil, sade) {
   return kokler.map((k) => {
-    const yalin = k.replace(/^=/, "");
+    const yalin = k.replace(/^[=~]/, "");
     let kok = dil === "en" ? yalin.toLocaleLowerCase("en") : kucult(yalin);
     if (dil !== "en" && sade) kok = sadelestir(kok);
-    return { kok, tam: k.startsWith("=") };
+    return { kok, tam: k.startsWith("="), ek: k.startsWith("~") ? (dil === "en" ? ING_COGUL : /[aeıioöuü]$/.test(kok) ? ISIM_EKI_UNLU : ISIM_EKI_UNSUZ) : null };
   });
 }
-const kokUyar = (k, x) => (x.tam ? k === x.kok : k.startsWith(x.kok));
+const kokUyar = (k, x) => (x.tam ? k === x.kok : k.startsWith(x.kok) && (!x.ek || (!ISIM_DEGIL.has(k) && x.ek.test(k.slice(x.kok.length)))));
 
 // Bir sözlüğü kök listesine çevirir: [{ kok, tam, en }], uzun kök önce.
 function sozlukKokleri(sozluk, sade, dil = "tr") {
@@ -310,7 +541,7 @@ function sozlukKokleri(sozluk, sade, dil = "tr") {
 }
 
 // Rüyada geçen tanıdık kelimelerin İngilizcesi, metindeki sıraya göre, tekrarsız.
-function ruyaNesneleri(metin, enFazla = 6, sozluk = DREAMSCAPE_SOZLUK) {
+function ruyaNesneleri(metin, enFazla = 8, sozluk = DREAMSCAPE_SOZLUK) {
   const bulunan = [];
   const dil = dreamscapeDili(metin);
   const sade = !/[çğıöşüÇĞİÖŞÜ]/.test(metin);
@@ -328,7 +559,8 @@ function ruyaNesneleri(metin, enFazla = 6, sozluk = DREAMSCAPE_SOZLUK) {
 // cümlede kendinden önceki en yakın isme bağlanır; Türkçede özne fiilden önce gelir,
 // İngilizcede de çoğu zaman öyle. Fiil birinci şahıssa ("düştüm", "I fell") özne kişidir.
 // Dönen: { olaylar: ["a school collapsing into rubble", …], konumlar: Set(kullanılan kelimelerin bas'ı),
-//          isimler: Set(olaylara bağlanan isimler), motifYerleri: Map(olayın m etiketi → [fiilin bas'ı]) }
+//          isimler: Set(olaylara bağlanan isimler), motifYerleri: Map(olayın m etiketi → [fiilin bas'ı]),
+//          fiiller: Set(tanınan bütün fiillerin bas'ı) }
 function ruyaOlaylari(metin, enFazla = 4) {
   const dil = dreamscapeDili(metin);
   const sade = dil !== "en" && !/[çğıöşüÇĞİÖŞÜ]/.test(metin);
@@ -340,10 +572,12 @@ function ruyaOlaylari(metin, enFazla = 4) {
     haric: kokHazirla(olay.haric || [], dil, sade),
   }));
 
-  const olaylar = [];
+  const buyukOlaylar = [];
+  const hafifOlaylar = []; // [{ yazi, isim }]
   const konumlar = new Set();
   const isimler = new Set();
   const motifYerleri = new Map();
+  const fiiller = new Set();
   let cumle = []; // bu cümlede şimdiye kadar görülen özneler: { tur: "isim" | "ben" | "o", en, canli, bas }
 
   kelimeler.forEach((w, i) => {
@@ -360,6 +594,7 @@ function ruyaOlaylari(metin, enFazla = 4) {
         : olay.kokler.some((kk) => kokUyar(w.k, kk) && olumsuzMu(w.k, kk.kok));
       if (olumsuz || (dil === "en" && sonraki && DREAMSCAPE_OLAY_DEGIL.has(sonraki.k))) return;
       const o = olay.olay;
+      fiiller.add(w.bas);
       if (o.m) motifYerleri.set(o.m, [...(motifYerleri.get(o.m) || []), w.bas]);
       let yazi;
       // Türkçede birinci şahıs eki, İngilizcede en yakın özne "I" ise olay kişinin başına geliyor.
@@ -368,18 +603,31 @@ function ruyaOlaylari(metin, enFazla = 4) {
       else if (ozne && ozne.tur === "ben") yazi = `a person ${o.kisi || o.en}`;
       else if (ozne) {
         yazi = `${ozne.en} ${o.en}`;
-        konumlar.add(ozne.bas);
-        if (ozne.tur === "isim") isimler.add(ozne.en);
+        if (!o.hafif) {
+          konumlar.add(ozne.bas);
+          if (ozne.tur === "isim") isimler.add(ozne.en);
+        }
       } else yazi = `${o.bos || (o.canli ? "someone" : "everything around")} ${o.en}`;
+      if (o.hafif) {
+        if (!hafifOlaylar.some((h) => h.yazi === yazi)) {
+          const oznesi = !(dil !== "en" && BIRINCI_SAHIS.test(w.k)) && ozne && ozne.tur === "isim" ? ozne.en : null;
+          hafifOlaylar.push({ yazi, isim: oznesi });
+        }
+        return;
+      }
       konumlar.add(w.bas);
-      if (!olaylar.includes(yazi) && olaylar.length < enFazla) olaylar.push(yazi);
+      if (!buyukOlaylar.includes(yazi) && buyukOlaylar.length < enFazla) buyukOlaylar.push(yazi);
       return;
     }
 
     const isim = isimKokleri.find((x) => kokUyar(w.k, x));
     if (isim) cumle.push({ tur: "isim", en: isim.en, canli: DREAMSCAPE_CANLILAR.has(isim.en), bas: w.bas });
   });
-  return { olaylar, konumlar, isimler, motifYerleri };
+  // Büyük olaylardan yer kalırsa en fazla iki gündelik hareket ya da his.
+  const eklenen = hafifOlaylar.slice(0, Math.min(2, Math.max(0, enFazla - buyukOlaylar.length)));
+  for (const h of eklenen) if (h.isim) isimler.add(h.isim);
+  const olaylar = [...buyukOlaylar, ...eklenen.map((h) => h.yazi)];
+  return { olaylar, konumlar, isimler, motifYerleri, fiiller };
 }
 
 const DUYGU_HAVASI = {
