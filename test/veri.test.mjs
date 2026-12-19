@@ -16,7 +16,7 @@ function sahteDepo(baslangic = {}) {
   };
 }
 
-const ADLAR = ["DEPO", "DUYGULAR", "duyguAdi", "gunAnahtari", "dumpaKayitEkle", "kayitTemalari", "YOK", "dumpFiltrele", "sayimlar", "gunlukSayilar", "ayIzgarasi", "aylikOzet", "eserAnahtari", "eserBul", "klasordeDegistir", "evrenDuzeni", "evrenBoyutu", "ozetle", "takimyildizDuzeni", "TEMALAR"];
+const ADLAR = ["DEPO", "DUYGULAR", "duyguAdi", "gunAnahtari", "dumpaKayitEkle", "eskiRuyaEkle", "kayitTemalari", "YOK", "dumpFiltrele", "sayimlar", "gunlukSayilar", "ayIzgarasi", "aylikOzet", "eserAnahtari", "eserBul", "klasordeDegistir", "evrenDuzeni", "evrenBoyutu", "ozetle", "takimyildizDuzeni", "TEMALAR"];
 function yukle(depo) {
   return new Function("localStorage", oku("js/dil.js") + oku("js/temalar.js") + oku("js/oneriler.js") + oku("js/veri.js") + `; return { ${ADLAR.join(", ")} };`)(depo);
 }
@@ -194,6 +194,21 @@ kontrol(V.duyguAdi("kaygi") === "Kaygı" && V.duyguAdi("yok") === "" && V.duyguA
   kontrol(V.takimyildizDuzeni(["a", "b", "c", "d"]).length === 3, "en fazla üç yıldız");
   const tek = V.takimyildizDuzeni(["sinav"], 340, 150)[0];
   kontrol(Math.abs(tek.x - 170) < 20 && Math.abs(tek.y - 75) < 20, "tek tema ortada");
+}
+
+// Takvimden eski rüya ekleme.
+{
+  const simdi = new Date(2026, 11, 19, 10, 0);
+  const k = (id, ...t) => ({ id, metin: id, temalar: [], tarih: new Date(...t).toISOString() });
+  const liste = [k("yeni", 2026, 11, 18, 9), k("eski", 2026, 10, 1, 9)];
+  const ekle = (gun) => V.eskiRuyaEkle(liste, { metin: "x", temalar: ["okul"], duygu: "kaygi", gun }, simdi);
+  const o = ekle("2026-12-05");
+  kontrol(o.liste.map((x) => x.id).join() === `yeni,${o.kayit.id},eski`, "eski rüya tarih sırasına göre araya giriyor");
+  kontrol(V.gunAnahtari(o.kayit.tarih) === "2026-12-05" && o.kayit.saatsiz === true, "seçilen güne, saatsiz kaydediliyor");
+  kontrol(liste.length === 2, "verilen liste değişmiyor");
+  kontrol(ekle("2020-01-01").liste.at(-1).metin === "x", "en eski rüya sona gidiyor");
+  kontrol(ekle("2026-12-19").liste[0].metin === "x", "bugün eklenebiliyor");
+  kontrol(["2026-12-20", "", "2026-02-31", "dün"].every((g) => ekle(g) === null), "gelecek ve geçersiz günler reddediliyor");
 }
 
 console.log(hata ? `${hata} hata` : "Hepsi geçti.");

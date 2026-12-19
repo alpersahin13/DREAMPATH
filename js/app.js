@@ -79,6 +79,7 @@
   const tarihBicimi = new Intl.DateTimeFormat(YEREL, {
     day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit",
   });
+  const gunBicimi = new Intl.DateTimeFormat(YEREL, { day: "numeric", month: "long", year: "numeric" });
 
   function dumpSatiri(kayit) {
     const satir = dumpKalibi.content.firstElementChild.cloneNode(true);
@@ -86,7 +87,7 @@
     const zaman = satir.querySelector(".dump-tarih");
     const tarih = new Date(kayit.tarih);
     zaman.dateTime = kayit.tarih;
-    zaman.textContent = Number.isNaN(tarih.getTime()) ? "" : tarihBicimi.format(tarih);
+    zaman.textContent = Number.isNaN(tarih.getTime()) ? "" : (kayit.saatsiz ? gunBicimi : tarihBicimi).format(tarih);
     satir.querySelector(".dump-ozet").textContent = ozetle(kayit.metin);
     const adlar = (Array.isArray(kayit.temalar) ? kayit.temalar : [])
       .map((id) => TEMALAR.find((t) => t.id === id))
@@ -205,14 +206,15 @@
   }
 
   // Rüya metnini, eşleşen kelimeler <mark> içinde olacak şekilde parçalara böler.
-  // araliklar: [{ bas, son }] metindeki karakter konumları, eslestir() verir.
+  // araliklar: [{ bas, son, tema }] metindeki karakter konumları, ruyaKelimeleri() verir.
   function vurguluMetin(metin, araliklar) {
     const parca = document.createDocumentFragment();
     let konum = 0;
-    for (const { bas, son } of araliklar) {
+    for (const { bas, son, tema } of araliklar) {
       if (bas < konum) continue; // iki tema aynı kelimeyi bulduysa bir kez işaretle
       parca.append(document.createTextNode(metin.slice(konum, bas)));
       const isaret = document.createElement("mark");
+      if (!tema) isaret.className = "diger";
       isaret.textContent = metin.slice(bas, son);
       parca.append(isaret);
       konum = son;
@@ -394,6 +396,15 @@
     takimyildiz.hidden = true;
   }
 
+  // Rüyada tanınan bütün kelimeler; tema bulunamasa da gösterilir.
+  function kelimeleriGoster(metin, sonuclar) {
+    const kelimeler = ruyaKelimeleri(metin, sonuclar);
+    if (!kelimeler.length) return;
+    vurgulu.append(vurguluMetin(metin, kelimeler));
+    document.getElementById("vurgulu-lejant").hidden = !kelimeler.some((k) => !k.tema);
+    vurguluBlok.hidden = false;
+  }
+
   function sonucuGoster(kaydir = true) {
     sonuc.hidden = false;
     if (kaydir) sonuc.scrollIntoView({ block: "start" });
@@ -415,6 +426,7 @@
     if (kaydet) dumpaEkle(metin, sonuclar.map((s) => s.tema.id));
     const ozel = ruyanaOzel(metin, sonuclar);
     const ozelVar = Object.keys(ozel.gruplar).length > 0;
+    kelimeleriGoster(metin, sonuclar);
 
     if (sonuclar.length === 0 && ozelVar) {
       durum.textContent = D("Tanıdık bir tema bulamadım ama rüyandaki şeylere göre birkaç eser seçtim.",
@@ -436,12 +448,6 @@
       ? D("Rüyanda bir tema buldum.", "I found one theme in your dream.")
       : D(`Rüyanda ${sonuclar.length} tema buldum.`, `I found ${sonuclar.length} themes in your dream.`);
     durum.classList.add("baslik");
-
-    const araliklar = sonuclar
-      .flatMap((s) => s.eslesenler)
-      .sort((a, b) => a.bas - b.bas);
-    vurgulu.append(vurguluMetin(metin, araliklar));
-    vurguluBlok.hidden = false;
 
     takimyildiz.append(takimyildizCiz(sonuclar.map((s) => s.tema)));
     takimyildiz.hidden = false;
@@ -647,9 +653,92 @@
   const takvim = takvimKur(document.getElementById("takvim-kutusu"), {
     kayitlariAl: () => DEPO.dumpOku(),
     gunSecildi: (gun) => filtreyleDumpaGit({ bas: gun, son: gun }),
+    bosGunSecildi: (gun) => eskiFormuAc(gun),
   });
+
+  // Takvimden eski bir rüya eklemek. "Temaları bul" her rüyayı o ana kaydediyor; bu form
+  // kullanıcının seçtiği güne kaydediyor.
+  const eskiAc = document.getElementById("eski-ac");
+  const eskiForm = document.getElementById("eski-form");
+  const eskiGun = document.getElementById("eski-gun");
+  const eskiMetin = document.getElementById("eski-metin");
+  const eskiDuygu = document.getElementById("eski-duygu");
+  const eskiDurum = document.getElementById("eski-durum");
+  const eskiOneriler = document.getElementById("eski-oneriler");
+  let eskiKayitId = null;
+
+  eskiDuygu.append(...[{ id: "", ad: D("Seçmedim", "Not sure") }, ...DUYGULAR].map(({ id, ad }) => {
+    const secenek = document.createElement("option");
+    secenek.value = id;
+    secenek.textContent = ad;
+    return secenek;
+  }));
+
+  function eskiDurumYaz(yazi, hata = false) {
+    eskiDurum.textContent = yazi;
+    eskiDurum.classList.toggle("hata", hata);
+    eskiOneriler.hidden = true;
+  }
+
+  function eskiFormuAc(gun) {
+    const bugun = gunAnahtari(new Date());
+    const dun = new Date();
+    dun.setDate(dun.getDate() - 1);
+    eskiGun.max = bugun;
+    eskiGun.value = gun || eskiGun.value || gunAnahtari(dun);
+    eskiForm.hidden = false;
+    eskiAc.hidden = true;
+    eskiAc.setAttribute("aria-expanded", "true");
+    eskiDurumYaz("");
+    eskiForm.scrollIntoView({ block: "center" });
+    eskiMetin.focus({ preventScroll: true });
+  }
+
+  function eskiFormuKapat() {
+    eskiForm.hidden = true;
+    eskiAc.hidden = false;
+    eskiAc.setAttribute("aria-expanded", "false");
+  }
+
+  eskiAc.addEventListener("click", () => eskiFormuAc());
+  document.getElementById("eski-vazgec").addEventListener("click", () => {
+    eskiFormuKapat();
+    eskiDurumYaz("");
+    eskiAc.focus();
+  });
+  eskiForm.addEventListener("submit", (olay) => {
+    olay.preventDefault();
+    const metin = eskiMetin.value.normalize("NFC");
+    if (!metin.trim()) { eskiDurumYaz(D("Önce rüyanı yaz.", "Write your dream first."), true); eskiMetin.focus(); return; }
+    const sonuclar = ruyaEslestir(metin);
+    const gun = eskiGun.value;
+    const eklenen = eskiRuyaEkle(DEPO.dumpOku(), {
+      metin, temalar: sonuclar.map((s) => s.tema.id), duygu: eskiDuygu.value || null, gun,
+    });
+    if (!eklenen) { eskiDurumYaz(D("Bugün ya da daha önceki bir gün seç.", "Pick today or an earlier day."), true); eskiGun.focus(); return; }
+    DEPO.dumpYaz(eklenen.liste);
+    if (!DEPO.dumpOku().some((k) => k.id === eklenen.kayit.id)) {
+      eskiDurumYaz(D("Rüya kaydedilemedi. Tarayıcının saklama alanı dolu ya da kapalı olabilir.", "The dream couldn't be saved. Your browser's storage may be full or turned off."), true);
+      return;
+    }
+    dumpCiz();
+    const [yil, ay] = gun.split("-").map(Number);
+    document.getElementById("takvim-bos").hidden = true;
+    takvim.ayGit(yil, ay - 1);
+    eskiMetin.value = "";
+    eskiDuygu.value = "";
+    eskiGun.value = "";
+    eskiFormuKapat();
+    const adlar = sonuclar.map((s) => s.tema.ad).join(", ");
+    eskiDurumYaz(D(`Rüyan ${gunYazisi(gun)} gününe kaydedildi.`, `Your dream was saved on ${gunYazisi(gun)}.`) + " " +
+      (adlar ? D("Temalar: ", "Themes: ") + adlar + "." : D("Tanıdık bir tema bulamadım.", "I couldn't find a theme I know.")));
+    eskiKayitId = eklenen.kayit.id;
+    eskiOneriler.hidden = false;
+  });
+  eskiOneriler.addEventListener("click", () => ruyayiDumptanAc(eskiKayitId));
   document.addEventListener("dreampath:sekme", (olay) => {
     if (olay.detail !== "takvim") return;
+    eskiDurumYaz("");
     document.getElementById("takvim-bos").hidden = DEPO.dumpOku().length > 0;
     takvim.ciz();
   });
@@ -664,14 +753,14 @@
   });
   document.addEventListener("dreampath:sekme", (olay) => {
     if (olay.detail !== "evren") return;
-    const tum = DEPO.dumpOku();
-    const haritada = evren.ciz();
-    const disarida = tum.length - haritada;
-    document.getElementById("evren-bos").hidden = haritada > 0;
-    const not = document.getElementById("evren-disarida");
-    not.hidden = !(haritada > 0 && disarida > 0);
-    not.textContent = D(`${disarida} rüyada tema bulunamadığı için haritada yok.`, disarida === 1 ? "1 dream isn't on the map because no theme was found in it." : `${disarida} dreams aren't on the map because no theme was found in them.`);
+    document.getElementById("evren-bos").hidden = evren.ciz() > 0;
   });
+
+  // "?" düğmesi: ortada açılan kullanım adımları. Esc ile ve pencerenin dışına basınca da kapanır.
+  const yardim = document.getElementById("yardim");
+  document.getElementById("yardim-ac").addEventListener("click", () => yardim.showModal());
+  document.getElementById("yardim-kapat").addEventListener("click", () => yardim.close());
+  yardim.addEventListener("click", (olay) => { if (olay.target === yardim) yardim.close(); });
 
   // Yazılan rüya sayfa yenilenince kaybolmasın.
   kutu.value = DEPO.taslakOku();

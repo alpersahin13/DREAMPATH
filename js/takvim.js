@@ -26,7 +26,8 @@ const yogunluk = (sayi) => Math.min(sayi, 3);
 // kok: takvimin çizileceği kutu.
 // kayitlariAl: güncel rüya listesini döndüren fonksiyon.
 // gunSecildi(gun): rüyası olan bir güne dokunulunca çağrılır.
-function takvimKur(kok, { kayitlariAl, gunSecildi }) {
+// bosGunSecildi(gun): rüyası olmayan geçmiş bir güne ya da bugüne dokunulunca çağrılır.
+function takvimKur(kok, { kayitlariAl, gunSecildi, bosGunSecildi }) {
   const bugun = () => new Date();
   let yil = bugun().getFullYear();
   let ay = bugun().getMonth();
@@ -71,7 +72,9 @@ function takvimKur(kok, { kayitlariAl, gunSecildi }) {
   sonraki.addEventListener("click", () => ayGit(yil, ay + 1));
   tablo.addEventListener("click", (olay) => {
     const dugme = olay.target.closest("button[data-gun]");
-    if (dugme) gunSecildi(dugme.dataset.gun);
+    if (!dugme) return;
+    if (dugme.dataset.bos) bosGunSecildi(dugme.dataset.gun);
+    else gunSecildi(dugme.dataset.gun);
   });
   aylar.addEventListener("click", (olay) => {
     const dugme = olay.target.closest("button[data-ay]");
@@ -95,13 +98,17 @@ function takvimKur(kok, { kayitlariAl, gunSecildi }) {
         if (gun) {
           const sayi = sayilar.get(gun) || 0;
           const etiket = `${gunYazisi(gun)}: ${sayi ? ruyaSay(sayi) : D("rüya yok", "no dreams")}`;
-          const icerik = sayi ? ogeYap("button", `takvim-gun yogunluk-${yogunluk(sayi)}`) : ogeYap("span", "takvim-gun");
-          if (sayi) {
+          const gelecek = gun > bugunAnahtari;
+          const icerik = ogeYap(gelecek ? "span" : "button", "takvim-gun" + (sayi ? ` yogunluk-${yogunluk(sayi)}` : gelecek ? " gelecek" : " bos-gun"));
+          let aciklama = etiket;
+          if (!gelecek) {
             icerik.type = "button";
             icerik.dataset.gun = gun;
-            icerik.title = etiket + D(". Rüyaları görmek için dokun.", ". Tap to see the dreams.");
+            if (!sayi) icerik.dataset.bos = "1";
+            aciklama += sayi ? D(". Rüyaları görmek için dokun.", ". Tap to see the dreams.") : D(". Rüya eklemek için dokun.", ". Tap to add a dream.");
+            icerik.title = aciklama;
           }
-          icerik.setAttribute("aria-label", etiket);
+          icerik.setAttribute("aria-label", aciklama);
           if (gun === bugunAnahtari) {
             icerik.classList.add("bugun");
             icerik.setAttribute("aria-current", "date");
@@ -165,5 +172,5 @@ function takvimKur(kok, { kayitlariAl, gunSecildi }) {
     aylariCiz(kayitlar);
   }
 
-  return { ciz };
+  return { ciz, ayGit };
 }

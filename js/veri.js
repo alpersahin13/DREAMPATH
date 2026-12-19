@@ -10,7 +10,7 @@ const ANAHTARLAR = {
   dump: "dreampath:dump",
   klasor: "dreampath:klasor",
 };
-const DUMP_EN_FAZLA = 100;
+const DUMP_EN_FAZLA = 500;
 
 function jsonOku(anahtar) {
   try { return JSON.parse(localStorage.getItem(anahtar) || "null"); } catch { return null; }
@@ -116,6 +116,29 @@ function dumpaKayitEkle(kayitlar, { metin, temalar, duygu = null, guncellenecekI
   if (liste[0] && liste[0].metin === metin) liste[0] = { ...yeni, id: liste[0].id };
   else liste.unshift(yeni);
   return liste;
+}
+
+// Takvimden eklenen eski rüya. gun: "2026-12-01". Liste en yeni başta durduğu için kayıt
+// tarihine göre araya girer. Rüyanın saati bilinmiyor; kayıt öğlen 12'ye yazılır (gece yarısına
+// yakın bir saat başka güne kayabilirdi) ve saatsiz işareti alır, sayfada saati gösterilmez.
+// Gün geçersizse ya da gelecekteyse null döner.
+function eskiRuyaEkle(kayitlar, { metin, temalar, duygu = null, gun }, simdi = new Date()) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(gun || "")) return null;
+  const [yil, ay, g] = gun.split("-").map(Number);
+  const tarih = new Date(yil, ay - 1, g, 12);
+  if (gunAnahtari(tarih) !== gun || gun > gunAnahtari(simdi)) return null;
+  const yeni = {
+    id: simdi.getTime().toString(36) + Math.random().toString(36).slice(2, 7),
+    tarih: tarih.toISOString(),
+    saatsiz: true,
+    metin,
+    temalar,
+    duygu,
+  };
+  const yer = kayitlar.findIndex((k) => gunAnahtari(k.tarih) <= gun);
+  const liste = kayitlar.slice();
+  liste.splice(yer === -1 ? liste.length : yer, 0, yeni);
+  return { liste, kayit: yeni };
 }
 
 // Dream Dump filtresi. bas ve son "2026-12-01" biçiminde günler, ikisi de dahil.
