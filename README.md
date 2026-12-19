@@ -13,7 +13,7 @@ Rüyasından sonra ne okuyacağını, izleyeceğini ya da dinleyeceğini bilemey
 ## DreamPath Nasıl çalışıyor?
 
 1. Rüyanı yazıyorsun.
-2. Uygulama metindeki kelimeleri 56 temalık listeyle eşleştiriyor. Temalar, rüya araştırmalarında kullanılan Tipik Rüyalar Anketi'nin bütün maddeleri.
+2. Uygulama metindeki kelimeleri 56 temalık listeyle eşleştiriyor ve tanıdığı kelimeleri metinde işaretliyor. Temalar, rüya araştırmalarında kullanılan Tipik Rüyalar Anketi'nin bütün maddeleri.
 3. Eşleşen her tema için 3 kitap, 3 film, 3 şarkı ve 1 oyun gösteriyor.
 4. Rüyanda birkaç şey bir arada geçiyorsa en başa bir "Rüyana özel" kartı koyuyor.
 
@@ -21,18 +21,18 @@ Rüyasından sonra ne okuyacağını, izleyeceğini ya da dinleyeceğini bilemey
 
 ## Bölümler
 
-Uygulamanın altında beş sekme var. Sağ üstteki TR | ENG düğmesi dili değiştiriyor: Türkçede uygulamanın adı dışında her şey Türkçe, İngilizcede her şey İngilizce. Sekmeler Türkçede Yaz, Rüyalar, Takvim, Evren ve Arşiv; İngilizcede Write, Dump, Dreamlog, Dreamverse ve Archive. İngilizcede 56 temanın adı ve açıklaması, öneri notları ve duygular da İngilizce; kitaplar ve filmler bilinen İngilizce adlarıyla, altında orijinal adlarıyla görünüyor. Rüyayı İngilizce de yazabilirsin. Uygulama metnin hangi dilde olduğuna bakıp önce o dilin kökleriyle eşleştiriyor, tema bulamazsa öbür dile bakıyor. Seçtiğin dil bu tarayıcıda saklanıyor.
+Uygulamanın altında beş sekme var. Sağ üstteki "?" uygulamanın nasıl kullanıldığını beş adımda anlatıyor. Sağ üstteki TR | ENG düğmesi dili değiştiriyor: Türkçede uygulamanın adı dışında her şey Türkçe, İngilizcede her şey İngilizce. Sekmeler Türkçede Yaz, Rüyalar, Takvim, Evren ve Arşiv; İngilizcede Write, Dump, Dreamlog, Dreamverse ve Archive. İngilizcede 56 temanın adı ve açıklaması, öneri notları ve duygular da İngilizce; kitaplar ve filmler bilinen İngilizce adlarıyla, altında orijinal adlarıyla görünüyor. Rüyayı İngilizce de yazabilirsin. Uygulama metnin hangi dilde olduğuna bakıp önce o dilin kökleriyle eşleştiriyor, tema bulamazsa öbür dile bakıyor. Seçtiğin dil bu tarayıcıda saklanıyor.
 
 - **Yaz:** Rüyanı bulut biçimli kutuya yazıyorsun ya da "Sesle yaz"a basıp anlatıyorsun. İstersen rüyada en çok ne hissettiğini seçiyorsun: öfke, kaygı, üzüntü, şaşkınlık ya da mutluluk. Bunlar Hall/Van de Castle kodlama sisteminin beş duygu kategorisi. Duyguyu uygulama tahmin etmiyor, sen seçiyorsun. "Tamamını sil" yazdığın metni, seçtiğin duyguyu ve sonuçları bir kerede siliyor; yanlışlıkla bastıysan "Geri al" ile geri geliyor. Daha önce "Temaları bul"a bastıysan rüyanın kaydı Rüyalar sekmesinde kalıyor, oradan ayrıca silebilirsin. Sonuçta sadece rüyanla eşleşen temalar görünüyor; 56 temanın listesi uygulamada yok, merak edersen [docs/tema-arastirmasi.md](docs/tema-arastirmasi.md) dosyasında.
 - **Rüya Resmi (Yaz sekmesinin altında, İngilizcede Dreamscape):** Rüyanı resme çeviriyor. Önce tarzı seçiyorsun: suluboya, kurşun kalem eskizi, sürrealist yağlı boya ya da minimal çizgi illüstrasyonu.
 - **Rüyalar (Dump):** "Temaları bul"a bastığın her rüya burada birikiyor. Tarihe, temaya ve duyguya göre süzebiliyorsun.
-- **Takvim (Dreamlog):** Hangi günlerde rüya kaydettiğini gösteriyor. Renk parladıkça o gün daha çok rüya var. Altında son altı ayın rüya sayısı, en sık teması ve en sık duygusu var.
+- **Takvim (Dreamlog):** Hangi günlerde rüya kaydettiğini gösteriyor. Renk parladıkça o gün daha çok rüya var. Boş bir güne dokununca o gün gördüğün rüyayı sonradan ekleyebiliyorsun. Altında son altı ayın rüya sayısı, en sık teması ve en sık duygusu var.
 - **Evren (Dreamverse):** Her tema altın bir yıldız. Bir temada ne kadar çok rüya gördüysen yıldızı o kadar büyük. Rüyalarda seçtiğin duygular mor, halkalı gezegenler. Aynı rüyada geçen temalar altın çizgiyle, bir temayla o rüyalarda seçtiğin duygu kesik çizgiyle bağlanıyor. Bir yıldızın üzerine gelince ya da dokununca bağlı olduğu her şey öne çıkıyor, gerisi soluyor; çizgilerin üstünde kaç rüyada birlikte geçtikleri yazıyor. Haritayı son 30 gün, 90 gün ya da 6 ayla sınırlayabiliyor, duyguları ve rüya noktalarını gizleyebiliyor, yakınlaştırıp sürükleyebiliyorsun. Üstte rüya, tema, duygu ve bağ sayısı, en çok temayla bağlı tema ve ilk rüyanın tarihi var. Bu fikirlerin bir kısmını Leah Vogel'in Dreama projesinin bilgi grafiğinden aldım (https://leahv-studio.github.io/dream-journal-kg/); çizim ve kod DreamPath'in kendi. Arkada katman katman yıldızlar, bulutsular ve ara sıra kayan bir yıldız var; yeni eklenen yıldızlar parlayarak beliriyor. Zaman çubuğuyla haritanın ilk rüyadan bugüne nasıl oluştuğunu oynatabiliyorsun.
 - **Arşiv (Archive):** Önerilerde "Arşive ekle"ye bastığın kitaplar, filmler, şarkılar ve oyunlar.
 
 ## Görünüm
 
-Tasarımın adı "Lila ay": gece moru zemin, lila düğmeler, yuvarlak köşeli kartlar. Yaz sekmesinin başında bir ay, tepeler ve ışığı yanan bir ev var; altında "Bu gece ne gördün?" diye soruyor. Sonuçta bulunan temalar küçük bir yıldız haritasında birbirine bağlanıyor. Birden çok tema varsa üstte her tema için bir sekme var, bir seferde bir tema görünüyor. Her temada Kitap, Film, Şarkı ve Oyun kutucukları var; hangisine dokunursan o türün önerileri altta listeleniyor. Üç tasarım taslağı arasından bunu seçtim. Yazı tipi Nunito, `fonts/` klasöründe; yani Google'a istek gitmiyor ve internetsizken de aynı görünüyor.
+Gece mavisi zemin, ay beyazı düğmeler ve çizgiler, yuvarlak köşeli kartlar. İlk hâli çok mor bulunduğu için moru azalttım, lila artık sadece küçük vurgularda. Yaz sekmesinin başında bir ay, tepeler ve ışığı yanan bir ev var; altında "Bu gece ne gördün?" diye soruyor. Sonuçta bulunan temalar küçük bir yıldız haritasında birbirine bağlanıyor. Birden çok tema varsa üstte her tema için bir sekme var, bir seferde bir tema görünüyor. Her temada Kitap, Film, Şarkı ve Oyun kutucukları var; hangisine dokunursan o türün önerileri altta listeleniyor. Üç tasarım taslağı arasından bunu seçtim. Yazı tipi Nunito, `fonts/` klasöründe; yani Google'a istek gitmiyor ve internetsizken de aynı görünüyor.
 
 ## "Rüyana özel" kartı nasıl seçiyor?
 
@@ -42,11 +42,17 @@ Tema önerileri rüyanın ayrıntısına bakmıyor: "okul yıkılıyordu" da "ok
 - "Yıkılmadı" gibi olumsuz fiiller sayılmıyor.
 - Sadece listedeki etiketleri tanıyor. Rüyada onlardan hiçbiri yoksa kart çıkmıyor, bazı birleşimlerde de bir türde tek eser var.
 
+## Hangi kelimeleri tanıyor?
+
+Sonuçta tanınan kelimeler rüyanın içinde işaretleniyor. Dolu işaretliler bir temaya ait. Altı çizililer yer, kişi, eşya, hayvan, hareket ve his kelimeleri; bunlar "Rüyana özel" kartında ya da resmin tarifinde kullanılıyor. "Dün", "birden", "gittim" gibi her rüyada geçen kelimeler işaretlenmiyor.
+
+Bunu ölçmek için `test/ornek-ruyalar.mjs` dosyasına uydurma rüyalar yazıldı ve tanınması gereken kelimeler işaretlendi. Sözlükler 40 rüyaya bakılarak genişletildi, ayrı tutulan 21 rüya kontrol için kullanıldı. Kontrol rüyalarında ekranda işaretlenen anlamlı kelime oranı Türkçede %15'ten %92'ye, İngilizcede %10'dan %95'e çıktı. Örnek sayısı küçük; gerçek rüyalarda oran daha düşük olabilir.
+
 ## Rüya Resmi nasıl çiziyor?
 
 Resmi Pollinations.ai'nin ücretsiz görsel servisi çiziyor, yani bu kısım bir yapay zekâ modeli kullanıyor. Servis Türkçe anlamıyor; Türkçe metni gönderince rüyayla ilgisiz bir portre çizdi. Bu yüzden rüya metni gitmiyor. Uygulama tarayıcıda İngilizce bir tarif kuruyor ve giden tarifi "Çizime giden tarif" bölümünde görebilirsin. Tarif üç parçadan oluşuyor:
 
-1. **Olaylar.** Küçük bir fiil sözlüğü (yıkılmak, yanmak, uçmak, düşmek, kaçmak, boğulmak, ağlamak gibi 33 olay) rüyada ne olduğunu buluyor. Her fiil aynı cümlede kendinden önce gelen isme bağlanıyor: "okul yıkılıyordu" tarife "a school collapsing into rubble" olarak giriyor. Fiil birinci şahıssa ("düştüm", "I fell") olay kişinin başına geliyor. "Yıkılmadı" gibi olumsuz fiiller sayılmıyor. Olaylar tarifin başında, çünkü resimde en çok onlar görünmeli.
+1. **Olaylar.** Küçük bir fiil sözlüğü (yıkılmak, yanmak, uçmak, düşmek, kaçmak, boğulmak, ağlamak gibi) rüyada ne olduğunu buluyor. Her fiil aynı cümlede kendinden önce gelen isme bağlanıyor: "okul yıkılıyordu" tarife "a school collapsing into rubble" olarak giriyor. Fiil birinci şahıssa ("düştüm", "I fell") olay kişinin başına geliyor. "Yıkılmadı" gibi olumsuz fiiller sayılmıyor. Olaylar tarifin başında, çünkü resimde en çok onlar görünmeli.
 2. **Temaların sahneleri.** Her temanın hazır bir sahnesi var, bunlar arka plana giriyor. Bir olay bir temanın kelimesini kullandıysa o temanın sahnesi çıkıyor. Bunu bir kullanıcının geri bildirimiyle ekledim: "okul yıkılıyordu" yazınca resimde sadece sıralar ve bir sınıf çıkıyordu, çünkü tarifte okul temasının "sıralı eski bir sınıf" sahnesi vardı ama yıkılma yoktu.
 3. **Yerler, nesneler, renkler ve duygu.** Küçük bir sözlük (ev, yılan, deniz, kapı gibi) rüyadaki tanıdık kelimeleri İngilizceye çeviriyor; seçtiğin duygu tarife "mood" olarak giriyor.
 
@@ -92,6 +98,7 @@ node test/oneriler.test.mjs
 node test/veri.test.mjs
 node test/dreamscape.test.mjs
 node test/ruyana-ozel.test.mjs
+node test/kelimeler.test.mjs
 node test/bulut.test.mjs
 ```
 
