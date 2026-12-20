@@ -1,5 +1,5 @@
 # Rüya temaları
-DreamPath'teki temaları uydurmamak için rüya araştırmalarında kullanılan listelere baktım. Aşağıdaki tablo bu kaynaklardan derlenmiş bir tema kataloğu. Bir yaygınlık sıralaması değil: kaynaklar farklı şeyler ölçtüğü için temaları birbirleriyle sıralayamam (aşağıdaki uyarıya bak).
+DreamPath'teki temaları uydurmamak için rüya araştırmalarında kullanılan listelere baktım. Aşağıdaki tablo bu kaynaklardan derlenmiş bir tema kataloğu. Bir yaygınlık sıralaması değil. Kaynaklar farklı şeyler ölçtüğü için temaları birbirleriyle sıralayamam.
 
 ## Kaynaklar
 
@@ -7,10 +7,10 @@ DreamPath'teki temaları uydurmamak için rüya araştırmalarında kullanılan 
 - Nielsen, Zadra, Simard, Saucier, Stenstrom, Smith ve Kuiken (2003). The typical dreams of Canadian university students. *Dreaming*, 13(4), 211–235. Üç Kanada şehrinde 1181 birinci sınıf üniversite öğrencisine "Hiç … rüyası gördün mü?" diye sorulmuş. Yüzdeleri makalenin Tablo 1'inden aldım. Tam metin: https://dreamscience.ca/en/documents/publications/_2003_Nielsen_Reprint_D_13_211-235_TDQ.pdf
 - Yu'nun (2008) 384 öğrenciyle yaptığı çalışmayı özetleyen bir kaynağa göre en sık temalar okul/öğretmen/ders (%95), kovalanmak (%92) ve düşmek (%87). Bu sayılar bir blog özetinden, makalenin aslından kontrol etmedim. https://3quarksdaily.com/?p=12549
 - Das, Šćepanović, Aiello, Mallett, Barrett ve Quercia (2023), r/Dreams'teki 44.213 rüya raporunu 22 temaya ayırdı. En sık iki tema "insanlar ve ilişkiler" ile "kapalı mekânlar". https://arxiv.org/html/2307.04167v1
-- 2024 tarihli bir çalışmanın özetine göre çok olumlu rüyalarda en sık üç tema cinsel içerik, arkadaşça sosyal etkileşimler ve doğa/bereketli manzaralar. Makalenin tamamı ücretli, okuyamadım.
+- 2024 tarihli bir çalışmanın özetine göre çok olumlu rüyalarda en sık üç tema cinsel içerik, arkadaşça sosyal etkileşimler ve doğa/bereketli manzaralar.
 - Hall/Van de Castle kodlama sistemi: 1966'dan beri rüya içeriğini kişiler, mekânlar, nesneler, saldırgan ve dostça etkileşimler, talihsizlikler, başarılar ve duygular gibi kategorilerle kodlayan sistem. Duygu kategorileri: öfke, kaygı, üzüntü, şaşkınlık ve mutluluk. Kuralları: https://dreams.ucsc.edu/Coding/
 
-## Uyarı: kaynaklar aynı şeyi ölçmüyor
+## Kaynaklar aynı şeyi ölçmüyor
 
 - TDQ yüzdeleri "bu temayı hayatında en az bir kez gördüğünü hatırlayanların oranı". Rüyaların yüzde kaçında geçtiğini söylemiyor.
 - Mathes ve Schredl gerçek rüya günlüklerini kodladığında düşme rüyaları raporların yaklaşık %5'inde çıkmış, anketteki oranlardan çok daha az. Schredl'in 2021 tarihli makalesi bu anketlerin gerçek rüya raporlarıyla hiç doğrulanmadığını yazıyor.
@@ -20,16 +20,16 @@ Bu yüzden uygulamada "en yaygın rüya" gibi bir iddia kullanmıyorum.
 
 ## Bu notlardan çıkardığım kararlar
 
-1. Temaları içeriğe göre grupluyorum. Duygu bir tema değil, ayrı bir etiket: aynı uçma rüyası birinde sevinç, ötekinde korku yaratabilir.
+1. Temaları içeriğe göre grupluyorum. Aynı uçma rüyası birinde sevinç, ötekinde korku yaratabilir.
 2. İlk sürümde duygu etiketi yoktu, ikinci sürümde ekledim. Etiketi kullanıcı seçiyor, uygulama tahmin etmiyor. Seçmek zorunlu değil. Etiketler Hall/Van de Castle'ın beş duygu kategorisi: öfke, kaygı, üzüntü, şaşkınlık, mutluluk.
 3. Her temanın kaynağını yazıyorum. Araştırma listelerinde birebir karşılığı olmayanları "anlatı teması" diye işaretliyorum ve en yakın kategoriyi yanına ekliyorum.
 4. Uygulama rüya yorumlamıyor. Bu araştırmaların hiçbiri "şu rüya şu anlama gelir" demiyor.
 
 ## Uygulamadaki 56 tema
 
-İlk sürümde 15 tema vardı. Teslim süresi uzayınca Tipik Rüyalar Anketi'nin (TDQ) bütün maddelerini ekledim, yani 56 tema. Sıra, Nielsen ve ark. (2003) Tablo 1'de bu temayı hayatında en az bir kez gördüğünü söyleyen öğrencilerin oranına göre. Eşit yüzdede madde numarası küçük olan önce.
+İlk sürümde 15 tema vardı. Teslim süresi uzayınca Tipik Rüyalar Anketi'nin (TDQ) bütün maddelerini ekledim, yani 56 tema. Sıra, Nielsen ve ark. Tablo 1'de bu temayı hayatında en az bir kez gördüğünü söyleyen öğrencilerin oranına göre. Eşit yüzdede madde numarası küçük olan önce.
 
-T56 ("bir tür kötü güçle ya da şeytanla karşılaşmak") ankete 2003 çalışmasından sonra eklendi. Yüzdesini bulamadım, o yüzden uygulamada yüzde yerine "sonradan eklenen madde" yazıyor ve listenin sonunda duruyor.
+T56 ("bir tür kötü güçle ya da şeytanla karşılaşmak") ankete 2003 çalışmasından sonra eklendi. Yüzdesini bulamadım ve listenin sonunda duruyor.
 
 TDQ'da ayrı olan bazı maddeler birbirine yakın: düşmek (T12) ile düşmenin eşiğinde olmak (T37), kilitli kalmak (T8) ile bağlı kalmak (T15), UFO (T46) ile uzaylılar (T47). Her biri ayrı tema oldu, çünkü anket de onları ayrı soruyor.
 
@@ -90,13 +90,13 @@ TDQ'da ayrı olan bazı maddeler birbirine yakın: düşmek (T12) ile düşmenin
 | 53 | UFO görmek | T46 | %7,7 | 56 tema |
 | 54 | Kürtaj | T55 | %5,1 | 56 tema |
 | 55 | Bir nesne olmak | T26 | %3,5 | 56 tema |
-| 56 | Kötü bir güç | T56 | yok (sonradan eklenen madde) | 56 tema |
+| 56 | Kötü bir güç | T56 | yok | 56 tema |
 
 ## İlk taslak katalog
 
-Temaları seçmeden önce hazırladığım geniş liste. Uygulamada sadece TDQ maddeleri var. Bu listedeki R, O, H ve A kaynaklı temalar (kaybolmak, düğün, zaman yolculuğu gibi) uygulamada yok.
+Temaları seçmeden önce hazırladığım geniş liste. Uygulamada sadece TDQ maddeleri var. Bu listedeki R, O, H ve A kaynaklı temalar uygulamada yok.
 
-Kaynak sütunu: T = TDQ madde numarası (Nielsen 2012 ekindeki sıra), R = Reddit çalışmasındaki tema, O = olumlu rüya çalışması, H = Hall/Van de Castle kategorisi, A = anlatı teması (araştırma listelerinde birebir madde değil).
+Kaynak sütunu: T = TDQ madde numarası, R = Reddit çalışmasındaki tema, O = olumlu rüya çalışması, H = Hall/Van de Castle kategorisi, A = anlatı teması.
 
 | # | Grup | Tema | Kaynak |
 |---|---|---|---|
