@@ -18,3 +18,10 @@ DreamPath'i grupta paylaştıktan sonra gelen geri bildirimleri ve her birine ka
 - Rüya Takvimi'ne eski rüyaları da ekleyebileceğimiz bir özellik ekledim. (`f16c14d`)
 - Ana sayfaya "?" butonuyla açılan bir pencere ekleyip uygulamayı kısaca anlattım. (`f16c14d`)
 - TR/ENG ve tarih kısmındaki kaymaları ve üst üste binmeleri düzelttim. (`f16c14d`)
+
+## Bu hafta DreamPath'e neler yaptım?
+
+- Eser sayısını artırdım. Farklı eser sayısı 648'den 1.023'e çıktı.
+- Yazım hatalarını tanıttım. "Düşüyodum", "kaçıcam" ya da Türkçe harfsiz "ucak dusuyodu" yazılsa da tema bulunuyor.
+- Birlikte geçen kelimelere baktırdım. "Karanlık", "arkamda" ve "koşuyordum" yakın geçince kovalanma teması bulunuyor.
+- "Anlamına göre ara"yı ekledim. Kelimelerden tema çıkmazsa, isteyen küçük bir yapay zekâ modeliyle arayabiliyor.
