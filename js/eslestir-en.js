@@ -5,10 +5,13 @@
 // Bu dosya temalar.js, temalar-en.js ve eslestir.js'ten SONRA yüklenmeli.
 
 // Kesme işareti ayırıcı: "couldn't" → "couldn" + "t". Kökler de aynı işlemden geçer.
+// Kesmesiz yazılan "couldnt" de iki kelime olur, "fallinggg" → "falling".
+const EN_KESMESIZ = /^(ca|could|did|would|was|were|should|do|does|is|are|had|have|has|wo)nt$/;
 function ingilizceKelimeler(metin) {
   const kelimeler = [];
   for (const m of metin.matchAll(/\p{L}+/gu)) {
-    kelimeler.push({ asil: m[0], k: m[0].toLocaleLowerCase("en"), bas: m.index, son: m.index + m[0].length });
+    const k = m[0].toLocaleLowerCase("en").replace(/(\p{L})\1{2,}/gu, "$1").replace(EN_KESMESIZ, "$1n t");
+    for (const parca of k.split(" ")) kelimeler.push({ asil: m[0], k: parca, bas: m.index, son: m.index + m[0].length });
   }
   return kelimeler;
 }
@@ -34,20 +37,37 @@ const enKokUyar = (kelime, x) => (x.tam ? kelime === x.kok : kelime.startsWith(x
 // için "couldn't" iki kelime: "couldn t".
 const enIfade = (i) => ifadeHazirla(i, (k) => k.toLocaleLowerCase("en"));
 
-function eslestirIngilizce(metin, enFazla = 3) {
+// Temanın İngilizce listeleri bir kez hazırlanır, her rüyada yeniden hesaplanmaz.
+const HAZIR_INGILIZCE = new Map();
+function ingilizceHazirla(id) {
+  if (!HAZIR_INGILIZCE.has(id)) {
+    const en = TEMALAR_EN[id], anlatim = ANLATIM[id] || {};
+    HAZIR_INGILIZCE.set(id, {
+      kokler: (en.kokler || []).map(enKok),
+      haric: (en.haric || []).map(enKok),
+      ifadeler: [...(en.ifadeler || []), ...(anlatim.en || [])].map(enIfade),
+      haricIfadeler: (en.haricIfadeler || []).map(enIfade),
+      birlikte: (anlatim.enBirlikte || []).map((b) => birlikteHazirla(b, (k) => k)),
+    });
+  }
+  return HAZIR_INGILIZCE.get(id);
+}
+
+function eslestirIngilizce(metin, enFazla = 3, yazimHatasi = true) {
   if (typeof metin !== "string" || !metin.trim()) return [];
   const kelimeler = ingilizceKelimeler(metin);
+  const temalar = TEMALAR.map((tema, sira) => ({ tema, sira })).filter(({ tema }) => TEMALAR_EN[tema.id]);
+  const tanidik = (k) => temalar.some(({ tema }) => ingilizceHazirla(tema.id).kokler.some((x) => enKokUyar(k, x)));
+  const supheli = kelimeler.map((w) => yazimHatasi && w.k.length >= 4 && !tanidik(w.k) && !gercekKelimeMi(w.k, "en"));
   const sonuclar = [];
-  TEMALAR.forEach((tema, sira) => {
-    const en = TEMALAR_EN[tema.id];
-    if (!en) return;
-    const kokler = (en.kokler || []).map(enKok);
-    const haric = (en.haric || []).map(enKok);
+  temalar.forEach(({ tema, sira }) => {
+    const { kokler, haric, ifadeler, haricIfadeler, birlikte } = ingilizceHazirla(tema.id);
     const bulunan = new Set();
+    const yakin = new Set();
 
     // "fell asleep" gibi ifadelerin kelimeleri bu temaya sayılmaz.
     const disarida = new Set();
-    for (const ifade of (en.haricIfadeler || []).map(enIfade)) {
+    for (const ifade of haricIfadeler) {
       for (const yer of ifadeYerleri(metin, kelimeler, ifade)) yer.forEach((i) => disarida.add(i));
     }
 
@@ -58,18 +78,26 @@ function eslestirIngilizce(metin, enFazla = 3) {
       bulunan.add(i);
     });
     // İfadeler olumsuzluğa bakmaz: "couldn't breathe" ifadenin kendisi.
-    for (const ifade of (en.ifadeler || []).map(enIfade)) {
+    for (const ifade of ifadeler) {
       for (const yer of ifadeYerleri(metin, kelimeler, ifade)) {
         if (yer.some((i) => disarida.has(i))) continue;
         yer.forEach((i) => bulunan.add(i));
       }
     }
+    for (const gruplar of birlikte) birlikteBul(kelimeler, gruplar, disarida, () => false).forEach((i) => bulunan.add(i));
+    supheli.forEach((olabilir, i) => {
+      const { k } = kelimeler[i];
+      if (!olabilir || bulunan.has(i) || disarida.has(i) || haric.some((h) => enKokUyar(k, h))) return;
+      if (!kokler.some((x) => (x.tam ? x.kok.length >= YAKIN_KOK_BOYU && k[0] === x.kok[0] && tekHata(k, x.kok) : yakinMi(k, x.kok)))) return;
+      if (ingilizceOlumsuzMu(kelimeler, i)) return;
+      bulunan.add(i);
+      yakin.add(i);
+    });
     if (bulunan.size === 0) return;
-    const eslesenler = [...bulunan].sort((a, b) => a - b)
-      .map((i) => ({ kelime: kelimeler[i].asil, bas: kelimeler[i].bas, son: kelimeler[i].son }));
-    sonuclar.push({ tema, puan: bulunan.size, sira, eslesenler });
+    const eslesenler = eslesenleriYaz(kelimeler, bulunan);
+    sonuclar.push({ tema, puan: eslesenler.length, yakin: yakin.size, sira, eslesenler });
   });
-  sonuclar.sort((a, b) => b.puan - a.puan || a.sira - b.sira);
+  sonuclar.sort((a, b) => b.puan - a.puan || a.yakin - b.yakin || a.sira - b.sira);
   return sonuclar.slice(0, enFazla).map(({ tema, puan, eslesenler }) => ({ tema, puan, eslesenler }));
 }
 
@@ -96,9 +124,10 @@ function dilFarki(metin) {
 }
 
 // Arayüzün kullandığı eşleştirme: metnin dilinde arar. Dil belli değilse ve tema çıkmadıysa
-// öbür dile de bakar. Belliyse bakmaz: "her gun"deki "gun" İngilizcede silah demek.
+// öbür dile de bakar, orada yazım hatası aramaz: "filmi" "films"in yanlış yazılmışı değil.
+// Belliyse bakmaz: "her gun"deki "gun" İngilizcede silah demek.
 function ruyaEslestir(metin, enFazla = 3) {
   const sira = metinDili(metin) === "en" ? [eslestirIngilizce, eslestir] : [eslestir, eslestirIngilizce];
   const ilk = sira[0](metin, enFazla);
-  return ilk.length || dilFarki(metin) !== 0 ? ilk : sira[1](metin, enFazla);
+  return ilk.length || dilFarki(metin) !== 0 ? ilk : sira[1](metin, enFazla, false);
 }

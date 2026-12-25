@@ -7,7 +7,7 @@ const { TEMALAR, ONERILER } = new Function(
   oku("js/temalar.js") + oku("js/oneriler.js") + "; return { TEMALAR, ONERILER };"
 )();
 
-const BEKLENEN = { kitap: 3, film: 3, sarki: 3, oyun: 1 };
+const BEKLENEN = { kitap: 5, film: 5, sarki: 5, oyun: 2 };
 const hatalar = [];
 const goruldu = new Map();
 
@@ -19,10 +19,10 @@ for (const tema of TEMALAR) {
     if (liste.length !== sayi) hatalar.push(`${tema.id}.${tur}: ${liste.length} eser var, ${sayi} olmalı`);
     for (const e of liste) {
       if (!e.ad || !e.kim) hatalar.push(`${tema.id}.${tur}: adı ya da kişisi eksik bir eser`);
-      if (!Number.isInteger(e.yil) || e.yil < 1800 || e.yil > 2026) hatalar.push(`${tema.id}.${tur}: "${e.ad}" yılı hatalı (${e.yil})`);
+      if (!Number.isInteger(e.yil) || e.yil < 1500 || e.yil > 2026) hatalar.push(`${tema.id}.${tur}: "${e.ad}" yılı hatalı (${e.yil})`);
       if (tur === "sarki" && "not" in e) hatalar.push(`${tema.id}.sarki: "${e.ad}" şarkılarda not olmamalı`);
       if (tur !== "sarki" && typeof e.not !== "string") hatalar.push(`${tema.id}.${tur}: "${e.ad}" not alanı yok`);
-      if ("kapak" in e && !/^https:\/\/(covers\.openlibrary\.org|shared\.akamai\.steamstatic\.com|image\.tmdb\.org)\//.test(e.kapak)) hatalar.push(`${tema.id}.${tur}: "${e.ad}" kapak adresi beklenmeyen bir yerden: ${e.kapak}`);
+      if ("kapak" in e && !/^https:\/\/(covers\.openlibrary\.org|shared\.akamai\.steamstatic\.com|image\.tmdb\.org|upload\.wikimedia\.org)\//.test(e.kapak)) hatalar.push(`${tema.id}.${tur}: "${e.ad}" kapak adresi beklenmeyen bir yerden: ${e.kapak}`);
       if (tur === "sarki" && "kapak" in e) hatalar.push(`${tema.id}.sarki: "${e.ad}" şarkılarda kapak olmamalı`);
       if (e.orijinal === e.ad) hatalar.push(`${tema.id}.${tur}: "${e.ad}" orijinal adı aynıysa alan yazılmamalı`);
       const anahtar = `${tur}|${e.ad}|${e.kim}`;

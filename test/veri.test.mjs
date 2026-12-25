@@ -158,7 +158,7 @@ kontrol(V.duyguAdi("kaygi") === "Kaygı" && V.duyguAdi("yok") === "" && V.duyguA
   const hepsi = V.evrenDuzeni([k("t", ["kovalanmak", "dusmek", "okul", "gec-kalmak", "yasayan-olu", "tekrar-denemek", "ucmak", "varlik-hissetmek", "sinav", "saldiri", "donup-kalmak", "olu-canli", "cocuk-olmak", "oldurulmek", "yuzmek"], 1)], 360, 360);
   kontrol(hepsi.temalar.length === 15 && hepsi.temalar.every((t) => Number.isFinite(t.x) && Number.isFinite(t.y)), "15 tema birden sorun çıkarmıyor");
   kontrol(V.evrenBoyutu(1) === 360 && V.evrenBoyutu(15) === 360 && V.evrenBoyutu(56) === 700, "harita 15 temadan sonra büyüyor");
-  for (const n of [20, 30, 56]) {
+  for (const n of [20, 30, 55]) {
     const ids = V.TEMALAR.map((t) => t.id).slice(0, n);
     const B = V.evrenBoyutu(n);
     const dd = V.evrenDuzeni(ids.map((id, i) => k("c" + i, [id, ids[(i + 1) % n]], 1)), B, B);

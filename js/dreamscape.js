@@ -85,7 +85,6 @@ const TEMA_SAHNELERI = {
   uzayli: "strange extraterrestrial beings",
   "hayvan-olmak": "a person turning into a bird",
   ufo: "a glowing flying saucer hovering in the night sky",
-  kurtaj: "an empty hospital room in pale light",
   "nesne-olmak": "a person turning into a tree",
   "kotu-guc": "a dark demonic presence looming in smoke",
 };

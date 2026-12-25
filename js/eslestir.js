@@ -2,8 +2,8 @@
 // Rüya metnini kelimelere ayırır, her kelimeyi js/temalar.js içindeki köklerle
 // karşılaştırır ve en çok kelimesi geçen temaları döndürür.
 //
-// Bu dosya sayfada temalar.js'den SONRA yüklenmeli: TEMALAR ve
-// SADE_MODDA_KULLANILMAYANLAR değişkenleri orada tanımlı.
+// Bu dosya sayfada temalar.js, anlatim.js ve gercek-kelimeler.js'den SONRA yüklenmeli:
+// TEMALAR, SADE_MODDA_KULLANILMAYANLAR, ANLATIM ve GERCEK_KELIMELER orada tanımlı.
 //
 // Kullanım:
 //   eslestir("Biri beni kovalıyordu, kaçtım")
@@ -27,8 +27,8 @@ const SADE_HARF = { ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u" };
 const OLUMSUZ_EK = /m[ae](?:d|z|y[ae]c[ae]k|y[ae]n|m[ıiuü][şs]|s[ae])|m[ıiuü]yo/;
 
 // Kendisi zaten "yapamamak" anlamı taşıyan kökler: kaç-amı, yetiş-em, başar-am,
-// ed-eme, çık-mı. Bu köklerde olumsuzluk temanın kendisi, kelime sayılır.
-const OLUMSUZ_KOK = /(?:[ae]m[aeıiuü]?|m[ıiuü])$/;
+// ed-eme, çık-mı, bırak-m. Bu köklerde olumsuzluk temanın kendisi, kelime sayılır.
+const OLUMSUZ_KOK = /(?:[ae]m[aeıiuü]?|m[ıiuü]|[^aeıioöuü]m)$/;
 
 // Kökten sonra gelen kelime bunlardan biriyse ve olumsuzsa kök sayılmaz:
 // "takip etmiyordu", "acele etmedim", "felç olmadım".
@@ -47,6 +47,24 @@ function sadelestir(kelime) {
   return kelime.replace(/[çğıöşü]/g, (harf) => SADE_HARF[harf]);
 }
 
+// Konuşma dilindeki yazımları yazı diline çevirir. Kök araması kelimenin başına baktığı için
+// sadece kökü bozan yazımlar önemli:
+//   "kaçtıııım"             → "kaçtım"
+//   "kaçıyodum", "düşüyo"   → "kaçıyordum", "düşüyor"
+//   "kaçıcam", "ölücektim"  → "kaçacam", "ölecektim"
+const YAZIM = { bi: "bir", bişey: "bir şey", bişi: "bir şey", bisey: "bir şey", birşey: "bir şey", birsey: "bir şey",
+  herşey: "her şey", hersey: "her şey", hiçbirşey: "hiçbir şey", hicbirsey: "hiçbir şey", hiçbişey: "hiçbir şey",
+  biyerde: "bir yerde", biyere: "bir yere", deil: "değil", diil: "değil", deyil: "değil", yanlız: "yalnız",
+  yalnış: "yanlış", herkez: "herkes", şöför: "şoför" };
+
+function yaziDili(k) {
+  if (Object.hasOwn(YAZIM, k)) return YAZIM[k];
+  return k
+    .replace(/(\p{L})\1{2,}/gu, "$1")
+    .replace(/([ıiuü])yo(?=(?:d[ıiuü]|m[ıiuü]ş|lar|sun|s[ae]|[mz]$|$))/, "$1yor")
+    .replace(/(?<=[aeıioöuü]\p{L}+)[ıiuü](c[ae])(?=(?:[mnzk]$|kt[ıi]|kl[ae]r|ğ[ıi]|z$))/u, (tam, c) => (c === "ca" ? "a" : "e") + c);
+}
+
 // Metni kelimelere ayırır. Her kelimenin asıl yazılışını ve metindeki yerini saklar,
 // eşleştirme için de küçültülmüş (sade modda ayrıca sadeleştirilmiş) halini tutar.
 // \p{L} her dildeki harfi kapsar. Rakam, noktalama ve kesme işareti ayırıcıdır:
@@ -54,9 +72,11 @@ function sadelestir(kelime) {
 function kelimelereAyir(metin, sade) {
   const kelimeler = [];
   for (const m of metin.matchAll(/\p{L}+/gu)) {
-    let k = kucult(m[0]);
-    if (sade) k = sadelestir(k);
-    kelimeler.push({ asil: m[0], k, bas: m.index, son: m.index + m[0].length });
+    // "bişey" gibi bitişik yazımlar iki kelime olur; ikisi de metinde aynı yeri gösterir.
+    for (const parca of yaziDili(kucult(m[0])).split(" ")) {
+      const k = sade ? sadelestir(parca) : parca;
+      kelimeler.push({ asil: m[0], k, bas: m.index, son: m.index + m[0].length });
+    }
   }
   return kelimeler;
 }
@@ -140,11 +160,13 @@ function temayiHazirla(tema, sade) {
 function temaKokleri(tema, sade) {
   const cevirici = (k) => cevir(k, sade)[0];
   const kullan = (kok) => !(sade && SADE_MODDA_KULLANILMAYANLAR.includes(kok));
+  const anlatim = ANLATIM[tema.id] || {};
   return {
     kokler: tema.kokler.filter(kullan).map((k) => cevir(k, sade)[0]),
     haric: tema.haric.map((k) => cevir(k, sade)[0]),
-    ifadeler: tema.ifadeler.filter(kullan).map((i) => ifadeHazirla(i, cevirici)),
+    ifadeler: [...tema.ifadeler, ...(anlatim.tr || [])].filter(kullan).map((i) => ifadeHazirla(i, cevirici)),
     haricIfadeler: (tema.haricIfadeler || []).map((i) => ifadeHazirla(i, cevirici)),
+    birlikte: (anlatim.trBirlikte || []).map((b) => birlikteHazirla(b, cevirici)),
   };
 }
 
@@ -172,34 +194,132 @@ function ifadeleriBul(metin, kelimeler, hazir, bulunan, disarida) {
   }
 }
 
+// Birlikte geçince temayı gösteren zayıf kelimeler (yazımı js/anlatim.js'te).
+const BIRLIKTE_ARALIK = 12;
+
+function birlikteHazirla(satir, cevirici) {
+  return satir.split(" + ").map((grup) => grup.split(",").map((ham) => {
+    const kelime = ham.trim();
+    return { k: kelime.replace(/^=/, "").split(/\s+/).map(cevirici), on: !kelime.startsWith("=") };
+  }));
+}
+
+const secenekUyar = (kelimeler, i, x) => x.k.every((k, j) => {
+  const w = kelimeler[i + j];
+  return w && (x.on && j === x.k.length - 1 ? w.k.startsWith(k) : w.k === k);
+});
+
+// Her gruptan bir kelimenin en fazla BIRLIKTE_ARALIK kelimelik bir pencerede geçtiği ilk yer.
+// Aynı kelime iki grubu birden dolduramaz. Bulamazsa boş liste.
+function birlikteBul(kelimeler, gruplar, disarida, olumsuz) {
+  const yerler = gruplar.map((grup) => kelimeler.flatMap((w, i) =>
+    !disarida.has(i) && grup.some((x) => secenekUyar(kelimeler, i, x) && !olumsuz(i, x)) ? [i] : []));
+  if (yerler.some((y) => y.length === 0)) return [];
+  const ara = (g, secilen) => {
+    if (g === yerler.length) return secilen;
+    for (const i of yerler[g]) {
+      if (secilen.includes(i)) continue;
+      const hepsi = [...secilen, i];
+      if (Math.max(...hepsi) - Math.min(...hepsi) > BIRLIKTE_ARALIK) continue;
+      const sonuc = ara(g + 1, hepsi);
+      if (sonuc.length) return sonuc;
+    }
+    return [];
+  };
+  return ara(0, []);
+}
+
+// Yazım hatası: bir harf eksik, fazla, yanlış ya da iki harf yer değiştirmiş.
+// Kelimenin başı köke tek hatayla uyuyor mu? İlk harf doğru olmalı, kök en az 5 harf.
+const YAKIN_KOK_BOYU = 5;
+
+function tekHata(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && i < b.length && a[i] === b[i]) i++;
+  const x = a.slice(i), y = b.slice(i);
+  return x.slice(1) === y || x === y.slice(1) || x.slice(1) === y.slice(1) ||
+    (x.length > 1 && x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2));
+}
+
+function yakinMi(kelime, kok) {
+  if (kok.length < YAKIN_KOK_BOYU || kelime[0] !== kok[0] || kelime.length < kok.length - 1) return false;
+  // Beş harfli kökte bir harfin değişmesi başka bir kelime demek olabilir ("kaçış" / "kalış"),
+  // orada sadece eksik, fazla ve yer değiştirmiş harfler kabul edilir.
+  const kisa = kok.length === YAKIN_KOK_BOYU;
+  const harfler = (k) => [...k].sort().join("");
+  return [0, -1, 1].some((f) => {
+    const bas = kelime.slice(0, kok.length + f);
+    if (bas.length < kok.length + f || !tekHata(bas, kok)) return false;
+    return f !== 0 || !kisa || harfler(bas) === harfler(kok);
+  });
+}
+
+// Köke benzeyen ama gerçek bir kelime: "yemin" yazan kişi "yemek" demek istemedi.
+// Listedeki kelimeyle başlayan kelimeler de sayılır ("yeminli").
+const GERCEK_KUME = Object.fromEntries(Object.entries(GERCEK_KELIMELER).map(([dil, liste]) => [dil, new Set(liste.split(" "))]));
+function gercekKelimeMi(kelime, dil) {
+  for (let n = 4; n <= kelime.length; n++) if (GERCEK_KUME[dil].has(kelime.slice(0, n))) return true;
+  return false;
+}
+
+// Bulunan kelime sıralarını arayüzün beklediği biçime çevirir, aynı yeri bir kez yazar.
+function eslesenleriYaz(kelimeler, bulunan) {
+  const yerler = new Map();
+  for (const i of [...bulunan].sort((a, b) => a - b)) {
+    const { asil, bas, son } = kelimeler[i];
+    if (!yerler.has(bas)) yerler.set(bas, { kelime: asil, bas, son });
+  }
+  return [...yerler.values()];
+}
+
 // Ana fonksiyon. Boş metinde boş liste döner, mesajı arayüz gösterir.
 // Puan: rüyada bu temaya ait kaç farklı kelime geçtiği. Bir kelime hem bir köke hem
 // bir ifadeye uyuyorsa bir kez sayılır. Eşit puanda TEMALAR'daki sıra korunur, yani
 // araştırmada daha yaygın çıkan tema önce gelir.
-function eslestir(metin, enFazla = 3) {
+// yazimHatasi false ise sadece doğru yazılmış kelimeler aranır.
+function eslestir(metin, enFazla = 3, yazimHatasi = true) {
   if (typeof metin !== "string" || !metin.trim()) return [];
 
-  // Metinde hiç Türkçe karakter yoksa kişi Türkçe klavye kullanmıyor olabilir.
-  // O zaman kökleri de sadeleştirip karşılaştırırız.
-  const sade = !/[çğıöşüÇĞİÖŞÜ]/.test(metin);
+  // Metinde ç, ğ, ö, ş, ü hiç yoksa kişi Türkçe harf kullanmıyor olabilir. O zaman kökleri
+  // de sadeleştirip karşılaştırırız. "ı" tek başına yetmez: "ucak dusuyodu, cok agladım".
+  const sade = !/[çğöşüÇĞÖŞÜ]/.test(metin);
   const kelimeler = kelimelereAyir(metin, sade);
+
+  // Türkçe harfli bir metinde harfsiz yazılmış kelimeler ("dusuyordum") ve yazım hataları.
+  // Bir temanın köküne zaten uyan ya da gerçek olan kelimeler ayrılır.
+  const tanidik = (k) => TEMALAR.some((t) => temayiHazirla(t, sade).kokler.some((kok) => k.startsWith(kok)));
+  const supheli = kelimeler.map((w) => {
+    if (!yazimHatasi || w.k.length < 4 || tanidik(w.k) || gercekKelimeMi(sadelestir(w.k), "tr")) return null;
+    return { ...w, harfsiz: !sade && !/[çğıöşü]/.test(w.k) };
+  });
 
   const sonuclar = [];
   TEMALAR.forEach((tema, sira) => {
     const hazir = temayiHazirla(tema, sade);
+    const harfsizHazir = temayiHazirla(tema, true);
     const bulunan = new Set();
+    const yakin = new Set();
     // "saat kaçtı", "dalga geçti" gibi sözlerin kelimeleri bu temaya sayılmaz.
     const disarida = new Set(hazir.haricIfadeler.flatMap((i) => ifadeYerleri(metin, kelimeler, i)).flat());
     kokleriBul(kelimeler, hazir, bulunan, disarida);
     ifadeleriBul(metin, kelimeler, hazir, bulunan, disarida);
+    const olumsuz = (i, x) => olumsuzMu(kelimeler[i].k, x.k[0]) || sonrakiOlumsuzMu(kelimeler[i + 1]);
+    for (const gruplar of hazir.birlikte) birlikteBul(kelimeler, gruplar, disarida, olumsuz).forEach((i) => bulunan.add(i));
+    supheli.forEach((w, i) => {
+      if (!w || bulunan.has(i) || disarida.has(i) || sonrakiOlumsuzMu(kelimeler[i + 1])) return;
+      const uygun = (kok, uyar) => uyar && !olumsuzMu(w.k, kok);
+      if (hazir.haric.some((h) => w.k.startsWith(h))) return;
+      if ((w.harfsiz && harfsizHazir.kokler.some((kok) => uygun(kok, kok.length > 3 && w.k.startsWith(kok)))) ||
+        (!OLUMSUZ_EK.test(w.k.slice(1)) && hazir.kokler.some((kok) => yakinMi(w.k, kok)))) { bulunan.add(i); yakin.add(i); }
+    });
     if (bulunan.size === 0) return;
 
-    const eslesenler = [...bulunan]
-      .sort((a, b) => a - b)
-      .map((i) => ({ kelime: kelimeler[i].asil, bas: kelimeler[i].bas, son: kelimeler[i].son }));
-    sonuclar.push({ tema, puan: bulunan.size, sira, eslesenler });
+    const eslesenler = eslesenleriYaz(kelimeler, bulunan);
+    sonuclar.push({ tema, puan: eslesenler.length, yakin: yakin.size, sira, eslesenler });
   });
 
-  sonuclar.sort((a, b) => b.puan - a.puan || a.sira - b.sira);
+  // Eşit puanda yazım hatası düzeltilmeden bulunan tema önce gelir.
+  sonuclar.sort((a, b) => b.puan - a.puan || a.yakin - b.yakin || a.sira - b.sira);
   return sonuclar.slice(0, enFazla).map(({ tema, puan, eslesenler }) => ({ tema, puan, eslesenler }));
 }

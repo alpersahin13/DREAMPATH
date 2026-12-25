@@ -25,9 +25,9 @@ Bu yüzden uygulamada "en yaygın rüya" gibi bir iddia kullanmıyorum.
 3. Her temanın kaynağını yazıyorum. Araştırma listelerinde birebir karşılığı olmayanları "anlatı teması" diye işaretliyorum ve en yakın kategoriyi yanına ekliyorum.
 4. Uygulama rüya yorumlamıyor. Bu araştırmaların hiçbiri "şu rüya şu anlama gelir" demiyor.
 
-## Uygulamadaki 56 tema
+## Uygulamadaki 55 tema
 
-İlk sürümde 15 tema vardı. Teslim süresi uzayınca Tipik Rüyalar Anketi'nin (TDQ) bütün maddelerini ekledim, yani 56 tema. Sıra, Nielsen ve ark. Tablo 1'de bu temayı hayatında en az bir kez gördüğünü söyleyen öğrencilerin oranına göre. Eşit yüzdede madde numarası küçük olan önce.
+İlk sürümde 15 tema vardı. Teslim süresi uzayınca Tipik Rüyalar Anketi'nin (TDQ) bütün maddelerini ekledim, yani 56 tema. Sonradan kürtaj maddesini (T55) çıkardım, şimdi 55 tema var. Sıra, Nielsen ve ark. Tablo 1'de bu temayı hayatında en az bir kez gördüğünü söyleyen öğrencilerin oranına göre. Eşit yüzdede madde numarası küçük olan önce.
 
 T56 ("bir tür kötü güçle ya da şeytanla karşılaşmak") ankete 2003 çalışmasından sonra eklendi. Yüzdesini bulamadım ve listenin sonunda duruyor.
 
@@ -88,9 +88,8 @@ TDQ'da ayrı olan bazı maddeler birbirine yakın: düşmek (T12) ile düşmenin
 | 51 | Uzaylılar | T47 | %9,5 | 56 tema |
 | 52 | Hayvan olmak | T49 | %8,0 | 56 tema |
 | 53 | UFO görmek | T46 | %7,7 | 56 tema |
-| 54 | Kürtaj | T55 | %5,1 | 56 tema |
-| 55 | Bir nesne olmak | T26 | %3,5 | 56 tema |
-| 56 | Kötü bir güç | T56 | yok | 56 tema |
+| 54 | Bir nesne olmak | T26 | %3,5 | 56 tema |
+| 55 | Kötü bir güç | T56 | yok | 56 tema |
 
 ## İlk taslak katalog
 
@@ -169,8 +168,8 @@ Kaynak sütunu: T = TDQ madde numarası, R = Reddit çalışmasındaki tema, O =
 
 ### İlk sürümde dışarıda bıraktıklarım
 
-İlk sürümde aşağıdaki dört maddeyi bilerek almamıştım. 56 temaya geçerken anketin hepsini koymaya karar verdim, şimdi hepsi uygulamada:
+İlk sürümde aşağıdaki dört maddeyi bilerek almamıştım. 56 temaya geçerken anketin hepsini koymaya karar verdim, kürtaj dışında hepsi hâlâ uygulamada:
 
 - Cinsel deneyimler (T32): sunum ortamına uygun olmayabilir diye çıkarmıştım. Schredl bu kategoriyi belirsiz bulup çıkarılmasını önermiş.
-- Kürtaj (T55) ve birini öldürmek (T42): ağır konular, öneriyle eşleştirmesi riskli diye çıkarmıştım.
+- Kürtaj (T55) ve birini öldürmek (T42): ağır konular, öneriyle eşleştirmesi riskli diye çıkarmıştım. Kürtajı sonradan yeniden çıkardım.
 - "Deliler" (T43): maddenin kendi ifadesi damgalayıcı. Uygulamada adı "Aklını yitirmiş insanlar".

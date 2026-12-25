@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 const oku = (yol) => readFileSync(new URL("../" + yol, import.meta.url), "utf8");
 const sahteDepo = { getItem: () => null, setItem() {}, removeItem() {} };
 const D = new Function("localStorage",
-  oku("js/dil.js") + oku("js/temalar.js") + oku("js/temalar-en.js") + oku("js/eslestir.js") + oku("js/eslestir-en.js") +
+  oku("js/dil.js") + oku("js/temalar.js") + oku("js/temalar-en.js") + oku("js/anlatim.js") + oku("js/gercek-kelimeler.js") + oku("js/eslestir.js") + oku("js/eslestir-en.js") +
   oku("js/veri.js") + oku("js/dreamscape.js") +
   "; return { TEMALAR, DREAMSCAPE_STILLERI, TEMA_SAHNELERI, dreamscapeTarifi, ruyaNesneleri, ruyaOlaylari, dreamscapeTohumu, dreamscapeAdresi };",
 )(sahteDepo);
@@ -17,7 +17,7 @@ const yaz = (ok, ad, ek = "") => { if (!ok) hata++; console.log((ok ? "  ok   " 
 console.log("Tarzlar ve temalar");
 yaz(D.DREAMSCAPE_STILLERI.map((s) => s.ad).join("|") === "Suluboya|Kurşun kalem eskizi|Sürrealist yağlı boya|Minimal çizgi illüstrasyonu", "dört çizim tarzı, istenen adlarla");
 const eksik = D.TEMALAR.filter((t) => !D.TEMA_SAHNELERI[t.id]).map((t) => t.id);
-yaz(eksik.length === 0, "56 temanın hepsinin sahnesi var", eksik.join(", "));
+yaz(eksik.length === 0, "55 temanın hepsinin sahnesi var", eksik.join(", "));
 yaz(Object.keys(D.TEMA_SAHNELERI).every((id) => D.TEMALAR.some((t) => t.id === id)), "sahne tablosunda olmayan tema yok");
 
 console.log("\nTarif");

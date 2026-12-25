@@ -76,8 +76,9 @@ function ozetle(metin, uzunluk = 140) {
   return tek.length > uzunluk ? tek.slice(0, uzunluk).trimEnd() + "…" : tek;
 }
 
+// Uygulamadan sonradan çıkarılan bir tema eski kayıtlarda kalmış olabilir, o sayılmaz.
 function kayitTemalari(kayit) {
-  return Array.isArray(kayit.temalar) ? kayit.temalar.filter((id) => typeof id === "string") : [];
+  return Array.isArray(kayit.temalar) ? kayit.temalar.filter((id) => TEMALAR.some((t) => t.id === id)) : [];
 }
 
 // Rüyadaki duygu. Kullanıcı seçer, uygulama tahmin etmez. Beş kategori

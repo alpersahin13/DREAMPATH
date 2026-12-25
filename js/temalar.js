@@ -1,4 +1,4 @@
-// DreamPath'in 56 teması: Tipik Rüyalar Anketi'nin (TDQ) bütün maddeleri.
+// DreamPath'in 55 teması: Tipik Rüyalar Anketi'nin (TDQ) T55 dışındaki maddeleri.
 // Yüzdeler: Nielsen ve ark. (2003), Tablo 1. T56 sonradan eklendiği için yüzdesi yok.
 // Sıra yüzdeye göre, büyükten küçüğe. Ayrıntı: docs/tema-arastirmasi.md
 //
@@ -285,7 +285,7 @@ const TEMALAR = [
     ifadeler: [
       "ateş etti", "boğazımı sık", "bana vur", "beni vur",
       "boğaz* .. yapış", "boğazım* .. sarıl", "üstüme .. atla", "üzerime .. atla", "üstüme yürü",
-      "üzerime yürü", "üstüme çullan", "canımı .. yak", "canımı .. acıt", "ateş aç", "bana vurm",
+      "üzerime yürü", "üstüme çullan", "canımı .. yak", "canımı .. acıt", "ateş aç", "bana vurmaya",
       "beni .. vurdu", "bana .. vurdu", "bana zarar ver",
     ],
     // "vurdu" tek başına kullanılmadı: "güneş yüzüme vurdu" gibi anlamları var.
@@ -382,7 +382,8 @@ const TEMALAR = [
       "kafamı kes", "vurulup öl", "canımı alacak",
     ],
     // "öldürdüm", "öldürdük" (birini öldürmek) ayrı bir tema: birini-oldurmek.
-    haric: ["öldürdüm", "öldürdük"],
+    // "katıldım" sade modda "katildim" olur, "katil" değil.
+    haric: ["öldürdüm", "öldürdük", "katılm", "katılır", "katıld", "katılac", "katılıy", "katılab"],
   },
   {
     id: "yuzmek",
@@ -888,7 +889,7 @@ const TEMALAR = [
     // "dalga" tek başına kullanılmadı: "dalga geçti", "dalgaya aldı" alay etmek demek.
     kokler: ["selde", "seller", "tsunami", "dalgalar", "taşkın"],
     ifadeler: [
-      "sel bast", "sel basm", "sel gel", "sele kapıl", "su bast", "su basm", "sular yüksel", "dev dalga",
+      "sel bast", "sel basmış", "sel gel", "sele kapıl", "su bast", "su basmış", "sular yüksel", "dev dalga",
       "dalga* .. üst", "dalga* .. üzer", "dalga* .. yut", "dalga* .. sürükl", "kocaman .. dalga",
       "büyük .. dalga", "sular altında", "suyla dol", "su* .. yüksel", "deniz* .. yüksel",
       "deniz* taş", "nehir* taş", "su doldu",
@@ -1029,18 +1030,6 @@ const TEMALAR = [
       "gökyüz* .. ışıklı", "ışıklı bir şey", "ışıklı .. cisim", "garip .. cisim", "parlak .. cisim",
       "uçan cisim", "uçan bir cisim", "uçan disk", "gökyüz* .. cisim", "gök* .. garip ışık",
       "uzay arac", "uzay araç",
-    ],
-    haric: [],
-  },
-  {
-    id: "kurtaj",
-    ad: "Kürtaj",
-    aciklama: "Kürtaj olduğun ya da bir kürtaja tanık olduğun rüyalar.",
-    kaynak: { tdq: "T55", yuzde: 5.1 },
-    kokler: ["kürtaj"],
-    ifadeler: [
-      "çocuğu aldır", "bebeği aldır",
-      "bebe* .. aldır", "çocuğ* .. aldır", "hamileliğ* .. son",
     ],
     haric: [],
   },

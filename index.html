@@ -118,6 +118,12 @@
 
       <section id="sonuc" class="sonuc" aria-live="polite" hidden>
         <p id="durum" class="durum"></p>
+        <div id="anlam-blok" class="anlam" hidden>
+          <p id="anlam-yazi" class="kucuk"></p>
+          <progress id="anlam-cubuk" max="1" value="0" aria-labelledby="anlam-yazi" hidden></progress>
+          <button type="button" id="anlam-dugme" class="ikincil" data-en="Search by meaning">Anlamına göre ara</button>
+          <button type="button" id="anlam-kapat" class="ikincil" data-en="Turn off and delete the model" hidden>Kapat ve modeli sil</button>
+        </div>
         <div id="takimyildiz" class="takimyildiz" hidden></div>
         <div id="vurgulu-blok" hidden>
           <h2 class="ara-baslik" data-en="Words I found in your dream">Rüyanda bulduğum kelimeler</h2>
@@ -240,6 +246,7 @@
       (Nielsen ve ark., 2003,</span> <i>Dreaming</i> <span data-en="13(4)).">13(4)) seçildi.</span>
       <a href="https://github.com/alpersahin13/DREAMPATH/blob/main/docs/tema-arastirmasi.md" data-en="Sources and method (in Turkish)">Kaynaklar ve seçim yöntemi</a></p>
     <p><span data-en="Book covers load from">Kitap kapakları</span> <a href="https://openlibrary.org">Open Library</a><span data-en=", film posters from">'den, film afişleri</span> <a href="https://www.themoviedb.org">TMDB</a><span data-en=" and Wikipedia, and game images from Steam. Only image requests go to these sites, never your dream. Dreamscape pictures are drawn at Pollinations.ai, which gets an English prompt, not your dream.">'den ve Vikipedi'den, oyun görselleri Steam'den yükleniyor. Bu sitelere sadece görsel isteği gider, rüyan gitmez. Rüya resimleri Pollinations.ai'de çiziliyor, oraya rüyan değil İngilizce tarifi gidiyor.</span></p>
+    <p><span data-en="If you press &quot;Search by meaning&quot;, an AI model downloads from">"Anlamına göre ara"ya basarsan bir yapay zekâ modeli</span> <a href="https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2">Hugging Face</a><span data-en=" and jsDelivr and runs in your browser. Your dream is not sent to them.">'ten ve jsDelivr'dan iner, tarayıcında çalışır. Rüyan bu sitelere gitmez.</span></p>
     <p data-en="This product uses the TMDB API but is not endorsed or certified by TMDB.">Bu ürün TMDB API'sini kullanır, ancak TMDB tarafından onaylanmamış ya da sertifikalandırılmamıştır.</p>
     <p data-en="DreamPath does not interpret dreams. It looks at the themes in your dream and suggests something to read, watch, listen to or play.">DreamPath rüya yorumu yapmaz. Rüyandaki temalara bakıp sana okuyacak, izleyecek, dinleyecek bir şey önerir.</p>
     <p><a href="https://github.com/alpersahin13/DREAMPATH">GitHub</a></p>
@@ -290,8 +297,11 @@
   <script src="js/dil.js" defer></script>
   <script src="js/temalar.js" defer></script>
   <script src="js/temalar-en.js" defer></script>
+  <script src="js/anlatim.js" defer></script>
+  <script src="js/gercek-kelimeler.js" defer></script>
   <script src="js/eslestir.js" defer></script>
   <script src="js/eslestir-en.js" defer></script>
+  <script src="js/anlam.js" defer></script>
   <script src="js/oneriler.js" defer></script>
   <script src="js/oneriler-en.js" defer></script>
   <script src="js/veri.js" defer></script>

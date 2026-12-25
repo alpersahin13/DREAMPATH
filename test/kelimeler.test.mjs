@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { GELISTIRME, KONTROL } from "./ornek-ruyalar.mjs";
 
 const oku = (yol) => readFileSync(new URL("../" + yol, import.meta.url), "utf8");
-const DOSYALAR = ["dil", "temalar", "temalar-en", "eslestir", "eslestir-en", "oneriler", "oneriler-en", "veri", "dreamscape", "ruyana-ozel", "kelimeler"];
+const DOSYALAR = ["dil", "temalar", "temalar-en", "anlatim", "gercek-kelimeler", "eslestir", "eslestir-en", "oneriler", "oneriler-en", "veri", "dreamscape", "ruyana-ozel", "kelimeler"];
 const X = new Function("localStorage",
   DOSYALAR.map((f) => oku(`js/${f}.js`)).join("\n") +
   "; return { ruyaEslestir, ruyaKelimeleri, ruyaOlaylari, dreamscapeTarifi, ruyanaOzel };",

@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 
 const oku = (yol) => readFileSync(new URL("../" + yol, import.meta.url), "utf8");
-const DOSYALAR = ["dil", "temalar", "temalar-en", "eslestir", "eslestir-en", "oneriler", "oneriler-en", "veri", "dreamscape", "ruyana-ozel"];
+const DOSYALAR = ["dil", "temalar", "temalar-en", "anlatim", "gercek-kelimeler", "eslestir", "eslestir-en", "oneriler", "oneriler-en", "veri", "dreamscape", "ruyana-ozel"];
 const yukle = (dil) => new Function("localStorage",
   DOSYALAR.map((f) => oku(`js/${f}.js`)).join("\n") +
   "; return { TEMALAR, RUYANA_OZEL, MOTIF_ADLARI, RUYA_MOTIF_SOZLUGU, ozelEser, ruyanaOzel, ruyaEslestir, etiketListesi, eserBul, eserAnahtari };",

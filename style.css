@@ -398,6 +398,12 @@ button.ikincil.ses-dugme[aria-pressed="true"], button.ikincil.ses-dugme[aria-pre
 /* Bu rüyada bulunan temaların küçük yıldız haritası */
 .takimyildiz { margin: 0 0 1.25rem; }
 .takimyildiz[hidden] { display: none; }
+
+/* Kelimelerle tema çıkmayınca "Anlamına göre ara" */
+.anlam { margin: 0.8rem 0; }
+.anlam[hidden], .anlam [hidden] { display: none; }
+.anlam progress { display: block; width: 100%; height: 0.5rem; margin: 0.6rem 0 0; accent-color: var(--ay); }
+.anlam button { margin-top: 0.6rem; }
 .takimyildiz-svg { display: block; width: 100%; max-width: 26rem; height: auto; overflow: visible; }
 .takimyildiz-izgara circle, .takimyildiz-izgara line { fill: none; stroke: var(--ay); stroke-opacity: 0.2; }
 .takimyildiz-cizgi line { stroke: var(--ay); stroke-width: 1.4; }

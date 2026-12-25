@@ -1,4 +1,4 @@
-// 56 temanın İngilizcesi: arayüzde görünen ad ve açıklama, ayrıca İngilizce yazılan
+// 55 temanın İngilizcesi: arayüzde görünen ad ve açıklama, ayrıca İngilizce yazılan
 // rüyaları eşleştirmek için kökler (js/eslestir-en.js kullanıyor).
 // Anahtarlar js/temalar.js'deki id'ler; temaların sırası ve kaynağı orada.
 //
@@ -671,14 +671,6 @@ const TEMALAR_EN = {
     ],
     haricIfadeler: [
       "lights were .. sky",
-    ],
-  },
-  kurtaj: {
-    ad: "Abortion",
-    aciklama: "Dreams where you have an abortion or witness one.",
-    kokler: ["abortion", "=abort", "aborted"],
-    ifadeler: [
-      "end my pregnancy", "terminate .. pregnancy", "end the pregnancy",
     ],
   },
   "nesne-olmak": {

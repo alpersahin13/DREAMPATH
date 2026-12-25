@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 
 const oku = (yol) => readFileSync(new URL("../" + yol, import.meta.url), "utf8");
 const M = new Function(
-  oku("js/dil.js") + oku("js/temalar.js") + oku("js/temalar-en.js") + oku("js/eslestir.js") + oku("js/eslestir-en.js") +
+  oku("js/dil.js") + oku("js/temalar.js") + oku("js/temalar-en.js") + oku("js/anlatim.js") + oku("js/gercek-kelimeler.js") + oku("js/eslestir.js") + oku("js/eslestir-en.js") +
   "; return { TEMALAR, TEMALAR_EN, eslestirIngilizce, ruyaEslestir, metinDili };",
 )();
 
@@ -14,7 +14,7 @@ const idler = (m) => M.eslestirIngilizce(m, 100).map((s) => s.tema.id);
 
 console.log("Veri");
 const eksik = M.TEMALAR.filter((t) => !M.TEMALAR_EN[t.id] || !M.TEMALAR_EN[t.id].ad || !M.TEMALAR_EN[t.id].aciklama);
-yaz(eksik.length === 0, "56 temanın hepsinin İngilizce adı ve açıklaması var", eksik.map((t) => t.id).join(", "));
+yaz(eksik.length === 0, "55 temanın hepsinin İngilizce adı ve açıklaması var", eksik.map((t) => t.id).join(", "));
 const koksuz = M.TEMALAR.filter((t) => !(M.TEMALAR_EN[t.id].kokler || []).length && !(M.TEMALAR_EN[t.id].ifadeler || []).length);
 yaz(koksuz.length === 0, "her temanın İngilizce kökü ya da ifadesi var", koksuz.map((t) => t.id).join(", "));
 yaz(Object.values(M.TEMALAR_EN).every((t) => !/[çğıöşüÇĞİÖŞÜ]/.test(t.ad + t.aciklama)), "İngilizce ad ve açıklamalarda Türkçe harf yok");

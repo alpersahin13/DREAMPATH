@@ -4,7 +4,7 @@
 import { readFileSync } from "node:fs";
 
 const oku = (yol) => readFileSync(new URL("../" + yol, import.meta.url), "utf8");
-const eslestir = new Function(oku("js/temalar.js") + oku("js/eslestir.js") + "; return eslestir;")();
+const eslestir = new Function(oku("js/temalar.js") + oku("js/anlatim.js") + oku("js/gercek-kelimeler.js") + oku("js/eslestir.js") + "; return eslestir;")();
 
 const idler = (metin) => eslestir(metin, 100).map((s) => s.tema.id);
 
@@ -77,7 +77,6 @@ const temaTestleri = [
   ["Uzaylılar beni kaçırdı", ["uzayli"], ["baska-gezegen"]],
   ["Bir kuşa dönüşmüştüm", ["hayvan-olmak"], []],
   ["Gökyüzünde bir UFO gördüm", ["ufo"], []],
-  ["Kürtaj olduğumu gördüm", ["kurtaj"], []],
   ["Bir ağaca dönüşmüştüm", ["nesne-olmak"], []],
   ["Odamda bir şeytan vardı, kötü bir güç beni ele geçirmişti", ["kotu-guc"], []],
 

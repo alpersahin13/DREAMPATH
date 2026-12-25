@@ -394,7 +394,83 @@
     temaListesi.replaceChildren();
     takimyildiz.replaceChildren();
     takimyildiz.hidden = true;
+    anlamSira++;
+    anlamBlok.hidden = true;
   }
+
+  // Kelimelerle tema bulunamayınca çıkan "Anlamına göre ara" bölümü (js/anlam.js).
+  // Kişi bir kez açtıysa model sonraki rüyalarda kendiliğinden çalışır.
+  const anlamBlok = document.getElementById("anlam-blok");
+  const anlamYazi = document.getElementById("anlam-yazi");
+  const anlamCubuk = document.getElementById("anlam-cubuk");
+  const anlamDugme = document.getElementById("anlam-dugme");
+  const anlamKapat = document.getElementById("anlam-kapat");
+  let anlamSira = 0; // temizle() artırır; eski bir aramanın sonucu yeni rüyaya yazılmaz
+  let anlamMetni = "";
+
+  function anlamYaz(yazi, { cubuk = false, dugme = false, kapat = false } = {}) {
+    anlamYazi.textContent = yazi;
+    anlamCubuk.hidden = !cubuk;
+    anlamDugme.hidden = !dugme;
+    anlamKapat.hidden = !kapat;
+    anlamBlok.hidden = false;
+  }
+
+  function anlamOner(metin) {
+    anlamMetni = metin;
+    // anlamHazir doluysa model zaten iniyor ya da indi, yeniden sorma.
+    if (ANLAM_AYAR.acikMi() || anlamHazir) { anlamAra(); return; }
+    anlamYaz(D(`İstersen kelimelere değil anlama bakan küçük bir yapay zekâ modeliyle de arayabilirim. İlk seferde yaklaşık ${ANLAM_MB} MB indirir, Wi-Fi'da açmanı öneririm. Model tarayıcında çalışır, rüyan cihazından çıkmaz.`,
+      `I can also search with a small AI model that looks at meaning instead of words. The first time it downloads about ${ANLAM_MB} MB, so Wi-Fi is best. The model runs in your browser and your dream never leaves your device.`), { dugme: true });
+  }
+
+  async function anlamAra() {
+    const metin = anlamMetni;
+    const sira = ++anlamSira;
+    anlamCubuk.removeAttribute("value");
+    anlamYaz(D("Rüyanın anlamına bakıyorum…", "Looking at what your dream means…"), { cubuk: true });
+    let bulunan;
+    try {
+      bulunan = await anlamdanTemaBul(metin, (oran) => {
+        if (sira !== anlamSira) return;
+        anlamCubuk.value = oran;
+        anlamYazi.textContent = oran < 1 && !ANLAM_AYAR.acikMi() ? D(`Model iniyor: %${Math.floor(oran * 100)}`, `Downloading the model: ${Math.floor(oran * 100)}%`)
+          : D("Rüyanın anlamına bakıyorum…", "Looking at what your dream means…");
+      });
+    } catch {
+      if (sira !== anlamSira) return;
+      anlamYaz(D("Model yüklenemedi. İnternet bağlantını kontrol edip yeniden dene.",
+        "The model couldn't be loaded. Check your connection and try again."), { dugme: true });
+      return;
+    }
+    if (anlamHazir) ANLAM_AYAR.yaz(true); // arada "modeli sil"e basılmadıysa
+    if (sira !== anlamSira) return;
+    if (!bulunan.length) {
+      anlamYaz(D("Anlamına da baktım, bildiğim temalardan birine yeterince yakın değil.",
+        "I looked at the meaning too, but it isn't close enough to any theme I know."), { kapat: true });
+      return;
+    }
+    const kayitlar = DEPO.dumpOku();
+    const kayit = kayitlar.find((k) => k.metin === metin);
+    if (kayit) {
+      kayit.temalar = bulunan.map((s) => s.tema.id);
+      DEPO.dumpYaz(kayitlar);
+      dumpCiz();
+    }
+    temaListesi.replaceChildren();
+    temalariGoster(bulunan, ruyanaOzel(metin, bulunan));
+    durum.textContent = bulunan.length === 1
+      ? D("Kelimelerden tema çıkmadı ama rüyanın anlamı bu temaya yakın:", "The words didn't point to a theme, but the meaning is close to this one:")
+      : D(`Kelimelerden tema çıkmadı ama rüyanın anlamı bu ${bulunan.length} temaya yakın:`, `The words didn't point to a theme, but the meaning is close to these ${bulunan.length}:`);
+    anlamYaz(D("Bu eşleşmeyi tarayıcındaki yapay zekâ modeli buldu, yanılabilir.", "The AI model in your browser found this match. It can be wrong."), { kapat: true });
+  }
+
+  anlamDugme.addEventListener("click", anlamAra);
+  anlamKapat.addEventListener("click", async () => {
+    anlamSira++;
+    await anlamSil();
+    anlamYaz(D("Model silindi. İstediğin zaman yeniden indirebilirsin.", "The model is deleted. You can download it again whenever you like."), { dugme: true });
+  });
 
   // Rüyada tanınan bütün kelimeler; tema bulunamasa da gösterilir.
   function kelimeleriGoster(metin, sonuclar) {
@@ -433,6 +509,7 @@
         "I couldn't find a theme I know, but I picked a few works from the things in your dream.");
       durum.classList.add("baslik");
       temaListesi.append(ozelKart(ozel));
+      anlamOner(metin);
       sonucuGoster(kaydir);
       return;
     }
@@ -440,6 +517,7 @@
     if (sonuclar.length === 0) {
       durum.textContent = D("Bu rüyada tanıdığım bir tema bulamadım. Biraz daha ayrıntı yazmayı dene: nerede olduğunu, kimlerin olduğunu, neler olduğunu.",
         "I couldn't find a theme I know in this dream. Try adding more detail: where you were, who was there, what happened.");
+      anlamOner(metin);
       sonucuGoster(kaydir);
       return;
     }
@@ -447,17 +525,21 @@
     durum.textContent = sonuclar.length === 1
       ? D("Rüyanda bir tema buldum.", "I found one theme in your dream.")
       : D(`Rüyanda ${sonuclar.length} tema buldum.`, `I found ${sonuclar.length} themes in your dream.`);
-    durum.classList.add("baslik");
+    temalariGoster(sonuclar, ozel);
+    sonucuGoster(kaydir);
+  }
 
+  // Takımyıldızı ve temaların kartlarını basar; "Rüyana özel" kartı varsa en öne gelir.
+  function temalariGoster(sonuclar, ozel) {
+    durum.classList.add("baslik");
     takimyildiz.append(takimyildizCiz(sonuclar.map((s) => s.tema)));
     takimyildiz.hidden = false;
 
     const kartlar = sonuclar.map((s) => temaKarti(s.tema, s.eslesenler));
     const adlar = sonuclar.map((s) => s.tema.ad);
-    if (ozelVar) { kartlar.unshift(ozelKart(ozel)); adlar.unshift(OZEL_AD); }
+    if (Object.keys(ozel.gruplar).length > 0) { kartlar.unshift(ozelKart(ozel)); adlar.unshift(OZEL_AD); }
     if (kartlar.length > 1) temaListesi.append(temaSekmeleri(kartlar, adlar));
     temaListesi.append(...kartlar);
-    sonucuGoster(kaydir);
   }
 
   function temaSec(id) {
